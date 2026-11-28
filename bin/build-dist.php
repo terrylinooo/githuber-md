@@ -40,20 +40,34 @@ githuber_dist_copy( $githuber_root, $githuber_stage, '', $githuber_patterns );
 // 2. The runtime packages, from the lock file.
 copy( $githuber_root . '/composer.json', $githuber_stage . '/composer.json' );
 copy( $githuber_root . '/composer.lock', $githuber_stage . '/composer.lock' );
-passthru( 'composer install --no-dev --optimize-autoloader --no-interaction --no-progress --working-dir=' . escapeshellarg( $githuber_stage ), $githuber_status );
+passthru( 'composer install --no-dev --no-autoloader --no-interaction --no-progress --working-dir=' . escapeshellarg( $githuber_stage ), $githuber_status );
 
 if ( 0 !== $githuber_status ) {
 	fwrite( STDERR, "composer install failed.\n" );
 	exit( 1 );
 }
 
-unlink( $githuber_stage . '/composer.json' );
-unlink( $githuber_stage . '/composer.lock' );
-
 // Packages bring their own dotfiles (.github, .gitattributes); none ship.
 // Nor do Composer's command-line proxies in vendor/bin.
 githuber_dist_remove_dotfiles( $githuber_stage . '/vendor' );
 githuber_dist_remove( $githuber_stage . '/vendor/bin' );
+
+// Of each package only its PHP code and its licence ship: no tests, docs,
+// command-line tools or tool configuration. This runs before the
+// autoloader is written, so its class map lists only files that ship.
+foreach ( glob( $githuber_stage . '/vendor/*/*', GLOB_ONLYDIR ) as $githuber_package ) {
+	githuber_dist_prune_package( $githuber_package );
+}
+
+passthru( 'composer dump-autoload --no-dev --optimize --no-interaction --working-dir=' . escapeshellarg( $githuber_stage ), $githuber_status );
+
+if ( 0 !== $githuber_status ) {
+	fwrite( STDERR, "composer dump-autoload failed.\n" );
+	exit( 1 );
+}
+
+unlink( $githuber_stage . '/composer.json' );
+unlink( $githuber_stage . '/composer.lock' );
 
 // 3. The zip, with sorted entries so two builds of the same tree match.
 $githuber_files = array();
@@ -188,6 +202,42 @@ function githuber_dist_remove( $dir ) {
 		}
 	}
 	rmdir( $dir );
+}
+
+/**
+ * Reduce a Composer package to what runs: delete test, bin, doc and example
+ * directories, and every file that is not PHP or the licence.
+ *
+ * @param string $dir Package directory.
+ */
+function githuber_dist_prune_package( $dir ) {
+	foreach ( scandir( $dir ) as $name ) {
+		if ( '.' === $name || '..' === $name ) {
+			continue;
+		}
+
+		$path = $dir . '/' . $name;
+
+		if ( is_dir( $path ) ) {
+			if ( in_array( strtolower( $name ), array( 'test', 'tests', 'bin', 'doc', 'docs', 'example', 'examples' ), true ) ) {
+				githuber_dist_remove( $path );
+			} else {
+				githuber_dist_prune_package( $path );
+			}
+		} elseif ( ! githuber_dist_package_file_ships( $name ) ) {
+			unlink( $path );
+		}
+	}
+}
+
+/**
+ * Whether a file of a Composer package ships: PHP code or its licence.
+ *
+ * @param string $name File name.
+ * @return bool
+ */
+function githuber_dist_package_file_ships( $name ) {
+	return (bool) preg_match( '/^(?:.+\.php|LICEN[CS]E(?:\.(?:txt|md))?)$/i', $name );
 }
 
 /**
