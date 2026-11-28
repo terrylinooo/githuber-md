@@ -1,0 +1,22 @@
+/*
+Theme Name: Githuber Classic Fixture
+Description: Minimal classic theme for the WP Githuber MD end-to-end tests: post_class() and the_content(), no jQuery.
+Version: 1.0.0
+Requires at least: 6.7
+License: GPL-2.0-or-later
+Text Domain: githuber-classic
+*/
+
+body {
+	font-family: sans-serif;
+	line-height: 1.5;
+	margin: 0 auto;
+	max-width: 760px;
+	padding: 24px;
+	color: #222;
+	background: #fff;
+}
+
+pre {
+	overflow: auto;
+}

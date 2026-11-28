@@ -1,0 +1,16 @@
+{
+    "filtered_equals_source": false,
+    "edit_equals_source": false,
+    "resave_content_same": true,
+    "resave_filtered_same": true,
+    "meta": {
+        "_is_githuber_markdown": "1",
+        "_githuber_prismjs": "php,markup-templating,python,mermaid,flow,javascript",
+        "_githuber_highlightjs": "php,python",
+        "_is_githuber_sequence": "1",
+        "_is_githuber_flow_chart": "1",
+        "_is_githuber_katex": "1",
+        "_is_githuber_mathjax": "1",
+        "_is_githuber_mermaid": "1"
+    }
+}

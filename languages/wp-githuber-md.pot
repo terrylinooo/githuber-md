@@ -1,885 +1,1030 @@
-#, fuzzy
+# Copyright (C) 2026 Terry Lin
+# This file is distributed under the GPL 3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Githuber MD\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-05-23 08:53+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: WP Githuber MD 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-githuber-md\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.2.0; wp-5.0.3"
+"POT-Creation-Date: 2026-11-28T12:35:19+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-githuber-md\n"
 
-#: src/Views/setting/smart-quotes.php:21
-msgid "(detail)"
+#. Plugin Name of the plugin
+#: githuber-md.php
+msgid "WP Githuber MD"
 msgstr ""
 
-#: src/Controllers/Setting.php:333
-msgid ""
-"A remote image means that it is not a URL from your site. This option allows "
-"you to fetch remote images and save them into local folder."
-msgstr ""
-
-#: src/Controllers/Setting.php:157
-msgid "About"
-msgstr ""
-
-#: src/wp_utilities/class-widget-toc.php:25
-msgid ""
-"Add a Table of Contents for your article. This widget is for single-post "
-"pages only."
-msgstr ""
-
-#: src/Controllers/Setting.php:375
-msgid "Allow all HTML tags and attributes in the Markdown Editor."
-msgstr ""
-
-#: src/Controllers/Setting.php:1123
-msgid "Allow using shortcode in Markdown text."
-msgstr ""
-
-#: src/Controllers/Setting.php:1138
-msgid "Ampersands in URL"
+#. Plugin URI of the plugin
+#: githuber-md.php
+msgid "https://github.com/terrylinooo/githuber-md"
 msgstr ""
 
 #. Description of the plugin
+#: githuber-md.php
 msgid "An all-in-one Markdown plugin for your WordPress sites."
 msgstr ""
 
-#: src/Controllers/Setting.php:1181
-msgid "Author"
+#. Author of the plugin
+#: githuber-md.php
+msgid "Terry Lin"
 msgstr ""
 
-#: src/Views/setting/markdown-editor-switcher.php:21
-msgid ""
-"Be careful of using this feature - If you switch back to Rich editor then "
-"save, Markdown text will be cleared. "
+#. Author URI of the plugin
+#: githuber-md.php
+msgid "https://terryl.in/"
 msgstr ""
 
-#: src/Views/example/flowchart.php:29 src/Views/example/highlight-js.php:26
-#: src/Views/example/katex.php:24 src/Views/example/mathjax.php:24
-#: src/Views/example/mermaid.php:32 src/Views/example/prism.php:26
-#: src/Views/example/sequence.php:24
-msgid "Block identification code:"
+#: src/admin/class-admin-page.php:140
+#: src/admin/class-admin-page.php:141
+#: src/admin/class-admin-page.php:255
+#: resources/js/admin/App.jsx:222
+msgid "Githuber MD"
 msgstr ""
 
-#: src/Controllers/Setting.php:816
-msgid "Border"
+#: src/admin/class-admin-page.php:149
+#: resources/js/admin/App.jsx:216
+msgid "Dashboard"
 msgstr ""
 
-#: src/Views/example/highlight-js.php:28 src/Views/example/prism.php:28
-msgid "Check out this page to view the full list."
+#: src/admin/class-admin-page.php:150
+#: src/admin/class-admin-page.php:330
+#: resources/js/admin/App.jsx:217
+#: resources/js/admin/components/ModuleCard.jsx:82
+#: resources/js/admin/components/ModuleCard.jsx:84
+msgid "Settings"
 msgstr ""
 
-#: src/Controllers/Setting.php:405
-msgid "Choose a preferred style for the Editor's editing area."
+#: src/admin/class-admin-page.php:250
+msgid "Sorry, you are not allowed to manage options for this site."
 msgstr ""
 
-#: src/Controllers/Setting.php:393
-msgid "Choose a preferred style for the Editor's toolbar."
+#: src/admin/class-admin-page.php:349
+msgid "View GitHub project"
 msgstr ""
 
-#: src/Controllers/Setting.php:489 src/Controllers/Setting.php:555
-msgid "Choose a preferred theme for the syntax highlighter."
+#: src/admin/class-admin-page.php:350
+msgid "Report issues"
 msgstr ""
 
-#: src/Views/metabox/keyword-suggestion-tool.php:40
-msgid "Clear"
-msgstr ""
-
-#: src/Controllers/Setting.php:1154
-msgid "Clear all Settings"
-msgstr ""
-
-#: src/Controllers/Setting.php:1155
-msgid "Clear all settings when uninstalling WP GitHuber MD."
-msgstr ""
-
-#: src/Controllers/Setting.php:678
-msgid "clipboard.js"
-msgstr ""
-
-#: src/Controllers/CustomMediaLibrary.php:70
+#: src/admin/class-media-insert-field.php:43
 msgid "Code type"
 msgstr ""
 
-#: src/Views/metabox/html-to-markdown.php:54
-msgid "Convert"
-msgstr ""
-
-#: src/Controllers/Setting.php:677
-msgid "Copy to Clipboard"
-msgstr ""
-
-#: src/Controllers/Setting.php:851
-msgid "custom"
-msgstr ""
-
-#: src/Controllers/Setting.php:1162
-msgid "Decode Code Blocks"
-msgstr ""
-
-#: src/Controllers/Setting.php:523 src/Controllers/Setting.php:660
-#: src/Controllers/Setting.php:698 src/Controllers/Setting.php:727
-#: src/Controllers/Setting.php:808 src/Controllers/Setting.php:848
-#: src/Controllers/Setting.php:886 src/Controllers/Setting.php:923
-#: src/Controllers/Setting.php:960 src/Controllers/Setting.php:997
-#: src/Controllers/Setting.php:1034 src/Controllers/Setting.php:1052
-msgid "default"
-msgstr ""
-
-#: src/Controllers/Setting.php:1170
-msgid "Default: Rich Editor"
-msgstr ""
-
-#: src/Controllers/Setting.php:271
-msgid "Disable Auto-save"
-msgstr ""
-
-#: src/Controllers/Setting.php:261
-msgid "Disable Revision"
-msgstr ""
-
-#: src/Views/setting/html-to-markdown.php:18
-msgid ""
-"Display a <strong>HTML to Markdown</strong> helper widget beside the "
-"Markdown editor to assist in converting an <strong>old post</strong> into "
-"Markdown. <br />This is just a <strong>preview</strong> toshow what the "
-"converted content would look like in Markdown.<br /><br />Note: Turning on "
-"this option will disable <strong>auto-save</strong> to prevent altering your "
-"original content.<br />If you arenot satisfied with the result, do not click "
-"the <strong>Update</strong> button."
-msgstr ""
-
-#: src/Controllers/Setting.php:683
-msgid ""
-"Display a `Copy` button on the highlighting code block. Copy the text into "
-"clipboard by clicking the button."
-msgstr ""
-
-#: src/Controllers/Setting.php:783
-msgid "Display a TOC in the widget area for single post."
-msgstr ""
-
-#: src/Controllers/Setting.php:1019
-msgid "Display emojis on Markdown editor preview pane and frontend posts."
-msgstr ""
-
-#: src/Controllers/Setting.php:384
-msgid "Display line number in the Markdown Editor."
-msgstr ""
-
-#: src/Views/setting/image-paste.php:18
-msgid ""
-"Easily <a href=\"https://terryl.in/en/githuber-md-image-paste/\" "
-"target=\"_blank\">paste image from clipboard</a> directly into the post "
-"content."
-msgstr ""
-
-#: src/Controllers/Setting.php:404
-msgid "Editing Area"
-msgstr ""
-
-#: src/Controllers/Setting.php:1013
-msgid "Emojify"
-msgstr ""
-
-#: src/Controllers/Setting.php:1014
-msgid "emojify.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:249
-msgid "Enable"
-msgstr ""
-
-#: src/Controllers/Markdown.php:556
+#: src/admin/class-meta-boxes.php:53
+#: src/views/metabox/markdown-per-post.php:21
+#: src/views/metabox/markdown-per-post.php:23
+#: src/views/metabox/markdown-per-post.php:28
 msgid "Enable Markdown"
 msgstr ""
 
-#: src/Controllers/Setting.php:281
-msgid ""
-"Enable spell check on the input. (This feature does not apply to code blocks."
-")"
+#: src/admin/class-meta-boxes.php:60
+msgid "HTML to Markdown"
 msgstr ""
 
-#: src/Views/metabox/keyword-suggestion-tool.php:22
-msgid "Enter a keyword that you want to fetch its related long-tail terms."
+#: src/admin/class-meta-boxes.php:67
+#: src/admin/class-settings-texts.php:140
+msgid "Fetch Remote Image"
 msgstr ""
 
-#. %s: the service provider's name
-#: src/Controllers/ImagePaste.php:93 src/Controllers/ImagePaste.php:108
-#: src/Controllers/ImagePaste.php:125
+#: src/admin/class-settings-texts.php:56
+#: src/admin/class-settings-texts.php:550
+msgid "Every library is bundled with the plugin; nothing is loaded from another site."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:72
+#: resources/js/admin/data/tabs.js:27
+msgid "Writing"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:78
+msgid "Enable"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:79
+msgid "The post types edited with the Markdown editor."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:87
+msgid "Disable Revision"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:88
+msgid "Stop WordPress from keeping revisions of posts."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:95
+msgid "Disable Auto-save"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:96
+msgid "Stop WordPress from saving drafts automatically while you write."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:103
+msgid "Spell Check"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:104
+msgid "Let the browser check the spelling of the text you type (code blocks are not checked)."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:111
+msgid "Match Highlighter"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:112
+msgid "Highlight the other places where the word at the cursor appears."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:118
+msgid "Meta Boxes"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:124
+msgid "HTML-to-Markdown"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:125
+msgid "Add an HTML to Markdown box to the edit screen, to convert an old post into Markdown."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:132
+msgid "Markdown Editor Switcher"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:133
+msgid "Add a switch to the edit screen that turns the Markdown editor on or off for that post."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:141
+msgid "Add a box to the edit screen: when it is ticked, images from other sites are copied into your uploads folder on save."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:147
+msgid "Markdown Editor"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:153
+msgid "Live Preview"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:154
+msgid "Show the editor and a live preview side by side."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:161
+msgid "Sync Scrolling"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:162
+msgid "Keep the preview scrolled to the part you are editing."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:169
+#: src/admin/class-settings-texts.php:202
+msgid "Line Number"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:170
+msgid "Show line numbers in the Markdown editor."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:177
+msgid "Editing Area"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:178
+msgid "The look of the editing area: light or dark."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:187
+msgid "Syntax Highlight: Prism.js"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:188
+msgid "Highlight code blocks with Prism. Only one highlighter runs at a time."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:194
+#: src/admin/class-settings-texts.php:218
+msgid "Theme"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:195
+#: src/admin/class-settings-texts.php:219
+msgid "Choose a preferred theme for the syntax highlighter."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:203
+msgid "Show line numbers in highlighted code blocks."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:211
+msgid "Syntax Highlight: highlight.js"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:212
+msgid "Highlight code blocks with highlight.js. Only one highlighter runs at a time."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:227
+msgid "Copy to Clipboard"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:228
+msgid "Add a Copy button to highlighted code blocks."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:232
+msgid "Image Paste"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:233
+msgid "Paste or drop an image into the Markdown editor to upload it."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:239
+msgid "Storage Space"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:240
+msgid "Where pasted images go: your uploads folder (default) or an image hosting service."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:242
+#: src/admin/class-settings-texts.php:319
+#: src/admin/class-settings-texts.php:356
+msgid "default"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:243
+msgid "imgur.com"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:244
+msgid "sm.ms"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:245
+msgid "chevereto"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:253
+msgid "Imgur Client ID"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:254
+msgid "Required when the chosen storage space is <u>imgur.com</u>."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:261
+msgid "sm.ms API Key"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:262
+msgid "Required when the chosen storage space is <u>sm.ms</u>."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:269
+msgid "Chevereto API URL"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:270
+msgid "Example: https://your-server-domain/api/1/upload"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:277
+msgid "Chevereto API Key"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:278
+msgid "Visit https://your-server-domain/dashboard/settings/api"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:285
+msgid "Upload to Media Library?"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:286
+msgid "Add pasted images to the media library as attachments of the post; when off, only the file is saved in the uploads folder."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:293
+#: src/frontend/class-frontend.php:108
+msgid "Table of Contents"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:294
+msgid "Add a table of contents of the post's headings to single posts."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:300
+msgid "Widget"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:301
+msgid "Show the table of contents in a widget on single posts."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:308
+msgid "Inside a Post"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:309
+msgid "Show the table of contents at the top of the post."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:316
+msgid "Float"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:317
+msgid "Float the table of contents in the post to the left or right."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:320
+msgid "right"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:321
+msgid "left"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:329
+msgid "Border"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:330
+msgid "Draw a border around the table of contents in the post."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:335
+msgid "KaTeX"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:335
+msgid "Typeset math with KaTeX."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:336
+msgid "Mermaid"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:336
+msgid "Draw diagrams and charts written in Mermaid syntax."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:337
+msgid "Flow Chart"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:337
+msgid "Draw flow charts written in flowchart.js syntax."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:338
+msgid "Sequence Diagrams"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:338
+msgid "Draw UML sequence diagrams written as text."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:339
+msgid "MathJax"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:339
+msgid "Typeset LaTeX math with MathJax."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:342
+msgid "Emoji"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:343
+msgid "Turn shortcodes such as :smile: into emoji in posts."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:349
+msgid "Size"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:350
+msgid "The size of emoji in posts."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:372
+#: src/views/metabox/custom-media-library.php:11
+#: resources/js/admin/data/cards.js:112
+msgid "Markdown"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:378
+msgid "Markdown Extra"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:379
+msgid "Add the Markdown Extra syntax: tables, footnotes, definition lists, abbreviations and attributes."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:386
+msgid "GFM Task List"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:387
+msgid "Show GitHub-style task lists (- [ ] and - [x]) as checkboxes."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:393
+msgid "Githuber MD Extensions"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:399
+msgid "HTML5 Figure"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:400
+msgid "Turn an image written with a leading % into a figure, with its title as the caption."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:407
+msgid "Inline Code Block with Keyboard Style"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:408
+msgid "Show inline code in braces, such as {Ctrl}, as a keyboard key."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:422
+msgid "Link Opening Method"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:423
+msgid "Where links in posts open."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:425
+msgid "Same window. (default)"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:426
+msgid "New window."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:434
+msgid "Shortcode"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:435
+msgid "Run shortcodes written in the Markdown."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:442
+msgid "Smart Quotes"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:443
+msgid "Turn straight quotes into curly quotes (wptexturize)."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:450
+msgid "Ampersands in URL"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:451
+msgid "Write & instead of &amp;amp; in the URLs of posts."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:458
+msgid "Yoast SEO Analysis"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:459
+msgid "Let Yoast SEO analyze the readability of the Markdown."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:466
+msgid "Clear all Settings"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:467
+msgid "Delete the plugin's options and post meta when it is uninstalled. Post content is kept."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:474
+msgid "Decode Code Blocks"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:475
+msgid "Turn this on if code blocks show HTML entities such as &amp;lt; after saving (issues #30, #89)."
+msgstr ""
+
+#: src/admin/class-settings-texts.php:482
+msgid "Default: Rich Editor"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:483
+msgid "Posts that are not Markdown yet open in the rich editor or the block editor; posts that are already Markdown keep the Markdown editor."
+msgstr ""
+
+#: src/frontend/class-assets.php:105
+msgid "Copy"
+msgstr ""
+
+#: src/frontend/class-assets.php:106
+msgid "Copied"
+msgstr ""
+
+#: src/frontend/class-assets.php:173
+msgid "WP Githuber MD: the front-end build is missing. Run `make assets` (or `npm run build`) in the plugin folder."
+msgstr ""
+
+#: src/frontend/class-toc-widget.php:27
+msgid "Add a Table of Contents for your article. This widget is for single-post pages only."
+msgstr ""
+
+#: src/frontend/class-toc-widget.php:31
+msgid "Githuber MD: TOC"
+msgstr ""
+
+#: src/frontend/class-toc-widget.php:67
+msgid "New title"
+msgstr ""
+
+#: src/post/class-preview-renderer.php:72
+msgid "The post to preview does not exist."
+msgstr ""
+
+#: src/post/class-revisions.php:24
+msgid "Markdown content"
+msgstr ""
+
+#: src/rest/class-html-to-markdown-controller.php:75
+msgid "HTML to convert."
+msgstr ""
+
+#: src/rest/class-html-to-markdown-controller.php:80
+msgid "Remove tags that have no Markdown equivalent."
+msgstr ""
+
+#: src/rest/class-html-to-markdown-controller.php:85
+msgid "Turn line breaks into hard breaks."
+msgstr ""
+
+#: src/rest/class-html-to-markdown-controller.php:131
+msgid "The HTML is too long to convert."
+msgstr ""
+
+#: src/rest/class-image-controller.php:121
+msgid "No file was uploaded."
+msgstr ""
+
+#: src/rest/class-image-controller.php:131
+#: src/uploads/class-media-library-uploader.php:80
+#: resources/js/editor/index.js:114
+msgid "Error while uploading file."
+msgstr ""
+
+#: src/rest/class-image-controller.php:145
+msgid "Only PNG, JPEG, GIF and WebP images can be uploaded."
+msgstr ""
+
+#: src/rest/class-image-controller.php:168
+msgid "The image is larger than the upload limit."
+msgstr ""
+
+#: src/rest/class-post-markdown-controller.php:57
+msgid "Whether the post uses Markdown."
+msgstr ""
+
+#: src/rest/class-preview-controller.php:62
+msgid "Markdown to preview."
+msgstr ""
+
+#: src/rest/class-preview-controller.php:100
+msgid "The text is too long to preview."
+msgstr ""
+
+#: src/rest/class-settings-controller.php:79
+msgid "Changed settings, by option group and key."
+msgstr ""
+
+#: src/rest/class-settings-controller.php:101
+#: src/rest/trait-post-permission.php:61
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/rest/class-settings-controller.php:127
+#: src/rest/class-settings-controller.php:136
+msgid "The settings must be an object of known option groups."
+msgstr ""
+
+#: src/rest/trait-post-permission.php:38
+msgid "ID of the post being edited."
+msgstr ""
+
+#: src/rest/trait-post-permission.php:74
+msgid "This feature is turned off in the plugin settings."
+msgstr ""
+
+#. translators: %s: the service provider's name
+#: src/uploads/trait-remote-request.php:74
 #, php-format
 msgid "Error while processing your request to %s!"
 msgstr ""
 
-#: src/Controllers/ImagePaste.php:162 src/Controllers/KeywordSuggestion.php:132
-msgid "Error while uploading file."
+#: src/views/message/php-libxml-warning.php:14
+msgid "Markdown Extra parser requires PHP module <strong>libxml</strong> and your system does not have <strong>libxml</strong> installed. Please disable Markdown Extra."
 msgstr ""
 
-#: src/Controllers/Setting.php:299
-msgid ""
-"Everywhere else in your text where <strong>current word</strong> appears "
-"will automatically illuminate."
+#. translators: 1: minimum PHP version, 2: minimum WordPress version, 3: PHP version of the site, 4: WordPress version of the site.
+#: src/views/message/php-version-warning.php:22
+#, php-format
+msgid "WP Githuber MD requires PHP %1$s and WordPress %2$s or later. This site runs PHP %3$s and WordPress %4$s."
 msgstr ""
 
-#: src/Controllers/Setting.php:530 src/Controllers/Setting.php:666
-#: src/Controllers/Setting.php:856 src/Controllers/Setting.php:893
-#: src/Controllers/Setting.php:930 src/Controllers/Setting.php:967
-#: src/Controllers/Setting.php:1004
-msgid "Example"
+#: src/views/message/php-version-warning.php:30
+msgid "Please remove WP Githuber MD or upgrade PHP and WordPress."
 msgstr ""
 
-#: src/Controllers/Setting.php:147
-msgid "Extensions"
-msgstr ""
-
-#: src/Controllers/FetchRemoteImage.php:78 src/Controllers/Setting.php:332
-msgid "Fetch Remote Image"
-msgstr ""
-
-#: src/Views/metabox/fetch-remote-image.php:28
-msgid "Fetch remote images and save them into local folder."
-msgstr ""
-
-#: src/Controllers/Setting.php:517 src/Controllers/Setting.php:654
-#: src/Controllers/Setting.php:692 src/Controllers/Setting.php:842
-#: src/Controllers/Setting.php:880 src/Controllers/Setting.php:917
-#: src/Controllers/Setting.php:954 src/Controllers/Setting.php:991
-#: src/Controllers/Setting.php:1028
-msgid "File Host"
-msgstr ""
-
-#: src/Controllers/Setting.php:802
-msgid "Float"
-msgstr ""
-
-#: src/Controllers/Setting.php:902
-msgid "Flow Chart"
-msgstr ""
-
-#: src/Controllers/Setting.php:903
-msgid "flowchart.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:1111
-msgid "For links in posts, please specify where to open the linked document."
-msgstr ""
-
-#: src/Controllers/Setting.php:1071
-msgid "GFM Task List"
-msgstr ""
-
-#: src/Controllers/Setting.php:1195
-msgid "GitHub Repository"
-msgstr ""
-
-#: src/Controllers/Setting.php:1084
-msgid "Githuber MD Extensions"
-msgstr ""
-
-#: src/wp_utilities/class-widget-toc.php:29
-msgid "Githuber MD: TOC"
-msgstr ""
-
-#: src/Controllers/Markdown.php:333
-msgid "Happy Markdowning!"
-msgstr ""
-
-#: src/Controllers/Setting.php:545
-msgid "Highlight the syntax in your code snippets by Highlight.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:479
-msgid "Highlight the syntax in your code snippets by Prism.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:540
-msgid "highlight.js"
-msgstr ""
-
-#: src/Views/metabox/custom-media-library.php:21
+#: src/views/metabox/custom-media-library.php:12
 msgid "HTML"
 msgstr ""
 
-#: src/Controllers/Setting.php:374
-msgid "HTML Decode"
+#: src/views/metabox/fetch-remote-image.php:19
+msgid "Fetch remote images and save them into local folder."
 msgstr ""
 
-#: src/Controllers/HtmlToMarkdown.php:96
-msgid "HTML to Markdown"
+#: src/views/metabox/html-to-markdown.php:14
+msgid "This tool helps you easily convert an old post into Markdown. If you are not satisfied with the result, do not click the <strong>Update</strong> button."
 msgstr ""
 
-#: src/Controllers/Setting.php:312
-msgid "HTML-to-Markdown"
-msgstr ""
-
-#: src/Controllers/Setting.php:1090
-msgid "HTML5 Figure"
-msgstr ""
-
-#. URI of the plugin
-msgid "https://github.com/terrylinooo/githuber-md"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://terryl.in/"
-msgstr ""
-
-#: src/Views/setting/about-github-repo.php:19
-msgid ""
-"If you have any issues or have found any bugs, please report them at the "
-"following URL."
-msgstr ""
-
-#: src/Controllers/Setting.php:1163
-#, php-format
-msgid ""
-"If you have met issues similar to issue #30, <a href=\"%s\" "
-"target=\"_blank\">#89</a>, try enabling this."
-msgstr ""
-
-#: src/Views/setting/image-paste-media-library.php:21
-msgid ""
-"If you prefer to simply copy and paste images into your article without "
-"worrying about image management, please choose \"No\"."
-msgstr ""
-
-#: src/Views/example/highlight-js.php:14 src/Views/example/prism.php:14
-msgid ""
-"If you switch to another highlighter moudle, you have to update every your "
-"post to take effect.<br />Because only the language files defined in the "
-"code block will be loaded, not all fat packed file."
-msgstr ""
-
-#: src/Controllers/Setting.php:272
-msgid ""
-"If you think the auto-save function is annoying when you're writing, you can "
-"disable it."
-msgstr ""
-
-#: src/Controllers/Setting.php:262
-msgid ""
-"If you think the revision function is annoying when you're writing, you can "
-"disable it."
-msgstr ""
-
-#: src/Controllers/Setting.php:707
-msgid "Image Paste"
-msgstr ""
-
-#: src/Controllers/Setting.php:1042
-msgid "Image Size"
-msgstr ""
-
-#: src/Controllers/Setting.php:722
-msgid ""
-"Images are stored in WordPress's <strong>uploads</strong> folder by default. "
-"However, you can use Imgur instead of the default place."
-msgstr ""
-
-#: src/Controllers/Setting.php:735
-msgid "Imgur Client ID"
-msgstr ""
-
-#: src/Controllers/Setting.php:728
-msgid "imgur.com"
-msgstr ""
-
-#: src/Controllers/Setting.php:1099
-msgid "Inline Code Block with Keyboard Style"
-msgstr ""
-
-#: src/Controllers/Setting.php:793
-msgid "Insert a TOC inside a post header location."
-msgstr ""
-
-#: src/Controllers/Setting.php:792
-msgid "Inside a Post"
-msgstr ""
-
-#: src/Controllers/Setting.php:827
-msgid "KaTex"
-msgstr ""
-
-#: src/Views/example/katex.php:15
-msgid "KaTeX block:"
-msgstr ""
-
-#: src/Views/example/katex.php:25
-msgid "KaTeX inline:"
-msgstr ""
-
-#: src/Controllers/Setting.php:828
-msgid "KaTex.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:342
-msgid "Keyword Suggestion Tool"
-msgstr ""
-
-#: src/Controllers/KeywordSuggestion.php:78
-msgid "Keyword Suggestions"
-msgstr ""
-
-#: src/Controllers/Setting.php:289
-msgid "Language"
-msgstr ""
-
-#: src/Controllers/Setting.php:810
-msgid "left"
-msgstr ""
-
-#: src/Views/metabox/html-to-markdown.php:38
-msgid "Line break"
-msgstr ""
-
-#: src/Controllers/Setting.php:383 src/Controllers/Setting.php:507
-msgid "Line Number"
-msgstr ""
-
-#: src/Controllers/Setting.php:1110
-msgid "Link Opening Method"
-msgstr ""
-
-#: src/Controllers/Setting.php:356
-msgid "Live Preview"
-msgstr ""
-
-#: src/Controllers/Setting.php:1252
-msgid "Maintain social distancing. Wash your hands frequently."
-msgstr ""
-
-#: src/Controllers/Setting.php:137
-#: src/Views/metabox/custom-media-library.php:20
-msgid "Markdown"
-msgstr ""
-
-#: src/Controllers/Setting.php:351
-msgid "Markdown Editor"
-msgstr ""
-
-#: src/Controllers/Setting.php:322
-msgid "Markdown Editor Switcher"
-msgstr ""
-
-#: src/Controllers/Setting.php:1063
-msgid "Markdown Extra"
-msgstr ""
-
-#: src/Views/message/php-libxml-warning.php:18
-#: src/Views/setting/markdown-extra.php:24
-msgid ""
-"Markdown Extra parser requires PHP module <strong>libxml</strong> and your "
-"system does not have <strong>libxml</strong> installed. Please disable "
-"Markdown Extra."
-msgstr ""
-
-#: src/Views/message/php-mbstring-warning.php:18
-msgid ""
-"Markdown parser requires PHP module <strong>mbstring</strong> and your "
-"system does not have <strong>mbstring</strong> installed. Please ask for "
-"your web hosting provider to help you."
-msgstr ""
-
-#: src/Controllers/Setting.php:298
-msgid "Match Highlighter"
-msgstr ""
-
-#: src/Controllers/Setting.php:976
-msgid "MathJax"
-msgstr ""
-
-#: src/Views/example/mathjax.php:15
-msgid "MathJax block:"
-msgstr ""
-
-#: src/Controllers/Setting.php:982
-msgid ""
-"MathJax displays mathematical notation in web browsers, using LaTeX markup. "
-msgstr ""
-
-#: src/Views/example/mathjax.php:25
-msgid "MathJax inline:"
-msgstr ""
-
-#: src/Controllers/Setting.php:977
-msgid "MathJax.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:865
-msgid "Mermaid"
-msgstr ""
-
-#: src/Controllers/Setting.php:866
-msgid "mermaid.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:306
-msgid "Meta Boxes"
-msgstr ""
-
-#: src/Controllers/Setting.php:142
-msgid "Modules"
-msgstr ""
-
-#: src/Views/setting/theme-description.php:24
-msgid ""
-"Mynote is a WordPress theme built for developer. Click <a href=\"https:"
-"//wordpress.org/themes/mynote/\" target=\"_blank\">here</a> to download it "
-"from WordPress theme dictionary."
-msgstr ""
-
-#: src/Controllers/Setting.php:1116
-msgid "New window."
-msgstr ""
-
-#: src/Views/metabox/html-to-markdown.php:33
-#: src/Views/metabox/html-to-markdown.php:44
-msgid "No"
-msgstr ""
-
-#: src/Views/setting/image-paste-media-library.php:24
-msgid "Notice: This setting only works when Storage Space is set to `default`."
-msgstr ""
-
-#: src/Controllers/Setting.php:1171
-msgid ""
-"Notice: Your users might be confused because if they switch to the Markdown "
-"editor and then switch back to the Rich editor or Gutenberg, the Markdown "
-"text for that single post will be lost. This is because the Rich editor and "
-"Markdown editor use different fields to store data."
-msgstr ""
-
-#: src/Controllers/ImagePaste.php:111 src/Controllers/ImagePaste.php:132
-msgid "PHP Curl is not installed on your system."
-msgstr ""
-
-#: src/Views/message/php-version-warning.php:19
-msgid "Please remove WP Githuber MD or upgrade your PHP version."
-msgstr ""
-
-#: src/Controllers/Setting.php:290
-msgid "Please specify your language for spell check in the setting above."
-msgstr ""
-
-#: src/Controllers/Setting.php:1123
-msgid ""
-"Please understand that shortcode is processed to HTML by PHP, not JavaScript,"
-" therefore live-preview panel does not support it."
-msgstr ""
-
-#: src/Controllers/Setting.php:152
-msgid "Preferences"
-msgstr ""
-
-#: src/Controllers/Setting.php:474
-msgid "prism.js"
-msgstr ""
-
-#: src/Views/metabox/keyword-suggestion-tool.php:41
-msgid "Query"
-msgstr ""
-
-#: src/Views/metabox/html-to-markdown.php:53
-msgid "Reload page"
-msgstr ""
-
-#: src/Controllers/Setting.php:1139
-msgid "Replace `&amp;amp;` to `&` in URLs."
-msgstr ""
-
-#: src/Controllers/Setting.php:1241
-msgid "Report an issue"
-msgstr ""
-
-#: src/Controllers/Setting.php:1290
-msgid "Report issues"
-msgstr ""
-
-#: src/Views/setting/image-paste-imgur.php:18
-msgid ""
-"Required when the chosen storage space is <u>imgur.com</u>. If you don’t "
-"have one, <a href=\"https://api.imgur.com/oauth2/addclient\" "
-"target=\"_blank\">sign up</a> here."
-msgstr ""
-
-#: src/Views/setting/image-paste-smms.php:18
-msgid ""
-"Required when the chosen storage space is <u>sm.ms</u>. If you don’t have "
-"one, <a href=\"https://sm.ms/home/apitoken\" target=\"_blank\">sign up</a> "
-"here."
-msgstr ""
-
-#: src/Controllers/Setting.php:809
-msgid "right"
-msgstr ""
-
-#: src/Controllers/Setting.php:1115
-msgid "Same window. (default)"
-msgstr ""
-
-#: src/Controllers/Setting.php:939
-msgid "Sequence Diagrams"
-msgstr ""
-
-#: src/Controllers/Setting.php:940
-msgid "sequence-diagrams.js"
-msgstr ""
-
-#: src/Controllers/Setting.php:1271
-msgid "Settings"
-msgstr ""
-
-#: src/Controllers/Setting.php:1122
-msgid "Shortcode"
-msgstr ""
-
-#: src/Controllers/Setting.php:508
-msgid "Show line number in code area?"
-msgstr ""
-
-#: src/Controllers/Setting.php:729
-msgid "sm.ms"
-msgstr ""
-
-#: src/Controllers/Setting.php:746
-msgid "sm.ms API Key"
-msgstr ""
-
-#: src/Controllers/Setting.php:1130
-msgid "Smart Quotes"
-msgstr ""
-
-#: src/Controllers/Setting.php:280
-msgid "Spell Check"
-msgstr ""
-
-#: src/Controllers/Setting.php:357
-msgid ""
-"Split editor into two panes to display a live preview when editing post."
-msgstr ""
-
-#: src/Controllers/Setting.php:1253
-msgid "Stay at home. Write your articles with Githuber MD."
-msgstr ""
-
-#: src/Controllers/Setting.php:721
-msgid "Storage Space"
-msgstr ""
-
-#: src/Views/metabox/html-to-markdown.php:27
+#: src/views/metabox/html-to-markdown.php:19
 msgid "Strip tags"
 msgstr ""
 
-#: src/Views/setting/markdown-extra.php:18
-msgid ""
-"Support <a href=\"https://michelf.ca/projects/php-markdown/extra/\" "
-"target=\"_blank\">Markdown Extra</a>."
-msgstr ""
-
-#: src/Controllers/Setting.php:908
-msgid ""
-"Support <a href=\"https://terryl.in/en/githuber-md-flow-chart/\" "
-"target=\"_blank\">flowchart.js</a> to draws simple SVG flow chart diagrams."
-msgstr ""
-
-#: src/Controllers/Setting.php:833
-msgid ""
-"Support <a href=\"https://terryl.in/en/githuber-md-katax/\" "
-"target=\"_blank\">KaTeX</a> math typesetting."
-msgstr ""
-
-#: src/Controllers/Setting.php:871
-msgid ""
-"Support <a href=\"https://terryl.in/en/githuber-md-mermaid/\" "
-"target=\"_blank\">Mermaid.js</a>, a Markdownish Syntax for Generating Charts."
-msgstr ""
-
-#: src/Controllers/Setting.php:945
-msgid ""
-"Support <a href=\"https://terryl.in/en/githuber-md-sequence-diagrams/\" "
-"target=\"_blank\">js-sequence-diagrams</a> to turn text into vector UML "
-"sequence diagrams."
-msgstr ""
-
-#: src/Controllers/Setting.php:1072
-msgid "Support Github Flavored Markdown task lists."
-msgstr ""
-
-#: src/Controllers/Setting.php:773
-msgid "Support Table of Contents."
-msgstr ""
-
-#: src/Controllers/Setting.php:1147
-msgid "Support Yoast SEO readability analysis."
-msgstr ""
-
-#: src/Controllers/Setting.php:365
-msgid "Sync Scrolling"
-msgstr ""
-
-#: src/Controllers/Setting.php:366
-msgid "Synchronize scrolling of two editor panes by content."
-msgstr ""
-
-#: src/Controllers/Setting.php:471 src/Controllers/Setting.php:537
-msgid "Syntax Highlight"
-msgstr ""
-
-#: src/Controllers/Setting.php:768 src/Modules/Toc.php:54
-msgid "Table of Contents"
-msgstr ""
-
-#. Author of the plugin
-msgid "Terry Lin"
-msgstr ""
-
-#: src/Views/example/flowchart.php:30 src/Views/example/gfm-task-list.php:22
-#: src/Views/example/inline-code-keyboard-style.php:25
-#: src/Views/example/katex.php:33 src/Views/example/mathjax.php:33
-#: src/Views/example/mermaid.php:33 src/Views/example/sequence.php:25
-msgid "The Markdown text above will be rendered to:"
-msgstr ""
-
-#: src/Views/example/html5-figure.php:22
-msgid "The Markdown text above will be transformed to:"
-msgstr ""
-
-#: src/Views/message/php-version-warning.php:18
-#, php-format
-msgid ""
-"The minimum required PHP version for WP Githuber MD is PHP <strong>5.3."
-"6</strong>, and yours is <strong>%1s</strong>."
-msgstr ""
-
-#: src/Controllers/Setting.php:488 src/Controllers/Setting.php:554
-#: src/Controllers/Setting.php:1202
-msgid "Theme"
-msgstr ""
-
-#: src/Views/setting/markdown-editor-switcher.php:19
-msgid ""
-"This feature is for specific posts you don't want to use Markdown, allows "
-"you switch your Markdown editor to Rich editor (or Gutenberg)"
-msgstr ""
-
-#: src/Views/setting/image-paste-media-library.php:19
-msgid ""
-"This is Media Library that copy-paste images will be uploaded to, and "
-"generates different sizes of thumbnail."
-msgstr ""
-
-#: src/Views/setting/smart-quotes.php:19
-msgid ""
-"This is WordPress default, you should not turn it off unless you know what "
-"you do."
-msgstr ""
-
-#: src/Controllers/Setting.php:343
-msgid ""
-"This keyword suggestion tool can give you a list of long-tail terms based on "
-"the keyword you enter. If you are good in On-page SEO skills, it will help "
-"you a lot in writing. Data source is from Google Suggestions."
-msgstr ""
-
-#: src/Controllers/Setting.php:479 src/Controllers/Setting.php:545
-msgid "This option is not available if you choose another highlighter modules."
-msgstr ""
-
-#: src/Views/metabox/html-to-markdown.php:22
-msgid ""
-"This tool helps you easily convert an old post into Markdown. If you are not "
-"satisfied with the result, do not click the <strong>Update</strong> button."
-msgstr ""
-
-#: src/Controllers/Setting.php:392
-msgid "Toolbar"
-msgstr ""
-
-#: src/Controllers/Setting.php:757
-msgid "Upload to Media Library?"
-msgstr ""
-
-#: src/Views/setting/image-paste-imgur.php:24
-msgid ""
-"Uploading images to Imgur is unavailable because that <strong>PHP "
-"CURL</strong> is not installed on your system."
-msgstr ""
-
-#: src/Controllers/Setting.php:518 src/Controllers/Setting.php:655
-#: src/Controllers/Setting.php:693 src/Controllers/Setting.php:843
-#: src/Controllers/Setting.php:881 src/Controllers/Setting.php:918
-#: src/Controllers/Setting.php:955 src/Controllers/Setting.php:992
-#: src/Controllers/Setting.php:1029
-msgid "Use this library with a CDN service or self-hosted (default)?"
-msgstr ""
-
-#: src/Controllers/Setting.php:1188 src/Controllers/Setting.php:1242
-msgid "Version"
-msgstr ""
-
-#: src/Controllers/Setting.php:1289
-msgid "View GitHub project"
-msgstr ""
-
-#: src/Controllers/Setting.php:1043
-msgid "What size would you want the emojis to be in your posts."
-msgstr ""
-
-#: src/Controllers/Setting.php:250
-msgid "Which post types you would like to enable Markdown editor for."
-msgstr ""
-
-#: src/Controllers/Setting.php:782
-msgid "Widget"
-msgstr ""
-
-#: src/Controllers/Setting.php:803
-msgid "Would you like to float the TOC in the post to left or right?"
-msgstr ""
-
-#: src/Controllers/Setting.php:817
-msgid "Would you like to show the border of the TOC in the post?"
-msgstr ""
-
-#. Name of the plugin
-#: src/Controllers/Setting.php:1222
-msgid "WP Githuber MD"
-msgstr ""
-
-#: src/Controllers/Setting.php:1221
-msgid "WP Githuber MD "
-msgstr ""
-
-#: src/Views/setting/about-github-repo.php:24
-#, php-format
-msgid ""
-"WP Githuber MD recommends you install %s to increase your website security."
-msgstr ""
-
-#: src/Controllers/Setting.php:244
-msgid "Writing"
-msgstr ""
-
-#: src/Views/metabox/html-to-markdown.php:31
-#: src/Views/metabox/html-to-markdown.php:42
+#: src/views/metabox/html-to-markdown.php:23
+#: src/views/metabox/html-to-markdown.php:34
 msgid "Yes"
 msgstr ""
 
-#: src/Controllers/Setting.php:1146
-msgid "Yoast SEO Analysis"
+#: src/views/metabox/html-to-markdown.php:25
+#: src/views/metabox/html-to-markdown.php:36
+msgid "No"
 msgstr ""
 
-#: src/Controllers/Setting.php:235
-msgid "Your system language is not supported."
+#: src/views/metabox/html-to-markdown.php:30
+msgid "Line break"
 msgstr ""
 
-#: src/Controllers/Setting.php:233
-msgid "Your system language is supported."
+#: src/views/metabox/html-to-markdown.php:45
+msgid "Reload page"
+msgstr ""
+
+#: src/views/metabox/html-to-markdown.php:46
+msgid "Convert"
+msgstr ""
+
+#: resources/js/admin/App.jsx:192
+msgid "Settings saved."
+msgstr ""
+
+#: resources/js/admin/App.jsx:197
+msgid "The settings could not be saved."
+msgstr ""
+
+#: resources/js/admin/App.jsx:261
+msgid "Delete all settings on uninstall?"
+msgstr ""
+
+#: resources/js/admin/App.jsx:265
+msgid "Cancel"
+msgstr ""
+
+#: resources/js/admin/App.jsx:275
+msgid "Turn on"
+msgstr ""
+
+#: resources/js/admin/App.jsx:280
+msgid "When the plugin is uninstalled, its options and post meta will be deleted. Post content, including the Markdown, is kept."
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:99
+#: resources/js/admin/pages/Settings.jsx:44
+msgid "Version"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:105
+msgid "Githuber MD pages"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:142
+msgid "Settings sections"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:196
+msgid "You have unsaved changes."
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:197
+msgid "All changes saved"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:207
+msgid "Saving…"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:208
+msgid "Save Changes"
+msgstr ""
+
+#: resources/js/admin/components/Field.jsx:215
+msgid "Turn the feature on to change this."
+msgstr ""
+
+#: resources/js/admin/components/InfoPopover.jsx:28
+msgid "More info"
+msgstr ""
+
+#: resources/js/admin/components/Input.jsx:88
+msgid "Enter a URL that starts with http:// or https://."
+msgstr ""
+
+#: resources/js/admin/components/Modal.jsx:110
+msgid "Close"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:21
+msgid "Front end"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:24
+#: resources/js/admin/data/tabs.js:44
+msgid "Editor"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:27
+msgid "Saved HTML"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:30
+msgid "Tool"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:47
+msgid "What this feature affects"
+msgstr ""
+
+#: resources/js/admin/components/Toast.jsx:104
+msgid "Dismiss notification"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:24
+#: resources/js/admin/data/tabs.js:83
+msgid "Code"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:50
+msgid "Math"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:68
+msgid "Diagrams"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:92
+#: resources/js/admin/data/tabs.js:134
+msgid "Content"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:142
+#: resources/js/admin/data/tabs.js:60
+msgid "Editor tools"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:23
+msgid "General"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:37
+msgid "Uninstall"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:48
+msgid "Markdown editor"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:107
+msgid "Math & diagrams"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:153
+msgid "Markdown syntax"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:163
+msgid "Output"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:177
+#: resources/js/admin/pages/Settings.jsx:40
+msgid "About"
+msgstr ""
+
+#: resources/js/admin/pages/Dashboard.jsx:37
+msgid "Turn features on or off, then save. Each card shows what the feature affects: the front end, the editor, the saved HTML, or a tool."
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:48
+msgid "GitHub Repository"
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:61
+msgid "Report an issue"
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:120
+msgid "The per-post Markdown switch is off: without it, authors cannot move a post to the Markdown editor."
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:133
+msgid "The selected service is not set up completely, so images are uploaded to the media library."
+msgstr ""
+
+#. translators: %s: name of the syntax highlighter that was switched off
+#: resources/js/admin/utils/notes.js:15
+#, js-format
+msgid "Only one highlighter runs. %s was switched off."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:30
+msgid "The button appears on highlighted code blocks that name a language."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:34
+msgid "Syntax: `$$ … $$` inline and ```katex blocks. KaTeX and MathJax can both be on."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:38
+msgid "Syntax: `$ … $` inline and ```mathjax blocks. KaTeX and MathJax can both be on."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:42
+msgid "While this is on, autosave is off on the Markdown editor for authors, editors and administrators."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:46
+msgid "HTML to Markdown also turns autosave off while it is on."
+msgstr ""
+
+#: resources/js/editor/create-editor.js:61
+msgid "Happy Markdowning!"
+msgstr ""
+
+#. translators: 1: file name, 2: error message
+#: resources/js/editor/index.js:107
+#, js-format
+msgid "Could not upload %1$s: %2$s"
+msgstr ""
+
+#: resources/js/editor/index.js:158
+msgid "The preview could not be updated."
+msgstr ""
+
+#: resources/js/editor/index.js:198
+msgid "The HTML could not be converted."
+msgstr ""
+
+#: resources/js/editor/index.js:215
+msgid "This post is written in HTML. The Markdown editor shows it as it is."
+msgstr ""
+
+#: resources/js/editor/index.js:219
+msgid "Convert to Markdown"
+msgstr ""
+
+#: resources/js/editor/index.js:255
+msgid "The setting could not be saved."
+msgstr ""
+
+#: resources/js/editor/index.js:262
+msgid "Switching the editor reloads the page. Unsaved changes will be lost. Once the post is saved from the rich editor, its HTML replaces the Markdown source; earlier revisions keep it. Continue?"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:43
+#: resources/js/editor/toolbar.js:194
+msgid "Undo"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:49
+#: resources/js/editor/toolbar.js:195
+msgid "Redo"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:56
+#: resources/js/editor/toolbar.js:196
+msgid "Bold"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:62
+#: resources/js/editor/toolbar.js:197
+msgid "Italic"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:68
+#: resources/js/editor/toolbar.js:198
+msgid "Strikethrough"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:74
+#: resources/js/editor/toolbar.js:199
+msgid "Quote"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:80
+#: resources/js/editor/toolbar.js:200
+msgid "Heading"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:91
+#: resources/js/editor/toolbar.js:201
+msgid "Bulleted list"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:97
+#: resources/js/editor/toolbar.js:202
+msgid "Numbered list"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:103
+msgid "Horizontal rule"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:110
+#: resources/js/editor/toolbar.js:203
+msgid "Link"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:116
+#: resources/js/editor/toolbar.js:204
+msgid "Image"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:122
+#: resources/js/editor/toolbar.js:205
+msgid "Inline code"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:128
+#: resources/js/editor/toolbar.js:206
+msgid "Code block"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:134
+msgid "Table"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:140
+msgid "Read more"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:146
+msgid "Page break"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:153
+msgid "Edit only"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:160
+#: resources/js/editor/toolbar.js:207
+msgid "Split"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:167
+#: resources/js/editor/toolbar.js:208
+msgid "Preview only"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:174
+#: resources/js/editor/toolbar.js:209
+msgid "Fullscreen"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:180
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:210
+msgid "Save"
+msgstr ""
+
+#: resources/js/editor/toolbar.js:211
+msgid "Search"
 msgstr ""

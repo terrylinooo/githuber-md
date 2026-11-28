@@ -1,0 +1,138 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-unit:
+    name: Lint, PHPUnit, Vitest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tools image
+        run: make build
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Build assets
+        run: make assets
+
+      - name: Lint
+        run: make lint
+
+      - name: PHPUnit (golden + integration)
+        run: make test.php
+
+      - name: Vitest
+        run: make test.js
+
+  php74:
+    name: PHPUnit on PHP 7.4 (WordPress 7.1 and 6.7)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tools images
+        run: make build
+
+      - name: Install dependencies
+        run: |
+          make install
+          make compat.install
+
+      - name: Build assets
+        run: make assets
+
+      - name: PHP 7.4 syntax of the release tree
+        run: make lint.php74
+
+      - name: PHPUnit on PHP 7.4, WordPress 7.1 and WordPress 6.7
+        run: make test.php.matrix
+
+  e2e-min:
+    name: Playwright on WordPress 6.7
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tools image
+        run: make build
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Playwright on WordPress 6.7
+        run: make test.e2e.min
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-wp67
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  dist:
+    name: Release zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tools image
+        run: make build
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Build the zip and check its contents
+        run: make dist
+
+      - name: Install the zip on a clean WordPress (@dist)
+        run: make test.dist
+
+      - name: Install the zip on a multisite network (@multisite)
+        run: make test.multisite
+
+  e2e:
+    name: Playwright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tools image
+        run: make build
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Build assets
+        run: make assets
+
+      - name: Start WordPress
+        run: make wp.install
+
+      - name: Playwright
+        run: make test.e2e
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

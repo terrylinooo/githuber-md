@@ -1,0 +1,18 @@
+{
+	"headings": [
+		{
+			"tag": "h2",
+			"text": "Second section",
+			"id": "toc-0",
+			"inPost": true,
+			"inContent": true
+		}
+	],
+	"postToc": "<ol><li><a href=\"#toc-0\">Second section</a></li></ol>",
+	"postTocLinks": [
+		{
+			"href": "#toc-0",
+			"text": "Second section"
+		}
+	]
+}

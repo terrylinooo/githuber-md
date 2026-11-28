@@ -1,0 +1,88 @@
+{
+	"note": "Recorded at refs/checkpoints/p2a-done (jQuery-TOC 0.0.6) on the classic fixture theme with the TOC widget, post e2e-toc-levels.",
+	"headings": [
+		{
+			"tag": "h2",
+			"text": "One",
+			"id": "toc-0"
+		},
+		{
+			"tag": "h3",
+			"text": "One point one",
+			"id": "toc-1"
+		},
+		{
+			"tag": "h3",
+			"text": "Kept id",
+			"id": "kept-id"
+		},
+		{
+			"tag": "h2",
+			"text": "Two",
+			"id": "with%2520space"
+		},
+		{
+			"tag": "h4",
+			"text": "Deep",
+			"id": "toc-4"
+		},
+		{
+			"tag": "h2",
+			"text": "Three",
+			"id": "toc-5"
+		}
+	],
+	"postTocLinks": [
+		{
+			"href": "#toc-0",
+			"text": "One"
+		},
+		{
+			"href": "#toc-1",
+			"text": "One point one"
+		},
+		{
+			"href": "#kept-id",
+			"text": "Kept id"
+		},
+		{
+			"href": "#with%20space",
+			"text": "Two"
+		},
+		{
+			"href": "#toc-4",
+			"text": "Deep"
+		},
+		{
+			"href": "#toc-5",
+			"text": "Three"
+		}
+	],
+	"widgetTocLinks": [
+		{
+			"href": "#toc-0",
+			"text": "One"
+		},
+		{
+			"href": "#toc-1",
+			"text": "One point one"
+		},
+		{
+			"href": "#kept-id",
+			"text": "Kept id"
+		},
+		{
+			"href": "#with%2520space",
+			"text": "Two"
+		},
+		{
+			"href": "#toc-4",
+			"text": "Deep"
+		},
+		{
+			"href": "#toc-5",
+			"text": "Three"
+		}
+	],
+	"postToc": "<ol><li><a href=\"#toc-0\">One</a><ol><li><a href=\"#toc-1\">One point one</a></li><li><a href=\"#kept-id\">Kept id</a></li></ol></li><li><a href=\"#with%20space\">Two</a><ol><li><ol><li><a href=\"#toc-4\">Deep</a></li></ol></li></ol></li><li><a href=\"#toc-5\">Three</a></li></ol>"
+}

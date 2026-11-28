@@ -1,0 +1,16 @@
+{
+    "filtered_equals_source": false,
+    "edit_equals_source": true,
+    "resave_content_same": true,
+    "resave_filtered_same": true,
+    "meta": {
+        "_is_githuber_markdown": "1",
+        "_githuber_prismjs": "javascript,clike,typescript,tsx,jsx,cpp,c,csharp,python,ruby,bash,css,scss,sql,json,yaml,go,rust,markup,php-extras,php",
+        "_githuber_highlightjs": "javascript,typescript,cpp,c,python,ruby,bash,css,scss,sql,json,yaml,go,rust",
+        "_is_githuber_sequence": "",
+        "_is_githuber_flow_chart": "",
+        "_is_githuber_katex": "",
+        "_is_githuber_mathjax": "",
+        "_is_githuber_mermaid": ""
+    }
+}

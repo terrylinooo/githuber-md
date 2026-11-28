@@ -1,0 +1,72 @@
+# Throwaway WordPress sites for the release checks (docs/architecture.md P5
+# items 4, 7 and 8): `make test.dist`, `make test.multisite` and
+# `make test.e2e.min`. Each runs as its own Compose project (-p) with its own
+# database volume and is removed afterwards; the dev site and the test
+# database are not touched.
+#
+# The wordpress container has no bind mount of the repository: the plugin is
+# installed from the release zip (dist/, read-only) or, for the minimum
+# WordPress run, from the dist staging copy mounted as the plugin folder.
+
+x-db-env: &db-env
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wp_user
+  WORDPRESS_DB_PASSWORD: wp_pass
+
+x-wp-config: &wp-config
+  WORDPRESS_DEBUG: "1"
+  WORDPRESS_CONFIG_EXTRA: |
+    define( 'WP_DEBUG_LOG', true );
+    define( 'WP_DEBUG_DISPLAY', false );
+    define( 'WP_ENVIRONMENT_TYPE', 'local' );
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp_user
+      MARIADB_PASSWORD: wp_pass
+      MARIADB_ROOT_PASSWORD: root_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  wordpress:
+    image: ${WP_IMAGE:-wordpress:php8.3-apache}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8100}:80"
+    environment:
+      <<: [*db-env, *wp-config]
+    volumes:
+      - wp_data:/var/www/html
+      - ${PLUGIN_SOURCE:-../../dist}:${PLUGIN_TARGET:-/dist}:ro
+      - ../../tests/e2e/fixtures/themes/githuber-classic:/var/www/html/wp-content/themes/githuber-classic:ro
+
+  cli:
+    image: ${WP_CLI_IMAGE:-wordpress:cli-php8.3}
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *db-env
+    volumes:
+      - wp_data:/var/www/html
+      - ${PLUGIN_SOURCE:-../../dist}:${PLUGIN_TARGET:-/dist}:ro
+      - ../../tests/e2e/fixtures/themes/githuber-classic:/var/www/html/wp-content/themes/githuber-classic:ro
+      - ./prepare.php:/prepare.php:ro
+      # The CLI (not the site) reads the E2E fixtures and settings profiles.
+      - ../..:/repo:ro
+
+volumes:
+  db_data:
+  wp_data:

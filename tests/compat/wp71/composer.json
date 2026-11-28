@@ -1,0 +1,23 @@
+{
+    "name": "terrylinooo/githuber-md-compat-tests-wp71",
+    "description": "Tests-only dependencies of the minimum-version PHPUnit run: PHP 7.4 with the WordPress 7.1 test libraries of the main manifest (docs/architecture.md P5 item 7, round 22). Installed into tests/compat/wp71/vendor, which docker-compose.yml mounts as vendor/ for the php74 service only.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "erusev/parsedown": "1.7.4",
+        "erusev/parsedown-extra": "0.8.1",
+        "league/html-to-markdown": "5.1.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^4.0",
+        "wp-phpunit/wp-phpunit": "7.1.3",
+        "roots/wordpress-no-content": "7.1.3"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true
+    }
+}

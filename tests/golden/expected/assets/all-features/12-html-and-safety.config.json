@@ -1,0 +1,28 @@
+{
+    "features": {
+        "prism": {
+            "theme": "default",
+            "lineNumbers": false
+        },
+        "highlight": {
+            "theme": "default"
+        },
+        "katex": true,
+        "mathjax": true,
+        "mermaid": true,
+        "flowchart": true,
+        "sequence": true,
+        "clipboard": true,
+        "emoji": true,
+        "toc": {
+            "post": true,
+            "widget": true
+        },
+        "linkTarget": "_blank"
+    },
+    "contentSelector": "",
+    "text": {
+        "copy": "Copy",
+        "copied": "Copied"
+    }
+}
