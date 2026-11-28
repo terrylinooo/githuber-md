@@ -99,6 +99,16 @@ foreach ( $githuber_paths as $githuber_path ) {
 		$githuber_errors[] = "Not allowed: {$githuber_path}";
 	}
 
+	// A package ships only its PHP code and licence (bin/build-dist.php).
+	if ( 'vendor' === $githuber_parts[0] && isset( $githuber_parts[3] ) && in_array( $githuber_parts[1], array( 'erusev', 'league' ), true ) ) {
+		$githuber_file = end( $githuber_parts );
+		$githuber_dirs = array_map( 'strtolower', array_slice( $githuber_parts, 3, -1 ) );
+
+		if ( array_intersect( $githuber_dirs, array( 'test', 'tests', 'bin', 'doc', 'docs', 'example', 'examples' ) ) || ! preg_match( '/^(?:.+\.php|LICEN[CS]E(?:\.(?:txt|md))?)$/i', $githuber_file ) ) {
+			$githuber_errors[] = "Package file that does not run: {$githuber_path}";
+		}
+	}
+
 	if ( 'vendor' === $githuber_parts[0] && isset( $githuber_parts[1] ) ) {
 		if ( ! in_array( $githuber_parts[1], $githuber_vendor_allowed, true ) ) {
 			$githuber_errors[] = "Vendor package not allowed: {$githuber_path}";
