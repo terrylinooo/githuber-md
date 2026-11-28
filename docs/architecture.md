@@ -1213,7 +1213,7 @@ Risks
 For P5, not P4b
 
 - `README.md` / `README.txt`: features, upgrade notice (now including the removed global helper functions, the keyword tool, the trimmed About tab, and the site-wide admin stylesheet being gone), changelog, new screenshots; `.distignore` and release workflow dry run; version 2.0.0.
-- Deciding which files in `assets/images/` are still needed (demo GIFs, theme screenshot, `donate_qr.png`, logos) now that the About tab is trimmed: an author-content decision that goes with the readme screenshots.
+- Deciding which files in `assets/images/` are still needed (demo GIFs, theme screenshot, `donate_qr.png`, logos) now that the About tab is trimmed: an author-content decision that goes with the readme screenshots. *Done after release review:* the unreferenced files were deleted; `assets/images/` keeps `icon.svg` (the plugin mark, the only image the plugin uses) and the README images, which `.distignore` keeps out of the zip.
 - `modulepreload` hints from post meta, accessibility pass, PHP 7.4 / WordPress 6.7 matrix, multisite smoke test.
 - Translations of anything P5 itself adds or rewords; P4b leaves the catalogues complete for the strings that exist at `p4b-done`.
 
@@ -1387,7 +1387,7 @@ Naming: `airygen-…` / `airygen_…` class names become `githuber-md-…`; `dat
 
 Menu (follows `Menu::create_options_page()`): a top-level menu **"Githuber MD"**, capability `manage_options`, position 59 (directly after Airygen SEO's 58 when both are installed), SVG data-URI icon (the Markdown mark). Submenus: **Dashboard** (slug `githuber-md`, the parent slug, so the first item is the dashboard) and **Settings** (slug `githuber-md-settings`). Both render the same root element; the app shows the page named by the slug and switches between the two without a reload (`history.pushState`, and it moves the `current` class in `#adminmenu`). The old address `options-general.php?page=githuber-md` redirects to `admin.php?page=githuber-md` on `admin_init` (bookmarks, and the plugin row's "Settings" link, which now points to the settings page).
 
-Dashboard: a short header (logo from `assets/images/logo.png`, version), then feature cards in groups, then Save. Each card: icon, title, one-line description, trait icons, the enable toggle, and a "Settings" button when the feature has settings of its own (it opens the settings page on the right tab and scrolls to the feature's section). Traits replace airygen's four with ours: **Front end** (adds output or scripts on the site), **Editor** (changes the edit screen), **Saved HTML** (changes what is stored when a post is saved), **Tool** (a meta box or action).
+Dashboard: a short header (logo from `assets/images/logo.png`, version; replaced by the plugin mark `assets/images/icon.svg` after release review), then feature cards in groups, then Save. Each card: icon, title, one-line description, trait icons, the enable toggle, and a "Settings" button when the feature has settings of its own (it opens the settings page on the right tab and scrolls to the feature's section). Traits replace airygen's four with ours: **Front end** (adds output or scripts on the site), **Editor** (changes the edit screen), **Saved HTML** (changes what is stored when a post is saved), **Tool** (a meta box or action).
 
 | Group | Card | Option (group) | Traits | Own settings |
 |---|---|---|---|---|
