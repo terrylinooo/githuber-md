@@ -46,7 +46,7 @@ $githuber_paths = array_map(
 );
 
 // Must be there: files, and directories (a prefix with at least one file).
-$githuber_required = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src/', 'build/entries.php', 'build/js/', 'languages/', 'assets/images/', 'vendor/autoload.php', 'vendor/composer/', 'vendor/erusev/parsedown/', 'vendor/erusev/parsedown-extra/', 'vendor/league/html-to-markdown/' );
+$githuber_required = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src/', 'build/entries.php', 'build/js/', 'languages/', 'assets/images/icon.svg', 'vendor/autoload.php', 'vendor/composer/', 'vendor/erusev/parsedown/', 'vendor/erusev/parsedown-extra/', 'vendor/league/html-to-markdown/' );
 
 foreach ( $githuber_required as $githuber_want ) {
 	$githuber_found = false;
@@ -58,6 +58,17 @@ foreach ( $githuber_required as $githuber_want ) {
 	}
 	if ( ! $githuber_found ) {
 		$githuber_errors[] = "Missing: {$githuber_want}";
+	}
+}
+
+// Only these may sit at the top of the plugin directory, so a new
+// development file in the repository root fails here until .distignore
+// lists it.
+$githuber_top_allowed = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src', 'build', 'languages', 'assets', 'vendor' );
+
+foreach ( $githuber_paths as $githuber_path ) {
+	if ( '' !== $githuber_path && ! in_array( strtok( $githuber_path, '/' ), $githuber_top_allowed, true ) ) {
+		$githuber_errors[] = "Not allowed at the top level: {$githuber_path}";
 	}
 }
 
@@ -78,6 +89,10 @@ foreach ( $githuber_paths as $githuber_path ) {
 			$githuber_errors[] = "Dotfile: {$githuber_path}";
 			break;
 		}
+	}
+
+	if ( preg_match( '#^assets/images/(screenshot-|wp-githuber-md-cover)#', $githuber_path ) ) {
+		$githuber_errors[] = "README image in the zip: {$githuber_path}";
 	}
 
 	if ( preg_match( '/\.map$/', $githuber_path ) || in_array( $githuber_path, array( 'README.md', 'composer.json', 'composer.lock', 'package.json', 'Makefile' ), true ) ) {

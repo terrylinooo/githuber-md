@@ -14,6 +14,7 @@ phpunit.xml.dist
 eslint.config.mjs
 vitest.config.js
 vite.config.js
+tailwind.config.cjs
 resources
 playwright.config.js
 .prettierrc.cjs
@@ -25,9 +26,11 @@ tests
 test-results
 playwright-report
 
-# Docs
+# Docs, and the images only they show (README.md, README.txt).
 README.md
 docs
+assets/images/screenshot-*
+assets/images/wp-githuber-md-cover.png
 
 # Packaging output and local tooling (docs/architecture.md P5 item 3).
 # vendor/ is not copied: bin/build-dist.php installs the runtime packages
