@@ -34,6 +34,23 @@ class Test_Save_Path extends Githuber_Test_Case {
 	}
 
 	/**
+	 * The editor's "Page break" button inserts `<!--nextpage-->` on its own
+	 * line. It survives the save between the paragraphs, so WordPress splits
+	 * the post into two pages.
+	 */
+	public function test_page_break_splits_the_post() {
+		$post_id = $this->save_markdown_post( "First\n<!--nextpage-->\nSecond" );
+		$html    = $this->get_raw_post( $post_id )->post_content;
+
+		$this->assertSame( "<p>First</p>\n<!--nextpage-->\n<p>Second</p>", $html );
+
+		$post = get_post( $post_id );
+		setup_postdata( $post );
+		$this->assertSame( 2, $GLOBALS['numpages'] );
+		wp_reset_postdata();
+	}
+
+	/**
 	 * Issue #209 marker inside the generated HTML.
 	 *
 	 * A raw HTML block that contains a ``` fence passes through Parsedown

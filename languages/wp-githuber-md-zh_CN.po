@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WP Githuber MD 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-githuber-md\n"
-"POT-Creation-Date: 2026-11-28T05:35:35+00:00\n"
+"POT-Creation-Date: 2026-11-28T12:35:07+00:00\n"
 "PO-Revision-Date: 2026-11-28 12:00+0800\n"
 "Last-Translator: Terry Lin <contact@terryl.in>\n"
 "Language-Team: Chinese (China)\n"
@@ -49,7 +49,7 @@ msgstr "Githuber MD"
 msgid "Dashboard"
 msgstr "仪表盘"
 
-#: src/admin/class-admin-page.php:150 src/admin/class-admin-page.php:329
+#: src/admin/class-admin-page.php:150 src/admin/class-admin-page.php:330
 #: resources/js/admin/App.jsx:217
 #: resources/js/admin/components/ModuleCard.jsx:82
 #: resources/js/admin/components/ModuleCard.jsx:84
@@ -60,11 +60,11 @@ msgstr "设置"
 msgid "Sorry, you are not allowed to manage options for this site."
 msgstr "抱歉，您无权管理此站点的选项。"
 
-#: src/admin/class-admin-page.php:348
+#: src/admin/class-admin-page.php:349
 msgid "View GitHub project"
 msgstr "查看 GitHub 项目"
 
-#: src/admin/class-admin-page.php:349
+#: src/admin/class-admin-page.php:350
 msgid "Report issues"
 msgstr "反馈问题"
 
@@ -87,7 +87,9 @@ msgid "Fetch Remote Image"
 msgstr "抓取远程图片"
 
 #: src/admin/class-settings-texts.php:56 src/admin/class-settings-texts.php:550
-msgid "Every library is bundled with the plugin; nothing is loaded from another site."
+msgid ""
+"Every library is bundled with the plugin; nothing is loaded from another "
+"site."
 msgstr "所有库都随插件一起打包，不会从其他网站加载任何内容。"
 
 #: src/admin/class-settings-texts.php:72 resources/js/admin/data/tabs.js:27
@@ -123,7 +125,9 @@ msgid "Spell Check"
 msgstr "拼写检查"
 
 #: src/admin/class-settings-texts.php:104
-msgid "Let the browser check the spelling of the text you type (code blocks are not checked)."
+msgid ""
+"Let the browser check the spelling of the text you type (code blocks are not "
+"checked)."
 msgstr "让浏览器检查输入文字的拼写（不检查代码块）。"
 
 #: src/admin/class-settings-texts.php:111
@@ -143,7 +147,9 @@ msgid "HTML-to-Markdown"
 msgstr "HTML 转 Markdown"
 
 #: src/admin/class-settings-texts.php:125
-msgid "Add an HTML to Markdown box to the edit screen, to convert an old post into Markdown."
+msgid ""
+"Add an HTML to Markdown box to the edit screen, to convert an old post into "
+"Markdown."
 msgstr "在编辑页面添加“HTML 转 Markdown”框，用于把旧文章转换为 Markdown。"
 
 #: src/admin/class-settings-texts.php:132
@@ -151,12 +157,18 @@ msgid "Markdown Editor Switcher"
 msgstr "Markdown 编辑器开关"
 
 #: src/admin/class-settings-texts.php:133
-msgid "Add a switch to the edit screen that turns the Markdown editor on or off for that post."
+msgid ""
+"Add a switch to the edit screen that turns the Markdown editor on or off for "
+"that post."
 msgstr "在编辑页面添加开关，可针对该文章开启或关闭 Markdown 编辑器。"
 
 #: src/admin/class-settings-texts.php:141
-msgid "Add a box to the edit screen: when it is ticked, images from other sites are copied into your uploads folder on save."
-msgstr "在编辑页面添加一个选项：勾选后，保存文章时会把其他网站的图片复制到本站的上传目录。"
+msgid ""
+"Add a box to the edit screen: when it is ticked, images from other sites are "
+"copied into your uploads folder on save."
+msgstr ""
+"在编辑页面添加一个选项：勾选后，保存文章时会把其他网站的图片复制到本站的上传"
+"目录。"
 
 #: src/admin/class-settings-texts.php:147
 msgid "Markdown Editor"
@@ -222,7 +234,8 @@ msgid "Syntax Highlight: highlight.js"
 msgstr "语法高亮：highlight.js"
 
 #: src/admin/class-settings-texts.php:212
-msgid "Highlight code blocks with highlight.js. Only one highlighter runs at a time."
+msgid ""
+"Highlight code blocks with highlight.js. Only one highlighter runs at a time."
 msgstr "用 highlight.js 高亮代码块。同一时间只运行一个语法高亮工具。"
 
 #: src/admin/class-settings-texts.php:227
@@ -246,7 +259,9 @@ msgid "Storage Space"
 msgstr "存储位置"
 
 #: src/admin/class-settings-texts.php:240
-msgid "Where pasted images go: your uploads folder (default) or an image hosting service."
+msgid ""
+"Where pasted images go: your uploads folder (default) or an image hosting "
+"service."
 msgstr "粘贴的图片存放在哪里：本站的上传目录（默认），或者图床服务。"
 
 #: src/admin/class-settings-texts.php:242
@@ -304,7 +319,9 @@ msgid "Upload to Media Library?"
 msgstr "上传到媒体库？"
 
 #: src/admin/class-settings-texts.php:286
-msgid "Add pasted images to the media library as attachments of the post; when off, only the file is saved in the uploads folder."
+msgid ""
+"Add pasted images to the media library as attachments of the post; when off, "
+"only the file is saved in the uploads folder."
 msgstr "把粘贴的图片加入媒体库，作为文章的附件；关闭时只把文件保存到上传目录。"
 
 #: src/admin/class-settings-texts.php:293 src/frontend/class-frontend.php:108
@@ -422,7 +439,9 @@ msgid "Markdown Extra"
 msgstr "Markdown Extra"
 
 #: src/admin/class-settings-texts.php:379
-msgid "Add the Markdown Extra syntax: tables, footnotes, definition lists, abbreviations and attributes."
+msgid ""
+"Add the Markdown Extra syntax: tables, footnotes, definition lists, "
+"abbreviations and attributes."
 msgstr "加入 Markdown Extra 语法：表格、脚注、定义列表、缩写和属性。"
 
 #: src/admin/class-settings-texts.php:386
@@ -442,7 +461,9 @@ msgid "HTML5 Figure"
 msgstr "HTML5 Figure"
 
 #: src/admin/class-settings-texts.php:400
-msgid "Turn an image written with a leading % into a figure, with its title as the caption."
+msgid ""
+"Turn an image written with a leading % into a figure, with its title as the "
+"caption."
 msgstr "以 % 开头的图片语法会转换为 figure 元素，图片标题作为说明文字。"
 
 #: src/admin/class-settings-texts.php:407
@@ -506,7 +527,9 @@ msgid "Clear all Settings"
 msgstr "清除所有设置"
 
 #: src/admin/class-settings-texts.php:467
-msgid "Delete the plugin's options and post meta when it is uninstalled. Post content is kept."
+msgid ""
+"Delete the plugin's options and post meta when it is uninstalled. Post "
+"content is kept."
 msgstr "卸载插件时一并删除其选项和文章元数据；文章内容会保留。"
 
 #: src/admin/class-settings-texts.php:474
@@ -514,16 +537,24 @@ msgid "Decode Code Blocks"
 msgstr "解码代码块"
 
 #: src/admin/class-settings-texts.php:475
-msgid "Turn this on if code blocks show HTML entities such as &amp;lt; after saving (issues #30, #89)."
-msgstr "如果保存后代码块出现 &amp;lt; 之类的 HTML 实体字符，请开启此选项（issue #30、#89）。"
+msgid ""
+"Turn this on if code blocks show HTML entities such as &amp;lt; after saving "
+"(issues #30, #89)."
+msgstr ""
+"如果保存后代码块出现 &amp;lt; 之类的 HTML 实体字符，请开启此选项（issue #30、"
+"#89）。"
 
 #: src/admin/class-settings-texts.php:482
 msgid "Default: Rich Editor"
 msgstr "默认使用可视化编辑器"
 
 #: src/admin/class-settings-texts.php:483
-msgid "Posts that are not Markdown yet open in the rich editor or the block editor; posts that are already Markdown keep the Markdown editor."
-msgstr "还不是 Markdown 的文章会用可视化编辑器或区块编辑器打开；已经是 Markdown 的文章仍使用 Markdown 编辑器。"
+msgid ""
+"Posts that are not Markdown yet open in the rich editor or the block editor; "
+"posts that are already Markdown keep the Markdown editor."
+msgstr ""
+"还不是 Markdown 的文章会用可视化编辑器或区块编辑器打开；已经是 Markdown 的文"
+"章仍使用 Markdown 编辑器。"
 
 #: src/frontend/class-assets.php:105
 msgid "Copy"
@@ -534,11 +565,17 @@ msgid "Copied"
 msgstr "已复制"
 
 #: src/frontend/class-assets.php:173
-msgid "WP Githuber MD: the front-end build is missing. Run `make assets` (or `npm run build`) in the plugin folder."
-msgstr "WP Githuber MD：缺少前端构建文件。请在插件目录中运行 `make assets`（或 `npm run build`）。"
+msgid ""
+"WP Githuber MD: the front-end build is missing. Run `make assets` (or `npm "
+"run build`) in the plugin folder."
+msgstr ""
+"WP Githuber MD：缺少前端构建文件。请在插件目录中运行 `make assets`（或 `npm "
+"run build`）。"
 
 #: src/frontend/class-toc-widget.php:27
-msgid "Add a Table of Contents for your article. This widget is for single-post pages only."
+msgid ""
+"Add a Table of Contents for your article. This widget is for single-post "
+"pages only."
 msgstr "为文章添加目录。此小工具仅在单篇文章页面显示。"
 
 #: src/frontend/class-toc-widget.php:31
@@ -632,14 +669,23 @@ msgid "Error while processing your request to %s!"
 msgstr "向 %s 发送的请求处理失败！"
 
 #: src/views/message/php-libxml-warning.php:14
-msgid "Markdown Extra parser requires PHP module <strong>libxml</strong> and your system does not have <strong>libxml</strong> installed. Please disable Markdown Extra."
-msgstr "Markdown Extra 解析器需要 PHP 的 <strong>libxml</strong> 模块，但服务器没有安装 <strong>libxml</strong>。请禁用 Markdown Extra。"
+msgid ""
+"Markdown Extra parser requires PHP module <strong>libxml</strong> and your "
+"system does not have <strong>libxml</strong> installed. Please disable "
+"Markdown Extra."
+msgstr ""
+"Markdown Extra 解析器需要 PHP 的 <strong>libxml</strong> 模块，但服务器没有安"
+"装 <strong>libxml</strong>。请禁用 Markdown Extra。"
 
 #. translators: 1: minimum PHP version, 2: minimum WordPress version, 3: PHP version of the site, 4: WordPress version of the site.
 #: src/views/message/php-version-warning.php:22
 #, php-format
-msgid "WP Githuber MD requires PHP %1$s and WordPress %2$s or later. This site runs PHP %3$s and WordPress %4$s."
-msgstr "WP Githuber MD 需要 PHP %1$s 和 WordPress %2$s 或更高版本，而本站运行的是 PHP %3$s 和 WordPress %4$s。"
+msgid ""
+"WP Githuber MD requires PHP %1$s and WordPress %2$s or later. This site runs "
+"PHP %3$s and WordPress %4$s."
+msgstr ""
+"WP Githuber MD 需要 PHP %1$s 和 WordPress %2$s 或更高版本，而本站运行的是 "
+"PHP %3$s 和 WordPress %4$s。"
 
 #: src/views/message/php-version-warning.php:30
 msgid "Please remove WP Githuber MD or upgrade PHP and WordPress."
@@ -654,8 +700,12 @@ msgid "Fetch remote images and save them into local folder."
 msgstr "下载远程图片并保存到本站目录。"
 
 #: src/views/metabox/html-to-markdown.php:14
-msgid "This tool helps you easily convert an old post into Markdown. If you are not satisfied with the result, do not click the <strong>Update</strong> button."
-msgstr "此工具可以轻松把旧文章转换为 Markdown。如果对转换结果不满意，请不要点击<strong>更新</strong>按钮。"
+msgid ""
+"This tool helps you easily convert an old post into Markdown. If you are not "
+"satisfied with the result, do not click the <strong>Update</strong> button."
+msgstr ""
+"此工具可以轻松把旧文章转换为 Markdown。如果对转换结果不满意，请不要点击"
+"<strong>更新</strong>按钮。"
 
 #: src/views/metabox/html-to-markdown.php:19
 msgid "Strip tags"
@@ -704,8 +754,11 @@ msgid "Turn on"
 msgstr "开启"
 
 #: resources/js/admin/App.jsx:280
-msgid "When the plugin is uninstalled, its options and post meta will be deleted. Post content, including the Markdown, is kept."
-msgstr "卸载插件时，会一并删除其选项和文章元数据；文章内容（包括 Markdown）会保留。"
+msgid ""
+"When the plugin is uninstalled, its options and post meta will be deleted. "
+"Post content, including the Markdown, is kept."
+msgstr ""
+"卸载插件时，会一并删除其选项和文章元数据；文章内容（包括 Markdown）会保留。"
 
 #: resources/js/admin/components/AdminShell.jsx:99
 #: resources/js/admin/pages/Settings.jsx:44
@@ -825,9 +878,13 @@ msgstr "输出"
 msgid "About"
 msgstr "关于"
 
-#: resources/js/admin/pages/Dashboard.jsx:36
-msgid "Turn features on or off, then save. Each card shows what the feature affects: the front end, the editor, the saved HTML, or a tool."
-msgstr "开启或关闭功能后，记得点击保存。每张卡片会标出该功能影响的地方：网站前台、编辑器、保存的 HTML，或者工具。"
+#: resources/js/admin/pages/Dashboard.jsx:37
+msgid ""
+"Turn features on or off, then save. Each card shows what the feature "
+"affects: the front end, the editor, the saved HTML, or a tool."
+msgstr ""
+"开启或关闭功能后，记得点击保存。每张卡片会标出该功能影响的地方：网站前台、编"
+"辑器、保存的 HTML，或者工具。"
 
 #: resources/js/admin/pages/Settings.jsx:48
 msgid "GitHub Repository"
@@ -838,11 +895,17 @@ msgid "Report an issue"
 msgstr "反馈问题"
 
 #: resources/js/admin/pages/Settings.jsx:120
-msgid "The per-post Markdown switch is off: without it, authors cannot move a post to the Markdown editor."
-msgstr "单篇文章的 Markdown 开关已关闭：没有这个开关，作者就无法把文章改用 Markdown 编辑器。"
+msgid ""
+"The per-post Markdown switch is off: without it, authors cannot move a post "
+"to the Markdown editor."
+msgstr ""
+"单篇文章的 Markdown 开关已关闭：没有这个开关，作者就无法把文章改用 Markdown "
+"编辑器。"
 
 #: resources/js/admin/pages/Settings.jsx:133
-msgid "The selected service is not set up completely, so images are uploaded to the media library."
+msgid ""
+"The selected service is not set up completely, so images are uploaded to the "
+"media library."
 msgstr "所选服务尚未配置完整，因此图片会上传到媒体库。"
 
 #. translators: %s: name of the syntax highlighter that was switched off
@@ -855,15 +918,23 @@ msgid "The button appears on highlighted code blocks that name a language."
 msgstr "按钮只会出现在标明语言且已高亮的代码块上。"
 
 #: resources/js/admin/utils/notes.js:34
-msgid "Syntax: `$$ … $$` inline and ```katex blocks. KaTeX and MathJax can both be on."
-msgstr "语法：行内用 `$$ … $$`，代码块用 ```katex。KaTeX 和 MathJax 可以同时开启。"
+msgid ""
+"Syntax: `$$ … $$` inline and ```katex blocks. KaTeX and MathJax can both be "
+"on."
+msgstr ""
+"语法：行内用 `$$ … $$`，代码块用 ```katex。KaTeX 和 MathJax 可以同时开启。"
 
 #: resources/js/admin/utils/notes.js:38
-msgid "Syntax: `$ … $` inline and ```mathjax blocks. KaTeX and MathJax can both be on."
-msgstr "语法：行内用 `$ … $`，代码块用 ```mathjax。KaTeX 和 MathJax 可以同时开启。"
+msgid ""
+"Syntax: `$ … $` inline and ```mathjax blocks. KaTeX and MathJax can both be "
+"on."
+msgstr ""
+"语法：行内用 `$ … $`，代码块用 ```mathjax。KaTeX 和 MathJax 可以同时开启。"
 
 #: resources/js/admin/utils/notes.js:42
-msgid "While this is on, autosave is off on the Markdown editor for authors, editors and administrators."
+msgid ""
+"While this is on, autosave is off on the Markdown editor for authors, "
+"editors and administrators."
 msgstr "开启期间，作者、编辑和管理员在 Markdown 编辑器中不会自动保存。"
 
 #: resources/js/admin/utils/notes.js:46
@@ -900,97 +971,107 @@ msgid "The setting could not be saved."
 msgstr "无法保存设置。"
 
 #: resources/js/editor/index.js:262
-msgid "Switching the editor reloads the page. Unsaved changes will be lost. Once the post is saved from the rich editor, its HTML replaces the Markdown source; earlier revisions keep it. Continue?"
-msgstr "切换编辑器会重新加载页面，未保存的更改将会丢失。之后如果在可视化编辑器中保存文章，HTML 会替换原来的 Markdown 源文本；之前的修订版本仍会保留 Markdown。是否继续？"
+msgid ""
+"Switching the editor reloads the page. Unsaved changes will be lost. Once "
+"the post is saved from the rich editor, its HTML replaces the Markdown "
+"source; earlier revisions keep it. Continue?"
+msgstr ""
+"切换编辑器会重新加载页面，未保存的更改将会丢失。之后如果在可视化编辑器中保存"
+"文章，HTML 会替换原来的 Markdown 源文本；之前的修订版本仍会保留 Markdown。是"
+"否继续？"
 
-#: resources/js/editor/toolbar.js:41 resources/js/editor/toolbar.js:186
+#: resources/js/editor/toolbar.js:43 resources/js/editor/toolbar.js:194
 msgid "Undo"
 msgstr "撤销"
 
-#: resources/js/editor/toolbar.js:47 resources/js/editor/toolbar.js:187
+#: resources/js/editor/toolbar.js:49 resources/js/editor/toolbar.js:195
 msgid "Redo"
 msgstr "重做"
 
-#: resources/js/editor/toolbar.js:54 resources/js/editor/toolbar.js:188
+#: resources/js/editor/toolbar.js:56 resources/js/editor/toolbar.js:196
 msgid "Bold"
 msgstr "粗体"
 
-#: resources/js/editor/toolbar.js:60 resources/js/editor/toolbar.js:189
+#: resources/js/editor/toolbar.js:62 resources/js/editor/toolbar.js:197
 msgid "Italic"
 msgstr "斜体"
 
-#: resources/js/editor/toolbar.js:66 resources/js/editor/toolbar.js:190
+#: resources/js/editor/toolbar.js:68 resources/js/editor/toolbar.js:198
 msgid "Strikethrough"
 msgstr "删除线"
 
-#: resources/js/editor/toolbar.js:72 resources/js/editor/toolbar.js:191
+#: resources/js/editor/toolbar.js:74 resources/js/editor/toolbar.js:199
 msgid "Quote"
 msgstr "引用"
 
-#: resources/js/editor/toolbar.js:78 resources/js/editor/toolbar.js:192
+#: resources/js/editor/toolbar.js:80 resources/js/editor/toolbar.js:200
 msgid "Heading"
 msgstr "标题"
 
-#: resources/js/editor/toolbar.js:89 resources/js/editor/toolbar.js:193
+#: resources/js/editor/toolbar.js:91 resources/js/editor/toolbar.js:201
 msgid "Bulleted list"
 msgstr "无序列表"
 
-#: resources/js/editor/toolbar.js:95 resources/js/editor/toolbar.js:194
+#: resources/js/editor/toolbar.js:97 resources/js/editor/toolbar.js:202
 msgid "Numbered list"
 msgstr "有序列表"
 
-#: resources/js/editor/toolbar.js:101
+#: resources/js/editor/toolbar.js:103
 msgid "Horizontal rule"
 msgstr "分隔线"
 
-#: resources/js/editor/toolbar.js:108 resources/js/editor/toolbar.js:195
+#: resources/js/editor/toolbar.js:110 resources/js/editor/toolbar.js:203
 msgid "Link"
 msgstr "链接"
 
-#: resources/js/editor/toolbar.js:114 resources/js/editor/toolbar.js:196
+#: resources/js/editor/toolbar.js:116 resources/js/editor/toolbar.js:204
 msgid "Image"
 msgstr "图片"
 
-#: resources/js/editor/toolbar.js:120 resources/js/editor/toolbar.js:197
+#: resources/js/editor/toolbar.js:122 resources/js/editor/toolbar.js:205
 msgid "Inline code"
 msgstr "行内代码"
 
-#: resources/js/editor/toolbar.js:126 resources/js/editor/toolbar.js:198
+#: resources/js/editor/toolbar.js:128 resources/js/editor/toolbar.js:206
 msgid "Code block"
 msgstr "代码块"
 
-#: resources/js/editor/toolbar.js:132
+#: resources/js/editor/toolbar.js:134
 msgid "Table"
 msgstr "表格"
 
-#: resources/js/editor/toolbar.js:138
+#: resources/js/editor/toolbar.js:140
 msgid "Read more"
 msgstr "“阅读更多”标签"
 
-#: resources/js/editor/toolbar.js:145
+#: resources/js/editor/toolbar.js:146
+msgid "Page break"
+msgstr "分页"
+
+#: resources/js/editor/toolbar.js:153
 msgid "Edit only"
 msgstr "仅编辑"
 
-#: resources/js/editor/toolbar.js:152 resources/js/editor/toolbar.js:199
+#: resources/js/editor/toolbar.js:160 resources/js/editor/toolbar.js:207
 msgid "Split"
 msgstr "分屏"
 
-#: resources/js/editor/toolbar.js:159 resources/js/editor/toolbar.js:200
+#: resources/js/editor/toolbar.js:167 resources/js/editor/toolbar.js:208
 msgid "Preview only"
 msgstr "仅预览"
 
-#: resources/js/editor/toolbar.js:166 resources/js/editor/toolbar.js:201
+#: resources/js/editor/toolbar.js:174 resources/js/editor/toolbar.js:209
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: resources/js/editor/toolbar.js:172
+#: resources/js/editor/toolbar.js:180
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-#: resources/js/editor/toolbar.js:202
+#: resources/js/editor/toolbar.js:210
 msgid "Save"
 msgstr "保存"
 
-#: resources/js/editor/toolbar.js:203
+#: resources/js/editor/toolbar.js:211
 msgid "Search"
 msgstr "搜索"

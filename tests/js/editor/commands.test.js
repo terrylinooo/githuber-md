@@ -8,6 +8,7 @@ import {
 	insertCodeBlock,
 	insertLink,
 	insertMore,
+	insertPageBreak,
 	insertRule,
 	insertTable,
 	setHeading,
@@ -172,6 +173,9 @@ describe( 'inserts', () => {
 	it( 'rule, read more and table replace the selection', () => {
 		expect( apply( insertRule, 'a[x]b' ) ).toBe( 'a\n---\n|b' );
 		expect( apply( insertMore, 'a|' ) ).toBe( 'a\n<!--more-->\n|' );
+		expect( apply( insertPageBreak, 'a|' ) ).toBe(
+			'a\n<!--nextpage-->\n|'
+		);
 		expect( stubView( '' ) ).toBeDefined();
 
 		const view = stubView( '|' );

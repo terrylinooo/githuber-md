@@ -684,7 +684,7 @@ Toolbar buttons are `<button type="button">` with a Dashicon, `aria-label` and `
 | — | save: clicks `#save-post` if present, else `#publish` | Mod-s |
 | — | search panel | Mod-f |
 
-Not carried over from Editor.md: date/time, HTML entities dialog, reference-link dialog, emoji picker, `[========]` page break and `[toc]` button (the toolbar button was already absent from the configured toolbar; for `[toc]` in existing posts see 6.6), text case commands, `@` links. Mod-k was "inline code" in Editor.md and is "link" now, the WordPress convention.
+Not carried over from Editor.md: date/time, HTML entities dialog, reference-link dialog, emoji picker, `[========]` page break (replaced by a "Page break" button that inserts WordPress's `<!--nextpage-->`, added after release review) and `[toc]` button (the toolbar button was already absent from the configured toolbar; for `[toc]` in existing posts see 6.6), text case commands, `@` links. Mod-k was "inline code" in Editor.md and is "link" now, the WordPress convention.
 
 Fullscreen: class `is-fullscreen` on the wrapper (`position: fixed; inset: 0; z-index: 100000`) and `githuber-md-fullscreen` on `<body>` (no page scroll). No reload when leaving.
 

@@ -55,18 +55,6 @@
 	display: inline-flex;
 }
 
-.githuber-md-brand {
-	display: inline-flex;
-	margin-left: auto;
-	padding: 0 4px;
-}
-
-.githuber-md-brand svg {
-	display: block;
-	width: 20px;
-	height: 20px;
-}
-
 .githuber-md-separator {
 	width: 1px;
 	height: 20px;
@@ -182,6 +170,10 @@
 	font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
 	font-size: 14px;
 	line-height: 1.6;
+
+	/* Markdown is shown as typed: a ligature font would draw `<!--` or `->`
+	   as arrows. */
+	font-variant-ligatures: none;
 }
 
 .githuber-md-status {

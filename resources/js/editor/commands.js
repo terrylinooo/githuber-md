@@ -250,6 +250,8 @@ export function insertText( text ) {
 
 export const insertRule = insertText( '\n---\n' );
 export const insertMore = insertText( '\n<!--more-->\n' );
+// WordPress splits a post into pages at this tag (wp_link_pages()).
+export const insertPageBreak = insertText( '\n<!--nextpage-->\n' );
 export const insertTable = insertText(
 	'\n| Column | Column |\n| ------ | ------ |\n|        |        |\n|        |        |\n'
 );
