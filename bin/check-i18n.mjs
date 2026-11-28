@@ -22,7 +22,7 @@ const root = resolve( import.meta.dirname, '..' );
 const languages = resolve( root, 'languages' );
 const snapshot = resolve( root, process.argv[ 2 ] || 'build/i18n-check' );
 
-const FILES = /^wp-githuber-md(\.pot|-.+-githuber-md-editor\.json)$/;
+const FILES = /^wp-githuber-md(\.pot|-.+-githuber-md-(editor|admin)\.json)$/;
 
 /**
  * File text without the POT creation date.

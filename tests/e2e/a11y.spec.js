@@ -23,6 +23,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './utils/test';
 
 import { editor, openNewPost, submitPost } from './utils/editor';
+import { adminPath, changeSettings, flip } from './utils/settings';
 
 /**
  * Elements of CodeMirror itself, excluded from the editor scans.
@@ -84,39 +85,27 @@ async function scan( page, testInfo, name, include, exclude = [] ) {
 }
 
 /**
- * Turn Markdown settings toggles on or off through the settings page.
+ * Turn Markdown settings toggles on or off through the settings route.
  *
  * @param {import('@playwright/test').Page} page   Page.
  * @param {Object<string, boolean>}         fields Toggle name => on.
  * @return {Promise<Object<string, boolean>>} Previous values.
  */
 async function setToggles( page, fields ) {
-	await page.goto( '/wp-admin/options-general.php?page=githuber-md' );
+	const previous = await changeSettings( page.request, {
+		githuber_markdown: Object.fromEntries(
+			Object.entries( fields ).map( ( [ key, on ] ) => [
+				key,
+				on ? 'yes' : 'no',
+			] )
+		),
+	} );
 
-	const previous = await page.evaluate( ( values ) => {
-		const before = {};
-		let form = null;
-
-		for ( const [ name, on ] of Object.entries( values ) ) {
-			const box = document.getElementById(
-				`wpuf-githuber_markdown-${ name }`
-			);
-
-			before[ name ] = box.checked;
-			box.checked = on;
-			form = box.form;
-		}
-
-		window.githuberA11yForm = form;
-		return before;
-	}, fields );
-
-	await Promise.all( [
-		page.waitForURL( /settings-updated=true/ ),
-		page.evaluate( () => window.githuberA11yForm.requestSubmit() ),
-	] );
-
-	return previous;
+	return Object.fromEntries(
+		Object.entries( previous.githuber_markdown ).map(
+			( [ key, value ] ) => [ key, 'yes' === value ]
+		)
+	);
 }
 
 test.describe( 'axe', () => {
@@ -180,23 +169,36 @@ test.describe( 'axe', () => {
 		}
 	} );
 
-	test( 'every tab of the settings page', async ( { page }, testInfo ) => {
-		await page.goto( '/wp-admin/options-general.php?page=githuber-md' );
+	test( 'the dashboard and every tab of the settings page', async ( {
+		page,
+	}, testInfo ) => {
+		await page.goto( adminPath() );
+		await page.locator( '[data-githuber-md-e2e="dashboard"]' ).waitFor();
+		await scan( page, testInfo, 'dashboard', '#githuber-md-admin' );
 
-		for ( const tab of await page
-			.locator( '.githuber-md-tabs .nav-tab' )
-			.all() ) {
+		await page.locator( '[data-githuber-md-e2e="page-settings"]' ).click();
+
+		for ( const tab of await page.getByRole( 'tab' ).all() ) {
 			await tab.click();
-			const name = await tab.getAttribute( 'data-tab' );
-
-			await expect( page.locator( `#${ name }` ) ).toBeVisible();
+			await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
 			await scan(
 				page,
 				testInfo,
-				`settings ${ name }`,
-				'.githuber-md-settings'
+				`settings ${ await tab.textContent() }`,
+				'#githuber-md-admin'
 			);
 		}
+
+		// The confirmation dialog.
+		await page.getByRole( 'tab', { name: 'General' } ).click();
+		await flip(
+			page.locator(
+				'#githuber-md-field-clear_all_settings input[role="switch"]'
+			)
+		);
+		await expect( page.getByRole( 'dialog' ) ).toBeVisible();
+		await scan( page, testInfo, 'confirmation', '[role="dialog"]' );
+		await page.keyboard.press( 'Escape' );
 	} );
 
 	test( 'what the plugin adds to a post', async ( { page }, testInfo ) => {
@@ -226,6 +228,60 @@ test.describe( 'axe', () => {
 } );
 
 test.describe( 'keyboard', () => {
+	test( 'admin pages: tabs follow the tabs pattern, card switches and Save work from the keyboard, saving is announced', async ( {
+		page,
+	} ) => {
+		test.slow();
+
+		await page.goto( adminPath( 'general' ) );
+		const general = page.getByRole( 'tab', { name: 'General' } );
+
+		await general.focus();
+		await page.keyboard.press( 'ArrowRight' );
+		await expect(
+			page.getByRole( 'tab', { name: 'Editor' } )
+		).toBeFocused();
+		await expect(
+			page.getByRole( 'tab', { name: 'Editor' } )
+		).toHaveAttribute( 'aria-selected', 'true' );
+		await page.keyboard.press( 'End' );
+		await expect(
+			page.getByRole( 'tab', { name: 'About' } )
+		).toBeFocused();
+		await page.keyboard.press( 'Home' );
+		await expect( general ).toBeFocused();
+		await expect( page.getByRole( 'tabpanel' ) ).toBeVisible();
+
+		// Only the selected tab is in the tab order.
+		await expect(
+			page.locator( '[role="tab"][tabindex="0"]' )
+		).toHaveCount( 1 );
+
+		// A card switch, named after its feature, toggled with Space; Save
+		// reached with Tab and pressed with Enter.
+		await page.goto( adminPath() );
+		const flow = page.getByRole( 'switch', { name: 'Flow Chart' } );
+		const was = await flow.isChecked();
+
+		await flow.focus();
+		await page.keyboard.press( 'Space' );
+		await expect( flow ).toBeChecked( { checked: ! was } );
+
+		await page.locator( '[data-githuber-md-e2e="save"]' ).focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( page.locator( '#a11y-speak-polite' ) ).toContainText(
+			'Settings saved.'
+		);
+
+		await flow.focus();
+		await page.keyboard.press( 'Space' );
+		await page.locator( '[data-githuber-md-e2e="save"]' ).focus();
+		await page.keyboard.press( 'Enter' );
+		await expect(
+			page.locator( '[data-githuber-md-e2e="save-state"]' )
+		).toHaveText( 'All changes saved' );
+	} );
+
 	test( 'the toolbar is one tab stop; arrows, Home and End move inside it; Enter and Space press', async ( {
 		page,
 	} ) => {

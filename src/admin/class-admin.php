@@ -76,7 +76,7 @@ final class Admin {
 			add_action( 'wp_print_scripts', array( $this, 'deregister_autosave' ), 10 );
 		}
 
-		( new Settings_Page( $this->settings, new Assets( $this->settings ) ) )->register();
+		( new Admin_Page( $this->settings, new Assets( $this->settings ) ) )->register();
 
 		// The media modal's "Code type" field (7.7).
 		( new Media_Insert_Field() )->register();

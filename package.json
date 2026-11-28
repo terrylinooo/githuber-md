@@ -9,8 +9,8 @@
 		"node": ">=22"
 	},
 	"scripts": {
-		"build": "vite build && GITHUBER_BUILD=editor vite build && GITHUBER_BUILD=settings vite build",
-		"build:watch": "vite build --watch & GITHUBER_BUILD=editor vite build --watch & GITHUBER_BUILD=settings vite build --watch & wait",
+		"build": "vite build && GITHUBER_BUILD=editor vite build && GITHUBER_BUILD=admin vite build",
+		"build:watch": "vite build --watch & GITHUBER_BUILD=editor vite build --watch & GITHUBER_BUILD=admin vite build --watch & wait",
 		"lint:js": "eslint .",
 		"test:js": "vitest run",
 		"test:js:watch": "vitest",
@@ -44,11 +44,14 @@
 		"@playwright/test": "1.65.1",
 		"@wordpress/eslint-plugin": "^28.2.0",
 		"@wordpress/prettier-config": "^5.2.0",
+		"autoprefixer": "10.4.21",
 		"eslint": "^9.39.5",
 		"gettext-parser": "10.0.0",
 		"globals": "^17.14.0",
 		"jsdom": "^31.0.1",
+		"postcss": "8.5.6",
 		"prettier": "npm:wp-prettier@^3.9.6",
+		"tailwindcss": "3.4.13",
 		"vite": "^8.3.8",
 		"vitest": "^5.1.2"
 	},

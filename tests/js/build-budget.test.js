@@ -59,3 +59,85 @@ describe( 'front-end loader build', () => {
 		).toEqual( [] );
 	} );
 } );
+
+/**
+ * Split a selector list on the commas that are not inside parentheses.
+ *
+ * @param {string} list Selector list.
+ * @return {string[]} Selectors.
+ */
+function splitSelectors( list ) {
+	const parts = [];
+	let depth = 0;
+	let current = '';
+
+	for ( const char of list ) {
+		if ( '(' === char ) {
+			depth++;
+		} else if ( ')' === char ) {
+			depth--;
+		}
+
+		if ( ',' === char && 0 === depth ) {
+			parts.push( current.trim() );
+			current = '';
+		} else {
+			current += char;
+		}
+	}
+
+	parts.push( current.trim() );
+	return parts;
+}
+
+describe( 'admin app build', () => {
+	const admin = entries.match(
+		/'admin' => array\( 'file' => '([^']+)', 'css' => array\( '([^']+)' \)/
+	);
+
+	it( 'has its script and one stylesheet', () => {
+		expect( admin ).not.toBeNull();
+	} );
+
+	it( 'script at most 150 KiB, React not bundled', () => {
+		const script = readFileSync( resolve( build, admin[ 1 ] ), 'utf8' );
+
+		expect(
+			statSync( resolve( build, admin[ 1 ] ) ).size
+		).toBeLessThanOrEqual( 150 * 1024 );
+		expect( script ).toContain( 'window.wp.element' );
+		expect( script.includes( 'react.production' ) ).toBe( false );
+		expect( script.includes( '__SECRET_INTERNALS' ) ).toBe( false );
+	} );
+
+	it( 'stylesheet at most 50 KiB, scoped to the app', () => {
+		const css = readFileSync( resolve( build, admin[ 2 ] ), 'utf8' );
+
+		expect(
+			statSync( resolve( build, admin[ 2 ] ) ).size
+		).toBeLessThanOrEqual( 50 * 1024 );
+
+		// Every rule that sets a property is inside #githuber-md-admin, on
+		// the two plugin screens only, or Tailwind's custom properties.
+		const selectors = [ ...css.matchAll( /([^{}]+)\{([^{}]*)\}/g ) ]
+			.filter( ( [ , , body ] ) => body.trim() !== '' )
+			.flatMap( ( [ , selector, body ] ) =>
+				splitSelectors( selector ).map( ( item ) => [ item, body ] )
+			)
+			.filter( ( [ selector ] ) => ! selector.startsWith( '@' ) );
+		const outside = selectors.filter(
+			( [ selector, body ] ) =>
+				! selector.includes( '#githuber-md-admin' ) &&
+				! selector.startsWith( '.githuber-md-admin-screen ' ) &&
+				! body
+					.split( ';' )
+					.filter( Boolean )
+					.every( ( declaration ) =>
+						declaration.trim().startsWith( '--tw-' )
+					) &&
+				! /^(from|to|\d+%)$/.test( selector )
+		);
+
+		expect( outside.map( ( [ selector ] ) => selector ) ).toEqual( [] );
+	} );
+} );

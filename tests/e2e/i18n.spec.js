@@ -10,6 +10,7 @@
 import { test, expect } from './utils/test';
 
 import { editor, openNewPost } from './utils/editor';
+import { adminPath } from './utils/settings';
 
 /**
  * Read or change the site language through /wp/v2/settings.
@@ -56,16 +57,25 @@ test( 'with the site language zh_TW the editor and the settings page are transla
 			contentType: 'image/png',
 		} );
 
-		await page.goto( '/wp-admin/options-general.php?page=githuber-md' );
+		// The dashboard: a translated card (PHP texts) and the app's chrome
+		// (JavaScript translations of githuber-md-admin).
+		await page.goto( adminPath() );
 		await expect(
-			page.locator( '#githuber_markdown th', { hasText: '即時預覽' } )
-		).toBeVisible();
-		await expect( page.locator( '#githuber_markdown-tab' ) ).toHaveText(
-			'Markdown'
-		);
-		await expect( page.locator( '#githuber_preferences-tab' ) ).toHaveText(
-			'偏好設定'
-		);
+			page.locator( '#githuber-md-card-support_mermaid' )
+		).toContainText( '繪製以 Mermaid 語法撰寫的圖表' );
+		await expect(
+			page.locator( '[data-githuber-md-e2e="save"]' )
+		).toHaveText( '儲存變更' );
+		await testInfo.attach( 'zh_TW dashboard', {
+			body: await page.screenshot( { fullPage: true } ),
+			contentType: 'image/png',
+		} );
+
+		await page.goto( adminPath( 'editor' ) );
+		await expect(
+			page.locator( '#githuber-md-field-editor_live_preview' )
+		).toContainText( '即時預覽' );
+		await expect( page.getByRole( 'tab', { name: '一般' } ) ).toBeVisible();
 		await testInfo.attach( 'zh_TW settings page', {
 			body: await page.screenshot( { fullPage: true } ),
 			contentType: 'image/png',

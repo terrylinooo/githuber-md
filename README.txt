@@ -26,6 +26,7 @@ Every library is bundled with the plugin. Neither the editor nor the front end l
 
 = Features =
 
+* A Dashboard of feature cards and a Settings page with tabs, under the Githuber MD menu.
 * Markdown editor (CodeMirror 6): toolbar, keyboard shortcuts, edit, split and preview modes, fullscreen, line numbers, light or dark look.
 * Live preview rendered by the server, the same as the saved post, with highlighted code, math and diagrams.
 * Paste or drop an image into the editor to upload it: to the media library or the uploads folder, or to Imgur, sm.ms or Chevereto.
@@ -45,7 +46,7 @@ Every library is bundled with the plugin. Neither the editor nor the front end l
 
 1. Install the plugin from the Plugins screen, or upload the `wp-githuber-md` folder to `/wp-content/plugins/`.
 2. Activate it on the Plugins screen.
-3. Go to Settings > WP Githuber MD to choose the post types and modules.
+3. Go to Githuber MD > Dashboard to switch features on, and Githuber MD > Settings for the details.
 
 WordPress 6.7 and PHP 7.4 or later are required.
 
@@ -79,7 +80,8 @@ On [GitHub](https://github.com/terrylinooo/githuber-md/issues).
 
 1. The Markdown editor with the live preview (`assets/images/screenshot-editor-2.0.png`).
 2. A post with highlighted code, math and a diagram (`assets/images/screenshot-post-2.0.png`).
-3. The settings page (`assets/images/screenshot-settings-2.0.png`).
+3. The Dashboard (`assets/images/screenshot-dashboard-2.0.png`).
+4. The Settings page (`assets/images/screenshot-settings-2.0.png`).
 
 == Translations ==
 
@@ -121,7 +123,7 @@ A rewrite of the whole plugin. What a 1.x user will notice:
 * Emoji: `:shortcode:` becomes a Unicode character in `span.githuber-md-emoji` (custom CSS for `.post .emoji` must be changed), only in post content. Names without a Unicode emoji (such as `:octocat:`) stay as text.
 * Table of contents: Works on block themes, where it lists the article's headings with ids from `toc-0`; ids on classic themes are unchanged. TOC links always point at the heading's final id. The widget still shows on single posts only.
 * Links in new tab: Works on block themes and adds `rel="noopener"`.
-* Settings: New page (Settings > WP Githuber MD). Stored options are read unchanged; removed options are dropped on the next save. The post type list shows only types with an admin screen. The About tab is shorter.
+* Settings: A new top-level Githuber MD menu: a Dashboard with one card per feature (switch it on or off, see what it affects, open its settings) and a Settings page with tabs. The old Settings > WP Githuber MD address opens the dashboard. Changes are stored when you click Save, through the REST route githuber-md/v1/settings; only the options you changed are written, so options you never saved keep their meaning. Stored options are read unchanged; removed options are dropped when their group is saved. Unset options show what they actually do. The post type list shows only types with an admin screen. The About tab is shorter.
 * Tools and permissions: The per-post switch, HTML to Markdown and image paste use the REST API (`githuber-md/v1`) and follow capabilities (`edit_post`, `publish_posts`, `upload_files`) instead of role names. HTML to Markdown no longer deletes double quotes. Image paste accepts PNG, JPEG, GIF and WebP, checks the real file content and the upload size limit, and sends Imgur, sm.ms and Chevereto uploads through the WordPress HTTP API with certificate checks.
 * Switching a post to the rich editor: Saving it from the rich editor now replaces the Markdown source (older revisions keep it). With "rich editor by default", posts that are already Markdown keep opening in the Markdown editor, and posts that are not Markdown yet are saved as HTML.
 * Remote image fetch: Uses the WordPress HTTP API, refuses private and local addresses (also as redirect targets), accepts PNG, JPEG, GIF and WebP only, and leaves the URL alone when a download fails.

@@ -1,10 +1,12 @@
 /**
- * Builds the editor's JavaScript translations (docs/architecture.md 7.8).
+ * Builds the JavaScript translations (docs/architecture.md 7.8, P6 D5).
  *
- * For each languages/*.po, keeps the entries whose reference is under
- * resources/js/ and writes
- * languages/wp-githuber-md-<locale>-githuber-md-editor.json in the Jed
- * format WordPress loads for the script handle `githuber-md-editor`.
+ * For each languages/*.po and each script handle, keeps the entries whose
+ * reference is under the handle's sources and writes
+ * languages/wp-githuber-md-<locale>-<handle>.json in the Jed format
+ * WordPress loads for that handle: `githuber-md-editor` (the editor and
+ * the feature modules it runs in the preview) and `githuber-md-admin` (the
+ * Dashboard and Settings app).
  *
  * Run through `make i18n`, after `wp i18n make-pot` and after the
  * catalogues were updated.
@@ -15,34 +17,50 @@ import { resolve } from 'node:path';
 import gettextParser from 'gettext-parser';
 
 const DOMAIN = 'wp-githuber-md';
-const HANDLE = 'githuber-md-editor';
-const SOURCE = 'resources/js/';
+
+/**
+ * Script handle => source folders whose strings it carries.
+ *
+ * @type {Record<string, string[]>}
+ */
+export const HANDLES = {
+	'githuber-md-editor': [ 'resources/js/editor/', 'resources/js/features/' ],
+	'githuber-md-admin': [ 'resources/js/admin/' ],
+};
 
 const root = resolve( import.meta.dirname, '..' );
 const languages = resolve( root, 'languages' );
 
 /**
- * Whether an entry is used by the editor's JavaScript.
+ * Whether an entry is used by a script's sources.
  *
- * @param {Object} entry Parsed entry.
- * @return {boolean} Whether a reference points into resources/js/.
+ * @param {Object}   entry   Parsed entry.
+ * @param {string[]} sources Source folders.
+ * @return {boolean} Whether a reference points into one of them.
  */
-function usedInJs( entry ) {
+function usedIn( entry, sources ) {
 	const references = entry.comments?.reference || '';
 
 	return references
 		.split( /\s+/ )
-		.some( ( reference ) => reference.startsWith( SOURCE ) );
+		.some( ( reference ) =>
+			sources.some( ( source ) => reference.startsWith( source ) )
+		);
 }
 
 /**
  * Jed locale data of a catalogue.
  *
- * @param {Object} catalogue Parsed .po file.
- * @param {string} locale    Locale.
+ * @param {Object}   catalogue Parsed .po file.
+ * @param {string}   locale    Locale.
+ * @param {string[]} sources   Source folders of the script.
  * @return {Object} Jed JSON.
  */
-export function jedData( catalogue, locale ) {
+export function jedData(
+	catalogue,
+	locale,
+	sources = HANDLES[ 'githuber-md-editor' ]
+) {
 	const messages = {
 		'': {
 			domain: 'messages',
@@ -59,7 +77,7 @@ export function jedData( catalogue, locale ) {
 		for ( const [ id, entry ] of Object.entries( entries ) ) {
 			if (
 				! id ||
-				! usedInJs( entry ) ||
+				! usedIn( entry, sources ) ||
 				entry.msgstr.every( ( text ) => ! text )
 			) {
 				continue;
@@ -100,13 +118,16 @@ export function build() {
 		const catalogue = gettextParser.po.parse(
 			readFileSync( resolve( languages, file ) )
 		);
-		const name = `${ DOMAIN }-${ locale }-${ HANDLE }.json`;
 
-		writeFileSync(
-			resolve( languages, name ),
-			JSON.stringify( jedData( catalogue, locale ) ) + '\n'
-		);
-		written.push( name );
+		for ( const [ handle, sources ] of Object.entries( HANDLES ) ) {
+			const name = `${ DOMAIN }-${ locale }-${ handle }.json`;
+
+			writeFileSync(
+				resolve( languages, name ),
+				JSON.stringify( jedData( catalogue, locale, sources ) ) + '\n'
+			);
+			written.push( name );
+		}
 	}
 
 	return written;

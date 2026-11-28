@@ -61,6 +61,87 @@ final class Settings {
 	}
 
 	/**
+	 * Toggles the code treats as on unless they are exactly `no`
+	 * (`'no' !==` / is_not_no()), so an unset key is on. Every other toggle
+	 * is on only for `yes`. Derived from the readers of each key at 2.0.0
+	 * and pinned by tests/php/integration/test-settings-effective.php.
+	 *
+	 * @var string[]
+	 */
+	const ON_UNLESS_NO = array( 'support_html_figure', 'markdown_editor_switcher', 'allow_shortcode', 'is_image_paste_media_library' );
+
+	/**
+	 * The value a key acts with (docs/architecture.md P6, D3): the stored
+	 * value when there is one; otherwise what the code does for an unset
+	 * key. Unlike the schema default, which is only the settings page's
+	 * suggestion (F3).
+	 *
+	 * @param string $key   Field name.
+	 * @param string $group Option group.
+	 * @return mixed
+	 */
+	public function effective( $key, $group ) {
+		$schema = self::schema();
+		$field  = $schema[ $group ][ $key ];
+		$stored = $this->get( $key, $group, null );
+
+		if ( 'post_types' === $field['type'] ) {
+			// An empty list means post and page (Admin::supported_post_types()).
+			return is_array( $stored ) && array() !== $stored ? $stored : array(
+				'post' => 'post',
+				'page' => 'page',
+			);
+		}
+
+		if ( 'toggle' === $field['type'] ) {
+			// As the readers compare: a stored value other than yes/no acts
+			// like unset for `'no' !==` keys and like `no` for the others.
+			if ( in_array( $key, self::ON_UNLESS_NO, true ) ) {
+				return 'no' === $stored ? 'no' : 'yes';
+			}
+
+			return 'yes' === $stored ? 'yes' : 'no';
+		}
+
+		if ( null !== $stored ) {
+			return $stored;
+		}
+
+		switch ( $field['type'] ) {
+
+			case 'select':
+			case 'radio':
+				return $field['default'];
+
+			default:
+				return '';
+		}
+	}
+
+	/**
+	 * The effective() value of every schema key, by group, with the highlighter rule
+	 * applied: only Prism runs when both are on (C8), so highlight.js shows
+	 * as off while Prism is on.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function effective_values() {
+		$values = array();
+
+		foreach ( self::schema() as $group => $fields ) {
+			foreach ( array_keys( $fields ) as $key ) {
+				$values[ $group ][ $key ] = $this->effective( $key, $group );
+			}
+		}
+
+		if ( 'yes' === $values['githuber_modules']['support_prism'] ) {
+			$values['githuber_modules']['support_highlight'] = 'no';
+		}
+
+		return $values;
+	}
+
+	/**
 	 * Option groups, in the order of the settings page tabs.
 	 *
 	 * @var string[]
@@ -194,6 +275,38 @@ final class Settings {
 	}
 
 	/**
+	 * The post types that may be edited in Markdown, name => label: types
+	 * with an admin screen (`show_ui`), and any that is stored already, as
+	 * its plugin may be switched off for now (P4a S2); never attachments.
+	 * The settings page offers exactly these and the sanitiser accepts
+	 * exactly these (P6 round 2, F1).
+	 *
+	 * @return array<string, string>
+	 */
+	public static function post_type_choices() {
+		$choices = array();
+
+		foreach ( get_post_types( array( 'show_ui' => true ), 'objects' ) as $post_type ) {
+			// Of the core types only posts and pages are written as content;
+			// attachments, patterns (wp_block), navigation menus and
+			// templates are not.
+			if ( ! $post_type->_builtin || in_array( $post_type->name, array( 'post', 'page' ), true ) ) {
+				$choices[ $post_type->name ] = $post_type->label;
+			}
+		}
+
+		foreach ( (array) ( new self() )->get( 'enable_markdown_for_post_types', 'githuber_markdown', array() ) as $name ) {
+			$name = is_string( $name ) ? sanitize_key( $name ) : '';
+
+			if ( '' !== $name && 'attachment' !== $name && ! isset( $choices[ $name ] ) ) {
+				$choices[ $name ] = $name;
+			}
+		}
+
+		return $choices;
+	}
+
+	/**
 	 * Clean a submitted option group with the schema: unknown and removed
 	 * keys are dropped, toggles are `yes` or `no`, choices are one of their
 	 * values (else the field default). Only keys that were submitted are
@@ -213,7 +326,7 @@ final class Settings {
 
 		foreach ( $schema[ $group ] as $key => $field ) {
 			if ( array_key_exists( $key, $value ) ) {
-				$clean[ $key ] = self::sanitize_field( $field, $value[ $key ], $group, $key );
+				$clean[ $key ] = self::sanitize_field( $field, $value[ $key ] );
 			}
 		}
 
@@ -228,13 +341,11 @@ final class Settings {
 	/**
 	 * Clean one value.
 	 *
-	 * @param array  $field Schema entry.
-	 * @param mixed  $value Submitted value.
-	 * @param string $group Option group.
-	 * @param string $key   Field.
+	 * @param array $field Schema entry.
+	 * @param mixed $value Submitted value.
 	 * @return mixed
 	 */
-	private static function sanitize_field( array $field, $value, $group, $key ) {
+	private static function sanitize_field( array $field, $value ) {
 		switch ( $field['type'] ) {
 			case 'toggle':
 				return in_array( $value, array( 'yes', 'no' ), true ) ? $value : $field['default'];
@@ -251,17 +362,14 @@ final class Settings {
 				// already: a type whose plugin is switched off for now keeps
 				// its Markdown setting. Attachments are never Markdown (the
 				// page does not offer them), stored or not.
-				$allowed = array_merge(
-					array_values( get_post_types( array( 'show_ui' => true ) ) ),
-					array_values( (array) ( new self() )->get( $key, $group, array() ) )
-				);
+				$allowed = array_keys( self::post_type_choices() );
 
 				$post_types = array();
 
 				foreach ( is_array( $value ) ? $value : array() as $name ) {
 					$name = is_string( $name ) ? sanitize_key( $name ) : '';
 
-					if ( '' !== $name && 'attachment' !== $name && in_array( $name, $allowed, true ) ) {
+					if ( '' !== $name && in_array( $name, $allowed, true ) ) {
 						$post_types[ $name ] = $name;
 					}
 				}

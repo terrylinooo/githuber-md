@@ -83,6 +83,11 @@ class Test_Rest_Routes extends Githuber_Test_Case {
 
 		unset( $routes[ self::NS ] );
 
+		// The settings route (P6) is about the site, not a post: its
+		// permission is manage_options (test-rest-settings.php).
+		$this->assertArrayHasKey( self::NS . '/settings', $routes );
+		unset( $routes[ self::NS . '/settings' ] );
+
 		$this->assertEqualsCanonicalizing(
 			array( self::NS . '/preview', self::NS . '/posts/(?P<post_id>\d+)/markdown', self::NS . '/html-to-markdown', self::NS . '/images' ),
 			array_keys( $routes )

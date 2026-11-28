@@ -9,19 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T20:23:31+00:00\n"
+"POT-Creation-Date: 2026-11-28T05:36:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-githuber-md\n"
 
 #. Plugin Name of the plugin
 #: githuber-md.php
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:120
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:121
-#: dist/wp-githuber-md/src/views/settings/page.php:20
-#: src/admin/class-settings-page.php:120
-#: src/admin/class-settings-page.php:121
-#: src/views/settings/page.php:20
 msgid "WP Githuber MD"
 msgstr ""
 
@@ -45,15 +39,42 @@ msgstr ""
 msgid "https://terryl.in/"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-media-insert-field.php:43
+#: src/admin/class-admin-page.php:140
+#: src/admin/class-admin-page.php:141
+#: src/admin/class-admin-page.php:255
+#: resources/js/admin/App.jsx:222
+msgid "Githuber MD"
+msgstr ""
+
+#: src/admin/class-admin-page.php:149
+#: resources/js/admin/App.jsx:216
+msgid "Dashboard"
+msgstr ""
+
+#: src/admin/class-admin-page.php:150
+#: src/admin/class-admin-page.php:329
+#: resources/js/admin/App.jsx:217
+#: resources/js/admin/components/ModuleCard.jsx:82
+#: resources/js/admin/components/ModuleCard.jsx:84
+msgid "Settings"
+msgstr ""
+
+#: src/admin/class-admin-page.php:250
+msgid "Sorry, you are not allowed to manage options for this site."
+msgstr ""
+
+#: src/admin/class-admin-page.php:348
+msgid "View GitHub project"
+msgstr ""
+
+#: src/admin/class-admin-page.php:349
+msgid "Report issues"
+msgstr ""
+
 #: src/admin/class-media-insert-field.php:43
 msgid "Code type"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-meta-boxes.php:53
-#: dist/wp-githuber-md/src/views/metabox/markdown-per-post.php:21
-#: dist/wp-githuber-md/src/views/metabox/markdown-per-post.php:23
-#: dist/wp-githuber-md/src/views/metabox/markdown-per-post.php:28
 #: src/admin/class-meta-boxes.php:53
 #: src/views/metabox/markdown-per-post.php:21
 #: src/views/metabox/markdown-per-post.php:23
@@ -61,837 +82,805 @@ msgstr ""
 msgid "Enable Markdown"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-meta-boxes.php:60
 #: src/admin/class-meta-boxes.php:60
 msgid "HTML to Markdown"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-meta-boxes.php:67
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:361
 #: src/admin/class-meta-boxes.php:67
-#: src/admin/class-settings-page.php:361
+#: src/admin/class-settings-texts.php:140
 msgid "Fetch Remote Image"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:175
-#: src/admin/class-settings-page.php:175
-msgid "Sorry, you are not allowed to manage options for this site."
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:197
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:593
-#: dist/wp-githuber-md/src/views/metabox/custom-media-library.php:11
-#: src/admin/class-settings-page.php:197
-#: src/admin/class-settings-page.php:593
-#: src/views/metabox/custom-media-library.php:11
-msgid "Markdown"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:198
-#: src/admin/class-settings-page.php:198
-msgid "Modules"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:199
-#: src/admin/class-settings-page.php:199
-msgid "Extensions"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:200
-#: src/admin/class-settings-page.php:200
-msgid "Preferences"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:201
-#: src/admin/class-settings-page.php:201
-msgid "About"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:271
-#: src/admin/class-settings-page.php:271
+#: src/admin/class-settings-texts.php:56
+#: src/admin/class-settings-texts.php:550
 msgid "Every library is bundled with the plugin; nothing is loaded from another site."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:293
-#: src/admin/class-settings-page.php:293
+#: src/admin/class-settings-texts.php:72
+#: resources/js/admin/data/tabs.js:27
 msgid "Writing"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:299
-#: src/admin/class-settings-page.php:299
+#: src/admin/class-settings-texts.php:78
 msgid "Enable"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:300
-#: src/admin/class-settings-page.php:300
-msgid "Which post types you would like to enable Markdown editor for."
+#: src/admin/class-settings-texts.php:79
+msgid "The post types edited with the Markdown editor."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:308
-#: src/admin/class-settings-page.php:308
+#: src/admin/class-settings-texts.php:87
 msgid "Disable Revision"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:309
-#: src/admin/class-settings-page.php:309
-msgid "If you think the revision function is annoying when you're writing, you can disable it."
+#: src/admin/class-settings-texts.php:88
+msgid "Stop WordPress from keeping revisions of posts."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:316
-#: src/admin/class-settings-page.php:316
+#: src/admin/class-settings-texts.php:95
 msgid "Disable Auto-save"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:317
-#: src/admin/class-settings-page.php:317
-msgid "If you think the auto-save function is annoying when you're writing, you can disable it."
+#: src/admin/class-settings-texts.php:96
+msgid "Stop WordPress from saving drafts automatically while you write."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:324
-#: src/admin/class-settings-page.php:324
+#: src/admin/class-settings-texts.php:103
 msgid "Spell Check"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:325
-#: src/admin/class-settings-page.php:325
-msgid "Enable spell check on the input. (This feature does not apply to code blocks.)"
+#: src/admin/class-settings-texts.php:104
+msgid "Let the browser check the spelling of the text you type (code blocks are not checked)."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:332
-#: src/admin/class-settings-page.php:332
+#: src/admin/class-settings-texts.php:111
 msgid "Match Highlighter"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:333
-#: src/admin/class-settings-page.php:333
-msgid "Everywhere else in your text where <strong>current word</strong> appears will automatically illuminate."
+#: src/admin/class-settings-texts.php:112
+msgid "Highlight the other places where the word at the cursor appears."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:339
-#: src/admin/class-settings-page.php:339
+#: src/admin/class-settings-texts.php:118
 msgid "Meta Boxes"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:345
-#: src/admin/class-settings-page.php:345
+#: src/admin/class-settings-texts.php:124
 msgid "HTML-to-Markdown"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:346
-#: src/admin/class-settings-page.php:346
-msgid "Display a <strong>HTML to Markdown</strong> helper widget beside the Markdown editor to assist in converting an <strong>old post</strong> into Markdown. Turning on this option also turns <strong>auto-save</strong> off on the Markdown editor."
+#: src/admin/class-settings-texts.php:125
+msgid "Add an HTML to Markdown box to the edit screen, to convert an old post into Markdown."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:353
-#: src/admin/class-settings-page.php:353
+#: src/admin/class-settings-texts.php:132
 msgid "Markdown Editor Switcher"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:354
-#: src/admin/class-settings-page.php:354
-msgid "Display a switch to turn the Markdown editor on or off for a single post."
+#: src/admin/class-settings-texts.php:133
+msgid "Add a switch to the edit screen that turns the Markdown editor on or off for that post."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:362
-#: src/admin/class-settings-page.php:362
-msgid "A remote image means that it is not a URL from your site. This option allows you to fetch remote images and save them into local folder."
+#: src/admin/class-settings-texts.php:141
+msgid "Add a box to the edit screen: when it is ticked, images from other sites are copied into your uploads folder on save."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:368
-#: src/admin/class-settings-page.php:368
+#: src/admin/class-settings-texts.php:147
 msgid "Markdown Editor"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:374
-#: src/admin/class-settings-page.php:374
+#: src/admin/class-settings-texts.php:153
 msgid "Live Preview"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:375
-#: src/admin/class-settings-page.php:375
-msgid "Split editor into two panes to display a live preview when editing post."
+#: src/admin/class-settings-texts.php:154
+msgid "Show the editor and a live preview side by side."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:382
-#: src/admin/class-settings-page.php:382
+#: src/admin/class-settings-texts.php:161
 msgid "Sync Scrolling"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:383
-#: src/admin/class-settings-page.php:383
-msgid "Synchronize scrolling of two editor panes by content."
+#: src/admin/class-settings-texts.php:162
+msgid "Keep the preview scrolled to the part you are editing."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:390
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:423
-#: src/admin/class-settings-page.php:390
-#: src/admin/class-settings-page.php:423
+#: src/admin/class-settings-texts.php:169
+#: src/admin/class-settings-texts.php:202
 msgid "Line Number"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:391
-#: src/admin/class-settings-page.php:391
-msgid "Display line number in the Markdown Editor."
+#: src/admin/class-settings-texts.php:170
+msgid "Show line numbers in the Markdown editor."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:398
-#: src/admin/class-settings-page.php:398
+#: src/admin/class-settings-texts.php:177
 msgid "Editing Area"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:399
-#: src/admin/class-settings-page.php:399
-msgid "Choose a preferred style for the Editor's editing area."
+#: src/admin/class-settings-texts.php:178
+msgid "The look of the editing area: light or dark."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:408
-#: src/admin/class-settings-page.php:408
+#: src/admin/class-settings-texts.php:187
 msgid "Syntax Highlight: Prism.js"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:409
-#: src/admin/class-settings-page.php:409
-msgid "Highlight the syntax in your code snippets by Prism.js."
+#: src/admin/class-settings-texts.php:188
+msgid "Highlight code blocks with Prism. Only one highlighter runs at a time."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:409
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:433
-#: src/admin/class-settings-page.php:409
-#: src/admin/class-settings-page.php:433
-msgid "This option is not available if you choose another highlighter modules."
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:415
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:439
-#: src/admin/class-settings-page.php:415
-#: src/admin/class-settings-page.php:439
+#: src/admin/class-settings-texts.php:194
+#: src/admin/class-settings-texts.php:218
 msgid "Theme"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:416
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:440
-#: src/admin/class-settings-page.php:416
-#: src/admin/class-settings-page.php:440
+#: src/admin/class-settings-texts.php:195
+#: src/admin/class-settings-texts.php:219
 msgid "Choose a preferred theme for the syntax highlighter."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:424
-#: src/admin/class-settings-page.php:424
-msgid "Show line number in code area?"
+#: src/admin/class-settings-texts.php:203
+msgid "Show line numbers in highlighted code blocks."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:432
-#: src/admin/class-settings-page.php:432
+#: src/admin/class-settings-texts.php:211
 msgid "Syntax Highlight: highlight.js"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:433
-#: src/admin/class-settings-page.php:433
-msgid "Highlight the syntax in your code snippets by Highlight.js."
+#: src/admin/class-settings-texts.php:212
+msgid "Highlight code blocks with highlight.js. Only one highlighter runs at a time."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:448
-#: src/admin/class-settings-page.php:448
+#: src/admin/class-settings-texts.php:227
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:449
-#: src/admin/class-settings-page.php:449
-msgid "Display a `Copy` button on the highlighting code block. Copy the text into clipboard by clicking the button."
+#: src/admin/class-settings-texts.php:228
+msgid "Add a Copy button to highlighted code blocks."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:453
-#: src/admin/class-settings-page.php:453
+#: src/admin/class-settings-texts.php:232
 msgid "Image Paste"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:454
-#: src/admin/class-settings-page.php:454
+#: src/admin/class-settings-texts.php:233
 msgid "Paste or drop an image into the Markdown editor to upload it."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:460
-#: src/admin/class-settings-page.php:460
+#: src/admin/class-settings-texts.php:239
 msgid "Storage Space"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:461
-#: src/admin/class-settings-page.php:461
-msgid "Images are stored in WordPress's <strong>uploads</strong> folder by default. However, you can use Imgur instead of the default place."
+#: src/admin/class-settings-texts.php:240
+msgid "Where pasted images go: your uploads folder (default) or an image hosting service."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:463
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:540
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:577
-#: src/admin/class-settings-page.php:463
-#: src/admin/class-settings-page.php:540
-#: src/admin/class-settings-page.php:577
+#: src/admin/class-settings-texts.php:242
+#: src/admin/class-settings-texts.php:319
+#: src/admin/class-settings-texts.php:356
 msgid "default"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:464
-#: src/admin/class-settings-page.php:464
+#: src/admin/class-settings-texts.php:243
 msgid "imgur.com"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:465
-#: src/admin/class-settings-page.php:465
+#: src/admin/class-settings-texts.php:244
 msgid "sm.ms"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:466
-#: src/admin/class-settings-page.php:466
+#: src/admin/class-settings-texts.php:245
 msgid "chevereto"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:474
-#: src/admin/class-settings-page.php:474
+#: src/admin/class-settings-texts.php:253
 msgid "Imgur Client ID"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:475
-#: src/admin/class-settings-page.php:475
+#: src/admin/class-settings-texts.php:254
 msgid "Required when the chosen storage space is <u>imgur.com</u>."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:482
-#: src/admin/class-settings-page.php:482
+#: src/admin/class-settings-texts.php:261
 msgid "sm.ms API Key"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:483
-#: src/admin/class-settings-page.php:483
+#: src/admin/class-settings-texts.php:262
 msgid "Required when the chosen storage space is <u>sm.ms</u>."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:490
-#: src/admin/class-settings-page.php:490
+#: src/admin/class-settings-texts.php:269
 msgid "Chevereto API URL"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:491
-#: src/admin/class-settings-page.php:491
+#: src/admin/class-settings-texts.php:270
 msgid "Example: https://your-server-domain/api/1/upload"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:498
-#: src/admin/class-settings-page.php:498
+#: src/admin/class-settings-texts.php:277
 msgid "Chevereto API Key"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:499
-#: src/admin/class-settings-page.php:499
+#: src/admin/class-settings-texts.php:278
 msgid "Visit https://your-server-domain/dashboard/settings/api"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:506
-#: src/admin/class-settings-page.php:506
+#: src/admin/class-settings-texts.php:285
 msgid "Upload to Media Library?"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:507
-#: src/admin/class-settings-page.php:507
-msgid "Store the image as an attachment of the post; otherwise only the file is saved in the uploads folder."
+#: src/admin/class-settings-texts.php:286
+msgid "Add pasted images to the media library as attachments of the post; when off, only the file is saved in the uploads folder."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:514
-#: dist/wp-githuber-md/src/frontend/class-frontend.php:108
-#: src/admin/class-settings-page.php:514
+#: src/admin/class-settings-texts.php:293
 #: src/frontend/class-frontend.php:108
 msgid "Table of Contents"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:515
-#: src/admin/class-settings-page.php:515
-msgid "Support Table of Contents."
+#: src/admin/class-settings-texts.php:294
+msgid "Add a table of contents of the post's headings to single posts."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:521
-#: src/admin/class-settings-page.php:521
+#: src/admin/class-settings-texts.php:300
 msgid "Widget"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:522
-#: src/admin/class-settings-page.php:522
-msgid "Display a TOC in the widget area for single post."
+#: src/admin/class-settings-texts.php:301
+msgid "Show the table of contents in a widget on single posts."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:529
-#: src/admin/class-settings-page.php:529
+#: src/admin/class-settings-texts.php:308
 msgid "Inside a Post"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:530
-#: src/admin/class-settings-page.php:530
-msgid "Insert a TOC inside a post header location."
+#: src/admin/class-settings-texts.php:309
+msgid "Show the table of contents at the top of the post."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:537
-#: src/admin/class-settings-page.php:537
+#: src/admin/class-settings-texts.php:316
 msgid "Float"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:538
-#: src/admin/class-settings-page.php:538
-msgid "Would you like to float the TOC in the post to left or right?"
+#: src/admin/class-settings-texts.php:317
+msgid "Float the table of contents in the post to the left or right."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:541
-#: src/admin/class-settings-page.php:541
+#: src/admin/class-settings-texts.php:320
 msgid "right"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:542
-#: src/admin/class-settings-page.php:542
+#: src/admin/class-settings-texts.php:321
 msgid "left"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:550
-#: src/admin/class-settings-page.php:550
+#: src/admin/class-settings-texts.php:329
 msgid "Border"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:551
-#: src/admin/class-settings-page.php:551
-msgid "Would you like to show the border of the TOC in the post?"
+#: src/admin/class-settings-texts.php:330
+msgid "Draw a border around the table of contents in the post."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:556
-#: src/admin/class-settings-page.php:556
+#: src/admin/class-settings-texts.php:335
 msgid "KaTeX"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:556
-#: src/admin/class-settings-page.php:556
-msgid "Support KaTeX math typesetting."
+#: src/admin/class-settings-texts.php:335
+msgid "Typeset math with KaTeX."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:557
-#: src/admin/class-settings-page.php:557
+#: src/admin/class-settings-texts.php:336
 msgid "Mermaid"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:557
-#: src/admin/class-settings-page.php:557
-msgid "Support Mermaid.js, a Markdownish syntax for generating charts."
+#: src/admin/class-settings-texts.php:336
+msgid "Draw diagrams and charts written in Mermaid syntax."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:558
-#: src/admin/class-settings-page.php:558
+#: src/admin/class-settings-texts.php:337
 msgid "Flow Chart"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:558
-#: src/admin/class-settings-page.php:558
-msgid "Support flowchart.js to draw simple SVG flow chart diagrams."
+#: src/admin/class-settings-texts.php:337
+msgid "Draw flow charts written in flowchart.js syntax."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:559
-#: src/admin/class-settings-page.php:559
+#: src/admin/class-settings-texts.php:338
 msgid "Sequence Diagrams"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:559
-#: src/admin/class-settings-page.php:559
-msgid "Support js-sequence-diagrams to turn text into vector UML sequence diagrams."
+#: src/admin/class-settings-texts.php:338
+msgid "Draw UML sequence diagrams written as text."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:560
-#: src/admin/class-settings-page.php:560
+#: src/admin/class-settings-texts.php:339
 msgid "MathJax"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:560
-#: src/admin/class-settings-page.php:560
-msgid "MathJax displays mathematical notation in web browsers, using LaTeX markup."
+#: src/admin/class-settings-texts.php:339
+msgid "Typeset LaTeX math with MathJax."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:563
-#: src/admin/class-settings-page.php:563
+#: src/admin/class-settings-texts.php:342
 msgid "Emoji"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:564
-#: src/admin/class-settings-page.php:564
-msgid "Turn emoji shortcodes such as :smile: into emoji in posts."
+#: src/admin/class-settings-texts.php:343
+msgid "Turn shortcodes such as :smile: into emoji in posts."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:570
-#: src/admin/class-settings-page.php:570
+#: src/admin/class-settings-texts.php:349
 msgid "Size"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:571
-#: src/admin/class-settings-page.php:571
-msgid "What size would you want the emojis to be in your posts."
+#: src/admin/class-settings-texts.php:350
+msgid "The size of emoji in posts."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:599
-#: src/admin/class-settings-page.php:599
+#: src/admin/class-settings-texts.php:372
+#: src/views/metabox/custom-media-library.php:11
+#: resources/js/admin/data/cards.js:112
+msgid "Markdown"
+msgstr ""
+
+#: src/admin/class-settings-texts.php:378
 msgid "Markdown Extra"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:600
-#: src/admin/class-settings-page.php:600
-msgid "Support Markdown Extra."
+#: src/admin/class-settings-texts.php:379
+msgid "Add the Markdown Extra syntax: tables, footnotes, definition lists, abbreviations and attributes."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:607
-#: src/admin/class-settings-page.php:607
+#: src/admin/class-settings-texts.php:386
 msgid "GFM Task List"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:608
-#: src/admin/class-settings-page.php:608
-msgid "Support Github Flavored Markdown task lists."
+#: src/admin/class-settings-texts.php:387
+msgid "Show GitHub-style task lists (- [ ] and - [x]) as checkboxes."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:614
-#: src/admin/class-settings-page.php:614
+#: src/admin/class-settings-texts.php:393
 msgid "Githuber MD Extensions"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:620
-#: src/admin/class-settings-page.php:620
+#: src/admin/class-settings-texts.php:399
 msgid "HTML5 Figure"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:621
-#: src/admin/class-settings-page.php:621
-msgid "%[Alt text](https://example.com/a.jpg \"Caption\") becomes a figure with a caption."
+#: src/admin/class-settings-texts.php:400
+msgid "Turn an image written with a leading % into a figure, with its title as the caption."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:628
-#: src/admin/class-settings-page.php:628
+#: src/admin/class-settings-texts.php:407
 msgid "Inline Code Block with Keyboard Style"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:629
-#: src/admin/class-settings-page.php:629
-msgid "`{ctrl}`+`{c}` is shown as keyboard keys."
+#: src/admin/class-settings-texts.php:408
+msgid "Show inline code in braces, such as {Ctrl}, as a keyboard key."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:643
-#: src/admin/class-settings-page.php:643
+#: src/admin/class-settings-texts.php:422
 msgid "Link Opening Method"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:644
-#: src/admin/class-settings-page.php:644
-msgid "For links in posts, please specify where to open the linked document."
+#: src/admin/class-settings-texts.php:423
+msgid "Where links in posts open."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:646
-#: src/admin/class-settings-page.php:646
+#: src/admin/class-settings-texts.php:425
 msgid "Same window. (default)"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:647
-#: src/admin/class-settings-page.php:647
+#: src/admin/class-settings-texts.php:426
 msgid "New window."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:655
-#: src/admin/class-settings-page.php:655
+#: src/admin/class-settings-texts.php:434
 msgid "Shortcode"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:656
-#: src/admin/class-settings-page.php:656
-msgid "Allow using shortcode in Markdown text."
+#: src/admin/class-settings-texts.php:435
+msgid "Run shortcodes written in the Markdown."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:663
-#: src/admin/class-settings-page.php:663
+#: src/admin/class-settings-texts.php:442
 msgid "Smart Quotes"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:664
-#: src/admin/class-settings-page.php:664
+#: src/admin/class-settings-texts.php:443
 msgid "Turn straight quotes into curly quotes (wptexturize)."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:671
-#: src/admin/class-settings-page.php:671
+#: src/admin/class-settings-texts.php:450
 msgid "Ampersands in URL"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:672
-#: src/admin/class-settings-page.php:672
-msgid "Replace `&amp;amp;` to `&` in URLs."
+#: src/admin/class-settings-texts.php:451
+msgid "Write & instead of &amp;amp; in the URLs of posts."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:679
-#: src/admin/class-settings-page.php:679
+#: src/admin/class-settings-texts.php:458
 msgid "Yoast SEO Analysis"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:680
-#: src/admin/class-settings-page.php:680
-msgid "Support Yoast SEO readability analysis."
+#: src/admin/class-settings-texts.php:459
+msgid "Let Yoast SEO analyze the readability of the Markdown."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:687
-#: src/admin/class-settings-page.php:687
+#: src/admin/class-settings-texts.php:466
 msgid "Clear all Settings"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:688
-#: src/admin/class-settings-page.php:688
-msgid "Clear all settings when uninstalling WP GitHuber MD."
+#: src/admin/class-settings-texts.php:467
+msgid "Delete the plugin's options and post meta when it is uninstalled. Post content is kept."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:695
-#: src/admin/class-settings-page.php:695
+#: src/admin/class-settings-texts.php:474
 msgid "Decode Code Blocks"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:696
-#: src/admin/class-settings-page.php:696
-msgid "Try enabling this if code blocks show HTML entities such as &amp;lt; after saving (issues #30, #89)."
+#: src/admin/class-settings-texts.php:475
+msgid "Turn this on if code blocks show HTML entities such as &amp;lt; after saving (issues #30, #89)."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:703
-#: src/admin/class-settings-page.php:703
+#: src/admin/class-settings-texts.php:482
 msgid "Default: Rich Editor"
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:704
-#: src/admin/class-settings-page.php:704
-msgid "Notice: Your users might be confused because if they switch to the Markdown editor and then switch back to the Rich editor or Gutenberg, the Markdown text for that single post will be lost. This is because the Rich editor and Markdown editor use different fields to store data."
+#: src/admin/class-settings-texts.php:483
+msgid "Posts that are not Markdown yet open in the rich editor or the block editor; posts that are already Markdown keep the Markdown editor."
 msgstr ""
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:743
-#: src/admin/class-settings-page.php:743
-msgid "Settings"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:762
-#: src/admin/class-settings-page.php:762
-msgid "View GitHub project"
-msgstr ""
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:763
-#: src/admin/class-settings-page.php:763
-msgid "Report issues"
-msgstr ""
-
-#: dist/wp-githuber-md/src/frontend/class-assets.php:105
 #: src/frontend/class-assets.php:105
 msgid "Copy"
 msgstr ""
 
-#: dist/wp-githuber-md/src/frontend/class-assets.php:106
 #: src/frontend/class-assets.php:106
 msgid "Copied"
 msgstr ""
 
-#: dist/wp-githuber-md/src/frontend/class-assets.php:173
 #: src/frontend/class-assets.php:173
 msgid "WP Githuber MD: the front-end build is missing. Run `make assets` (or `npm run build`) in the plugin folder."
 msgstr ""
 
-#: dist/wp-githuber-md/src/frontend/class-toc-widget.php:27
 #: src/frontend/class-toc-widget.php:27
 msgid "Add a Table of Contents for your article. This widget is for single-post pages only."
 msgstr ""
 
-#: dist/wp-githuber-md/src/frontend/class-toc-widget.php:31
 #: src/frontend/class-toc-widget.php:31
 msgid "Githuber MD: TOC"
 msgstr ""
 
-#: dist/wp-githuber-md/src/frontend/class-toc-widget.php:67
 #: src/frontend/class-toc-widget.php:67
 msgid "New title"
 msgstr ""
 
-#: dist/wp-githuber-md/src/post/class-preview-renderer.php:72
 #: src/post/class-preview-renderer.php:72
 msgid "The post to preview does not exist."
 msgstr ""
 
-#: dist/wp-githuber-md/src/post/class-revisions.php:24
 #: src/post/class-revisions.php:24
 msgid "Markdown content"
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:75
 #: src/rest/class-html-to-markdown-controller.php:75
 msgid "HTML to convert."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:80
 #: src/rest/class-html-to-markdown-controller.php:80
 msgid "Remove tags that have no Markdown equivalent."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:85
 #: src/rest/class-html-to-markdown-controller.php:85
 msgid "Turn line breaks into hard breaks."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:131
 #: src/rest/class-html-to-markdown-controller.php:131
 msgid "The HTML is too long to convert."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:121
 #: src/rest/class-image-controller.php:121
 msgid "No file was uploaded."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:131
-#: dist/wp-githuber-md/src/uploads/class-media-library-uploader.php:80
 #: src/rest/class-image-controller.php:131
 #: src/uploads/class-media-library-uploader.php:80
 #: resources/js/editor/index.js:114
 msgid "Error while uploading file."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:145
 #: src/rest/class-image-controller.php:145
 msgid "Only PNG, JPEG, GIF and WebP images can be uploaded."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:168
 #: src/rest/class-image-controller.php:168
 msgid "The image is larger than the upload limit."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-post-markdown-controller.php:57
 #: src/rest/class-post-markdown-controller.php:57
 msgid "Whether the post uses Markdown."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-preview-controller.php:62
 #: src/rest/class-preview-controller.php:62
 msgid "Markdown to preview."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/class-preview-controller.php:100
 #: src/rest/class-preview-controller.php:100
 msgid "The text is too long to preview."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/trait-post-permission.php:38
-#: src/rest/trait-post-permission.php:38
-msgid "ID of the post being edited."
+#: src/rest/class-settings-controller.php:79
+msgid "Changed settings, by option group and key."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/trait-post-permission.php:61
+#: src/rest/class-settings-controller.php:101
 #: src/rest/trait-post-permission.php:61
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: dist/wp-githuber-md/src/rest/trait-post-permission.php:74
+#: src/rest/class-settings-controller.php:127
+#: src/rest/class-settings-controller.php:136
+msgid "The settings must be an object of known option groups."
+msgstr ""
+
+#: src/rest/trait-post-permission.php:38
+msgid "ID of the post being edited."
+msgstr ""
+
 #: src/rest/trait-post-permission.php:74
 msgid "This feature is turned off in the plugin settings."
 msgstr ""
 
 #. translators: %s: the service provider's name
-#: dist/wp-githuber-md/src/uploads/trait-remote-request.php:74
 #: src/uploads/trait-remote-request.php:74
 #, php-format
 msgid "Error while processing your request to %s!"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/message/php-libxml-warning.php:14
 #: src/views/message/php-libxml-warning.php:14
 msgid "Markdown Extra parser requires PHP module <strong>libxml</strong> and your system does not have <strong>libxml</strong> installed. Please disable Markdown Extra."
 msgstr ""
 
 #. translators: 1: minimum PHP version, 2: minimum WordPress version, 3: PHP version of the site, 4: WordPress version of the site.
-#: dist/wp-githuber-md/src/views/message/php-version-warning.php:22
 #: src/views/message/php-version-warning.php:22
 #, php-format
 msgid "WP Githuber MD requires PHP %1$s and WordPress %2$s or later. This site runs PHP %3$s and WordPress %4$s."
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/message/php-version-warning.php:30
 #: src/views/message/php-version-warning.php:30
 msgid "Please remove WP Githuber MD or upgrade PHP and WordPress."
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/custom-media-library.php:12
 #: src/views/metabox/custom-media-library.php:12
 msgid "HTML"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/fetch-remote-image.php:19
 #: src/views/metabox/fetch-remote-image.php:19
 msgid "Fetch remote images and save them into local folder."
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:14
 #: src/views/metabox/html-to-markdown.php:14
 msgid "This tool helps you easily convert an old post into Markdown. If you are not satisfied with the result, do not click the <strong>Update</strong> button."
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:19
 #: src/views/metabox/html-to-markdown.php:19
 msgid "Strip tags"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:23
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:34
 #: src/views/metabox/html-to-markdown.php:23
 #: src/views/metabox/html-to-markdown.php:34
 msgid "Yes"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:25
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:36
 #: src/views/metabox/html-to-markdown.php:25
 #: src/views/metabox/html-to-markdown.php:36
 msgid "No"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:30
 #: src/views/metabox/html-to-markdown.php:30
 msgid "Line break"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:45
 #: src/views/metabox/html-to-markdown.php:45
 msgid "Reload page"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:46
 #: src/views/metabox/html-to-markdown.php:46
 msgid "Convert"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/settings/about.php:18
-#: src/views/settings/about.php:18
-msgid "Author"
+#: resources/js/admin/App.jsx:192
+msgid "Settings saved."
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/settings/about.php:22
-#: dist/wp-githuber-md/src/views/settings/page.php:23
-#: src/views/settings/about.php:22
-#: src/views/settings/page.php:23
+#: resources/js/admin/App.jsx:197
+msgid "The settings could not be saved."
+msgstr ""
+
+#: resources/js/admin/App.jsx:261
+msgid "Delete all settings on uninstall?"
+msgstr ""
+
+#: resources/js/admin/App.jsx:265
+msgid "Cancel"
+msgstr ""
+
+#: resources/js/admin/App.jsx:275
+msgid "Turn on"
+msgstr ""
+
+#: resources/js/admin/App.jsx:280
+msgid "When the plugin is uninstalled, its options and post meta will be deleted. Post content, including the Markdown, is kept."
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:99
+#: resources/js/admin/pages/Settings.jsx:44
 msgid "Version"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/settings/about.php:26
-#: src/views/settings/about.php:26
-msgid "GitHub Repository"
+#: resources/js/admin/components/AdminShell.jsx:105
+msgid "Githuber MD pages"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/settings/page.php:22
-#: src/views/settings/page.php:22
-msgid "Report an issue"
-msgstr ""
-
-#: dist/wp-githuber-md/src/views/settings/page.php:29
-#: src/views/settings/page.php:29
+#: resources/js/admin/components/AdminShell.jsx:142
 msgid "Settings sections"
 msgstr ""
 
-#: dist/wp-githuber-md/src/views/settings/page.php:84
-#: src/views/settings/page.php:84
-msgid "Example"
+#: resources/js/admin/components/AdminShell.jsx:196
+msgid "You have unsaved changes."
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:197
+msgid "All changes saved"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:207
+msgid "Saving…"
+msgstr ""
+
+#: resources/js/admin/components/AdminShell.jsx:208
+msgid "Save Changes"
+msgstr ""
+
+#: resources/js/admin/components/Field.jsx:215
+msgid "Turn the feature on to change this."
+msgstr ""
+
+#: resources/js/admin/components/InfoPopover.jsx:28
+msgid "More info"
+msgstr ""
+
+#: resources/js/admin/components/Input.jsx:88
+msgid "Enter a URL that starts with http:// or https://."
+msgstr ""
+
+#: resources/js/admin/components/Modal.jsx:110
+msgid "Close"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:21
+msgid "Front end"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:24
+#: resources/js/admin/data/tabs.js:44
+msgid "Editor"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:27
+msgid "Saved HTML"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:30
+msgid "Tool"
+msgstr ""
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:47
+msgid "What this feature affects"
+msgstr ""
+
+#: resources/js/admin/components/Toast.jsx:104
+msgid "Dismiss notification"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:24
+#: resources/js/admin/data/tabs.js:83
+msgid "Code"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:50
+msgid "Math"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:68
+msgid "Diagrams"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:92
+#: resources/js/admin/data/tabs.js:134
+msgid "Content"
+msgstr ""
+
+#: resources/js/admin/data/cards.js:142
+#: resources/js/admin/data/tabs.js:60
+msgid "Editor tools"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:23
+msgid "General"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:37
+msgid "Uninstall"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:48
+msgid "Markdown editor"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:107
+msgid "Math & diagrams"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:153
+msgid "Markdown syntax"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:163
+msgid "Output"
+msgstr ""
+
+#: resources/js/admin/data/tabs.js:177
+#: resources/js/admin/pages/Settings.jsx:40
+msgid "About"
+msgstr ""
+
+#: resources/js/admin/pages/Dashboard.jsx:37
+msgid "Turn features on or off, then save. Each card shows what the feature affects: the front end, the editor, the saved HTML, or a tool."
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:48
+msgid "GitHub Repository"
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:61
+msgid "Report an issue"
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:120
+msgid "The per-post Markdown switch is off: without it, authors cannot move a post to the Markdown editor."
+msgstr ""
+
+#: resources/js/admin/pages/Settings.jsx:133
+msgid "The selected service is not set up completely, so images are uploaded to the media library."
+msgstr ""
+
+#. translators: %s: name of the syntax highlighter that was switched off
+#: resources/js/admin/utils/notes.js:15
+#, js-format
+msgid "Only one highlighter runs. %s was switched off."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:30
+msgid "The button appears on highlighted code blocks that name a language."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:34
+msgid "Syntax: `$$ … $$` inline and ```katex blocks. KaTeX and MathJax can both be on."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:38
+msgid "Syntax: `$ … $` inline and ```mathjax blocks. KaTeX and MathJax can both be on."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:42
+msgid "While this is on, autosave is off on the Markdown editor for authors, editors and administrators."
+msgstr ""
+
+#: resources/js/admin/utils/notes.js:46
+msgid "HTML to Markdown also turns autosave off while it is on."
 msgstr ""
 
 #: resources/js/editor/create-editor.js:61

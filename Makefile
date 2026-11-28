@@ -100,13 +100,13 @@ wp: ## Run WP-CLI, e.g. make wp ARGS="plugin list".
 .PHONY: i18n
 i18n: ## Rebuild languages/wp-githuber-md.pot (PHP and resources/js) and the editor's JSON translations.
 # make-pot runs as your user, so the files it writes stay yours.
-	$(COMPOSE) run --rm -q --user $(UID):$(GID) -e HOME=/tmp cli wp i18n make-pot $(PLUGIN_DIR) $(PLUGIN_DIR)/languages/wp-githuber-md.pot --slug=wp-githuber-md --domain=wp-githuber-md --exclude=vendor,node_modules,build,assets,tests,docs,test-results,playwright-report,bin --skip-audit
+	$(COMPOSE) run --rm -q --user $(UID):$(GID) -e HOME=/tmp cli wp i18n make-pot $(PLUGIN_DIR) $(PLUGIN_DIR)/languages/wp-githuber-md.pot --slug=wp-githuber-md --domain=wp-githuber-md --exclude=vendor,node_modules,build,dist,assets,tests,docs,docker,test-results,playwright-report,bin,scratchpad --skip-audit
 	$(NODE) node bin/build-js-translations.mjs
 
 .PHONY: i18n.check
 i18n.check: ## Check that `make i18n` reproduces the committed POT and JSON files (POT-Creation-Date ignored); the tree is left as it was.
 	@mkdir -p build/i18n-check
-	@cp languages/wp-githuber-md.pot languages/*-githuber-md-editor.json build/i18n-check/
+	@cp languages/wp-githuber-md.pot languages/*-githuber-md-editor.json languages/*-githuber-md-admin.json build/i18n-check/
 	@$(MAKE) --no-print-directory i18n > build/i18n-check/.log 2>&1 || { cat build/i18n-check/.log; exit 1; }
 	$(NODE) node bin/check-i18n.mjs build/i18n-check
 
@@ -144,7 +144,6 @@ test.dist: dist ## Install the release zip on a clean WordPress (throwaway Compo
 	$(DIST_WP) eval-file /prepare.php && \
 	$(DIST_WP) plugin install /dist/wp-githuber-md-$(VERSION).zip --activate && \
 	$(DIST_WP) plugin is-active wp-githuber-md && \
-	$(DIST_WP) eval '$$m = get_option( "githuber_modules" ); $$m["support_prism"] = "yes"; $$m["support_mermaid"] = "yes"; $$m["support_clipboard"] = "yes"; update_option( "githuber_modules", $$m );' && \
 	$(PW) env WP_BASE_URL=http://localhost:$(DIST_PORT) E2E_SITE=dist npx playwright test --grep @dist --output test-results/dist || status=1; \
 	if [ $$status -eq 0 ]; then \
 		echo "== debug.log lines about the plugin:"; \

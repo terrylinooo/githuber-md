@@ -4,6 +4,8 @@
 
 How to read this document now: it is the design **history**, kept as written. Sections 1 to 9 are the design; where the implementation differs, a paragraph marked "as implemented" or "as built" in the same section says so, and those paragraphs win. Section 10 has the brief of each phase followed by what was built. Section 12 records every ruling of the orchestrator (rounds 1 to 22). For the current code, start with 4.1 (PHP layout, without `src/legacy/`, which no longer exists), 5.7 (REST API), 6.2 to 6.6 (front-end loader), 7 (editor), 8.1 (settings) and "P5 as built" in section 10. User-facing changes from 1.x are in `README.md` ("Upgrading from 1.x") and the 2.0.0 changelog of `README.txt`.
 
+**After 2.0.0:** section 10 ends with the brief of phase P6, a new admin UI (dashboard with feature cards and a settings page) in the style of the Airygen SEO plugin. It is a plan, not yet built.
+
 Original status line: design for the rewrite on branch `refactor-2`, for the implementer and the reviewer; every decision was taken from the code at checkpoint `p0-final`.
 
 ---
@@ -1345,6 +1347,157 @@ Risks
 - **Multisite.** Options are per site. Uninstalling clears the current site only, as in 1.x; documented in the readme FAQ.
 - **CI** (`.github/workflows/tests.yml`): jobs `lint-and-unit`, `php74`, `e2e-min`, `dist` (zip, `@dist`, `@multisite`) and `e2e`.
 - `assets/images/` was not pruned (round 20).
+
+### P6 — Admin UI in the style of Airygen SEO (dashboard with feature cards, settings page)
+
+User request: rebuild the plugin's admin settings with the admin UI of the sibling plugin `../airygen-seo` (same author, GPL 3.0, like this plugin). Written against Githuber MD at commit `1df23bb` (2.0.0) and airygen-seo at `49b7c77`. Nothing here was executed; the two spikes in item 1 come first.
+
+**What airygen-seo's admin is (read from its code).** A React single-page app (`packages/admin/app.tsx`, 6,987 lines, TypeScript) built with `@wordpress/scripts`, React taken from `@wordpress/element`, data through `@wordpress/api-fetch`, strings through `@wordpress/i18n`. It does **not** use `@wordpress/components`: every control is its own small Tailwind component (`Toggle` 74 lines, `Button` 103, `Input` 150, `Select` 116, `ModuleCard` 122, `ModuleTraitIcons` 74, `Notice` 78, `Toast` 173, `Modal` 109, `Popover` 168, `InfoPopover` 31, `Spinner` 36, `Checkbox` 72; `AdminShell` 466 for header, page navigation, tab bar and Save). Tailwind 3.4.13 with the default configuration; `styles/tailwind.css` (378 lines) holds `@tailwind base/components/utilities` plus rules scoped to `#airygen-root` / `.airygen-admin-root`. PHP side: `src/Admin/Menu.php` registers a top-level menu (`add_menu_page`, capability `manage_options`, position 58, SVG data-URI icon) with one submenu per page from `AdminPageRegistry`, every page rendering the same root element; assets are enqueued only on those screens; third-party admin notices are hidden there; settings travel over one REST route (`/airygen/v1/settings`).
+
+Two things in it are **not** copied: its stylesheet includes Tailwind's global `@tailwind base` (preflight), which restyles elements of wp-admin outside the app; and `Toggle` renders its description with `dangerouslySetInnerHTML`. Both are handled below.
+
+#### Decisions
+
+**D1. Stack: port the components; build with our Vite; React from WordPress.**
+
+- React comes from `window.wp.element` (script dependency `wp-element`; WordPress 6.7 ships React 18). Nothing of React is bundled.
+- Imports of `@wordpress/element`, `@wordpress/i18n`, `@wordpress/api-fetch`, `@wordpress/a11y` are resolved by Vite aliases to four small shim files in `resources/js/admin/wp/` that re-export from the globals (`export const { createElement, Fragment, useState, useEffect, useMemo, useRef, useCallback, useId, createRoot } = window.wp.element;` and so on). This keeps the output an ES module, like the other entries, and needs no UMD globals mapping.
+- JSX is compiled with the classic transform: factory `createElement`, fragment `Fragment`, both imported from the element shim. This avoids the `react/jsx-runtime` shim airygen-seo has to print (`Menu::bootstrap_js_runtime()`).
+- Language: JavaScript (`.jsx`) with JSDoc types, as decided for this project in section 3. The airygen components are ported from TSX by removing the type annotations; their logic and class names stay.
+- `@wordpress/components` is not used (airygen-seo does not use it either; it would bring its own large stylesheet and a second look).
+- Tailwind 3.4.13 (the version airygen-seo pins), `postcss`, `autoprefixer` as dev dependencies; processed by Vite's CSS pipeline (`postcss.config.cjs` at the repo root; it only affects files that contain `@tailwind`, that is the admin entry's CSS).
+- Build: the existing third build `settings` is **replaced** by `admin` (`GITHUBER_BUILD=admin`, entry `resources/js/admin/index.jsx`, handle `githuber-md-admin`). `entries.php` then lists `frontend`, `editor`, `admin`. Still three builds.
+- Why not `@wordpress/scripts`: a second bundler and a second set of output conventions (`*.asset.php`, unhashed names) next to Vite, for one page.
+
+Ported files (each new file starts with a one-line note: "Ported from Airygen SEO `packages/admin/components/<Name>.tsx`, same author, GPL-3.0"):
+
+| Airygen SEO | Githuber MD `resources/js/admin/components/` | Changes |
+|---|---|---|
+| `AdminShell.tsx` | `AdminShell.jsx` | Keep header, page navigation, tab bar, Save button, toast area, load-error block. Remove: overflow ("hamburger") tab menu (we have six tabs), wizard, session check, debug and migration hooks |
+| `ModuleCard.tsx`, `ModuleTraitIcons.tsx` | same names | Remove drag-and-drop props and the tier prop. Traits become ours (D2) |
+| `Toggle.tsx` | `Toggle.jsx` | `role="switch"`; id from `useId()` instead of `Math.random()`; the description is plain text (no `dangerouslySetInnerHTML`) |
+| `Button.tsx`, `Input.tsx`, `Select.tsx`, `Checkbox.tsx`, `Notice.tsx`, `Toast.tsx`, `Spinner.tsx`, `Popover.tsx`, `InfoPopover.tsx`, `Modal.tsx` | same names | Naming only. `Modal` is used for the "unsaved changes" and "clear all settings" confirmations |
+| `Icons.tsx` (909 lines) | `Icons.jsx` | Only the icons used: the four trait icons, save, external link, info, warning, close, and one icon per card (inline SVG, drawn in the same 24 px stroke style) |
+| `utils/classNames.ts` | `utils/class-names.js` | — |
+| `styles/tailwind.css` | `resources/css/admin.css` | See D6. Component-layer classes (`airygen_h1_title`, `airygen-field`, `airygen-field-select`, checkbox and radio rules) are kept with the new prefix |
+
+Naming: `airygen-…` / `airygen_…` class names become `githuber-md-…`; `data-airygen-e2e` becomes `data-githuber-md-e2e`; text domain `wp-githuber-md`; root element `#githuber-md-admin` with class `githuber-md-admin-root`. Not ported: `DashboardTour`, `InstallWizard`, `ContentBlocksOrder`, the preview and style-card components, `Textarea`, `TemplateTokenEditor`, colour pickers, all `pages/settings/tabs/*` (they are SEO features; ours are written new with the same wrapper patterns from `skills/airygen-admin-ui/SKILL.md`: `…-setting-card__toggle--normal`, `__toggle--column`, `__input--normal`, `__select--normal`).
+
+**D2. Information architecture.**
+
+Menu (follows `Menu::create_options_page()`): a top-level menu **"Githuber MD"**, capability `manage_options`, position 59 (directly after Airygen SEO's 58 when both are installed), SVG data-URI icon (the Markdown mark). Submenus: **Dashboard** (slug `githuber-md`, the parent slug, so the first item is the dashboard) and **Settings** (slug `githuber-md-settings`). Both render the same root element; the app shows the page named by the slug and switches between the two without a reload (`history.pushState`, and it moves the `current` class in `#adminmenu`). The old address `options-general.php?page=githuber-md` redirects to `admin.php?page=githuber-md` on `admin_init` (bookmarks, and the plugin row's "Settings" link, which now points to the settings page).
+
+Dashboard: a short header (logo from `assets/images/logo.png`, version), then feature cards in groups, then Save. Each card: icon, title, one-line description, trait icons, the enable toggle, and a "Settings" button when the feature has settings of its own (it opens the settings page on the right tab and scrolls to the feature's section). Traits replace airygen's four with ours: **Front end** (adds output or scripts on the site), **Editor** (changes the edit screen), **Saved HTML** (changes what is stored when a post is saved), **Tool** (a meta box or action).
+
+| Group | Card | Option (group) | Traits | Own settings |
+|---|---|---|---|---|
+| Code | Prism | `support_prism` (modules) | Front end, Editor | theme, line numbers |
+| Code | highlight.js | `support_highlight` (modules) | Front end, Editor | theme |
+| Code | Copy button | `support_clipboard` (modules) | Front end | — |
+| Math | KaTeX | `support_katex` (modules) | Front end, Editor, Saved HTML | — |
+| Math | MathJax | `support_mathjax` (modules) | Front end, Editor, Saved HTML | — |
+| Diagrams | Mermaid | `support_mermaid` (modules) | Front end, Editor | — |
+| Diagrams | Flowchart | `support_flowchart` (modules) | Front end, Editor | — |
+| Diagrams | Sequence diagram | `support_sequence_diagram` (modules) | Front end, Editor | — |
+| Content | Table of contents | `support_toc` (modules) | Front end | widget, in post, float, border |
+| Content | Emoji | `support_emojify` (modules) | Front end | size |
+| Markdown | Markdown Extra | `support_mardown_extra` (extensions) | Saved HTML | — |
+| Markdown | Task lists | `support_task_list` (extensions) | Saved HTML, Front end | — |
+| Markdown | HTML5 figure | `support_html_figure` (extensions) | Saved HTML | — |
+| Markdown | Keyboard keys | `support_inline_code_keyboard_style` (extensions) | Saved HTML, Front end | — |
+| Editor tools | Image paste and upload | `support_image_paste` (modules) | Editor, Tool | storage, service keys |
+| Editor tools | HTML to Markdown | `html_to_markdown` (markdown) | Tool | — (the card's description says it also turns autosave off, 5.4) |
+| Editor tools | Per-post Markdown switch | `markdown_editor_switcher` (markdown) | Tool | — |
+| Editor tools | Fetch remote images | `fetch_remote_image` (markdown) | Tool, Saved HTML | — |
+
+Eighteen cards cover every on/off feature. Options that are preferences rather than features are not cards and live on the settings page only.
+
+Settings page, tabs (replacing the four tabs plus About):
+
+| Tab | Content |
+|---|---|
+| General | Post types; disable revisions; disable autosave; rich editor by default; delete all settings on uninstall |
+| Editor | Live preview, sync scrolling, line numbers, theme, spell check, match highlighter; then the four editor tools, image paste with its storage choice and service fields |
+| Code | Prism (theme, line numbers), highlight.js (theme), copy button |
+| Math & diagrams | KaTeX, MathJax, Mermaid, flowchart, sequence |
+| Content | Table of contents and its options, emoji and size, Markdown Extra, task lists, figure, keyboard keys; link target, shortcodes, smart quotes, restore ampersands, decode code blocks, Yoast SEO analysis |
+| About | Version, links (repository, issues), as the current About view |
+
+Every schema key appears exactly once on the settings page; a Vitest test compares the tab definitions with the schema to prove it. The feature toggles appear on both pages and share one state.
+
+**D3. Data: options unchanged; one REST route; the sanitiser stays the only validator.**
+
+- The four options, their keys and values do not change. `Settings::schema()` and `Settings::sanitize_group()` (Prism wins, post-type filter without `attachment`, select and toggle rules) are not weakened; every write goes through them.
+- New `Rest\Settings_Controller`, route `githuber-md/v1/settings`, permission `current_user_can( 'manage_options' )`, nonce: core's `wp_rest` through `wp.apiFetch` (5.3). On multisite the options are per site, as today.
+  - `GET` returns `{ values, stored, schema, choices }`: `stored` is what the database has per group (only schema keys); `values` is what the UI shows per key, see below; `schema` is type, default, allowed values and parent per key; `choices` carries the post types the page offers (as today: `show_ui`, without `attachment`) and the translated option labels.
+  - `POST` body `{ "values": { "<group>": { "<key>": <value>, … }, … } }` with **only the keys the user changed**. For each group present: `new = Settings::sanitize_group( group, array_merge( stored, submitted ) )`, then `update_option()`. So unknown and removed keys are dropped, stored keys pass through the sanitiser again, and a key that was never stored and was not changed stays **unset**. The response is the same shape as `GET`, read back from the database, and the client replaces its state with it (so a value the sanitiser changed, such as highlight.js switched off by Prism, shows at once).
+  - Errors: 403 `rest_forbidden`; 400 for a body that is not an object of known groups; a single invalid value is not an error, it falls back as the sanitiser defines.
+- Why REST and not `options.php`: the dashboard must save toggles from four option groups in one action, and `options.php` saves one group per form post with a full page reload. The route is thin: all rules stay in `Settings`.
+- **Unset values must be shown as they behave** (F3). Today `Settings_Page::value()` shows the UI default for an unset key, which is wrong for some keys (unset `support_html_figure` is on in the parser, the UI default is `no`; unset `smart_quotes` is off, the UI default is `yes`). With cards this matters more, and with the diff-only save a card must not show "off" for something that is on. New `Settings::effective( $key, $group )`: the stored value when there is one; otherwise the value the code acts on. The implementer derives the table from the code and pins it with a test that reads each consumer: at `1df23bb` the keys compared with `'no' !==` are `support_html_figure` and `markdown_editor_switcher` (→ `yes` when unset), `allow_shortcode` (the parser turns it off only for `'no'` → `yes`), every other toggle is on only for `'yes'` (→ `no`, including `smart_quotes` and `disable_autosave`), selects and radios fall back to their schema default, post types to `post` and `page`. `values` in the response is `effective()` for every key, with the Prism rule applied (`support_highlight` shows `no` while `support_prism` is `yes`).
+- `register_setting()` for the four groups stays (the sanitiser also guards other code that updates the options in admin); the `options.php` forms go.
+- Field labels, descriptions and option labels stay in **PHP**: the layout array of today's `Settings_Page::layout()` moves to `Admin\Settings_Texts` and is sent in the page's inline configuration, keyed by option key. Reasons: about 150 strings are already translated in the PHP catalogues for `zh_TW` and `zh_CN`, and the tests of 8.1 pin them. Descriptions that contain links are passed through `wp_kses()` with `Settings_Page::allowed_html()` on the server and rendered by one component, `Description.jsx`, the only place that uses `dangerouslySetInnerHTML`, with a comment saying where the HTML comes from. Only the app's own chrome (page names, tab names, Save, toasts, trait labels, card group titles, confirmations) is in JavaScript.
+
+**D4. Exclusions and dependencies shown in the UI** (server rules are unchanged; the UI mirrors them and never relies on itself):
+
+| Relation | In the code | In the UI |
+|---|---|---|
+| Prism and highlight.js | Only Prism runs when both are on (C8); the sanitiser stores `support_highlight = no` | Turning one on turns the other off in the state at once, with an inline note on both cards ("Only one highlighter runs. Prism was switched off.") |
+| KaTeX and MathJax | Independent: `$$ … $$` and ` ```katex ` go to KaTeX, `$ … $` and ` ```mathjax ` to MathJax; both may be on | No exclusion; each card names its syntax |
+| Child options (`parent` in the schema: Prism theme and line numbers, highlight.js theme, TOC options, emoji size, image paste fields) | Read only when the parent is on | Disabled and dimmed while the parent is off; values are kept |
+| Image paste storage | `imgur` without a client ID, or `chevereto` without URL and key, falls back to the media library (7.7) | Only the selected service's fields are shown; a warning notice when the selected service is incomplete, saying uploads go to the media library |
+| Copy button | Buttons only on highlighted code blocks' `pre` with a language | Info text on the card |
+| HTML to Markdown and autosave | `html_to_markdown = yes` turns autosave off for authors and above (5.4) | Stated on the card and next to "Disable autosave" |
+| Rich editor by default and the per-post switch | Without the switch a post cannot be moved to Markdown by its author | Warning next to "Rich editor by default" when the switch is off |
+| Delete all settings on uninstall | Destructive on uninstall | Confirmation modal when switched on |
+
+**D5. Translations.** The script handle `githuber-md-admin` gets `wp_set_script_translations()`. `bin/build-js-translations.mjs` handles a list of handles (editor: references under `resources/js/editor` and `features`; admin: under `resources/js/admin`) and writes `wp-githuber-md-<locale>-githuber-md-admin.json`. `zh_TW` and `zh_CN` complete for every new string; `tests/js/translations.test.js` and `make i18n.check` cover the new files. The root element carries `data-locale` and the CJK font stacks of airygen's stylesheet are kept.
+
+**D6. Isolation, accessibility, size.**
+
+- Tailwind cannot leak: `corePlugins: { preflight: false }` (no global reset); `important: '#githuber-md-admin'` (Tailwind's selector strategy: every utility is emitted as `#githuber-md-admin .flex`, so nothing matches outside the root and wp-admin's own rules lose inside it); `content: [ './resources/js/admin/**/*.{js,jsx}' ]` only. A small reset scoped to `#githuber-md-admin` (box sizing, margins of headings and paragraphs, form control fonts, `border-style: solid; border-width: 0` so border utilities work) replaces preflight. No class prefix: the airygen class strings stay as they are, which keeps the port reviewable against the source.
+- The stylesheet and script load only on the two plugin screens (`toplevel_page_githuber-md`, `githuber-md_page_githuber-md-settings`). The edit screen never loads them, so the CodeMirror editor cannot be affected; a PHPUnit test asserts that on `post.php`, and an E2E test compares computed styles of three wp-admin elements outside the root (admin menu item, admin bar, a core button in the footer area) with and without the stylesheet.
+- Third-party admin notices are hidden on the two screens, as airygen does (`#wpbody-content > .notice …{display:none}`), and the screen gets the body class `githuber-md-admin-screen` for the full-width layout.
+- Accessibility: axe, no serious or critical violation on the dashboard and on every settings tab (replaces the settings scopes of `a11y.spec.js`). Keyboard: every card toggle, Settings button, tab and field reachable in order; tabs follow the tabs pattern (arrow keys, `aria-selected`); toggles are `role="switch"` with the feature's name as accessible name; toasts are announced with `wp.a11y.speak`; modals trap focus and return it; `prefers-reduced-motion` respected.
+- No request to another host (request collector of `tests/e2e/utils/test.js`); icons are inline SVG; fonts are system fonts.
+- Budgets, asserted in `tests/js/build-budget.test.js`: admin entry JavaScript at most 150 KiB uncompressed (React is external), admin stylesheet at most 50 KiB. The 8 KiB loader budget is untouched.
+
+#### Scope, in order
+
+0. **Reference capture.** In a copy of `../airygen-seo` under the scratchpad (the sibling repository is not modified; its `build/` is ignored by Git and absent): `pnpm install` and `pnpm build` in a `node:22` container; mount the copy as a second plugin into the throwaway Compose project (`docker/throwaway/compose.yml`), activate it, and capture with Playwright at 1440×900 and at 390×844: the dashboard, one settings tab with mixed controls (Table of Contents), a toggle in focus, a toast after saving. airygen-seo's own `scripts/admin-screenshots/record.mjs` can be used if it runs against that site. The images go to `scratchpad/orchestration/p6-reference/` (not committed: they show another product). The reviewer compares look and feel against them; pixel equality is not a gate.
+1. **Spikes** (results in the phase report): (a) Vite 8 compiles JSX with the classic factory from the element shim and the entry runs in wp-admin with `wp-element` as a dependency; (b) Tailwind 3.4.13 through Vite's PostCSS with `important: '#githuber-md-admin'` and preflight off produces the scoped output described in D6. If (a) fails, the fallback is the automatic runtime with an alias of `react/jsx-runtime` to a shim built on `createElement`.
+2. **PHP data layer.** `Settings::effective()` with its test; `Rest\Settings_Controller` (D3); `Admin\Settings_Texts` (the layout texts moved out of `Settings_Page`, no string changed).
+3. **PHP page.** `Admin\Admin_Page` replaces `Admin\Settings_Page`: menu and submenus (D2), redirect from the old address, root element, enqueue of the `admin` entry on the two screens with `wp-element`, `wp-i18n`, `wp-api-fetch`, `wp-a11y` as dependencies and `type="module"`, inline configuration (`wp_json_encode` with the `JSON_HEX_*` flags: REST path, initial page and tab, texts, version, logo URL, locale), notice suppression, body class, action links and row meta.
+4. **Build.** Dependencies, `postcss.config.cjs`, `tailwind.config.cjs`, the `admin` build replacing `settings`, shims, budgets.
+5. **Components** (the port of D1) with Vitest tests per component (render through `wp.element` from WordPress's own `react` build in `vendor/roots/wordpress-no-content/wp-includes/js/dist/vendor/`, loaded into jsdom as the legacy test loaded jQuery).
+6. **Dashboard page**, cards of D2, relations of D4.
+7. **Settings page**, tabs of D2, relations of D4, dirty state, Save, unsaved-changes guard (`beforeunload` and on page switch).
+8. **Translations** (D5).
+9. **Delete:** `src/admin/class-settings-page.php`, `src/views/settings/{page,field,toggle,about}.php`, `resources/js/admin/settings.js`, `resources/css/settings.css`, `tests/js/admin/settings.test.js`. `Settings_Page::allowed_html()` and `action_links()` / `row_meta()` move to the new classes.
+10. **Tests and docs** (below); `README.txt` / `README.md` (menu location, screenshots of the new pages, changelog); version: see the questions for the user.
+
+#### Tests
+
+- PHPUnit, new `test-rest-settings.php`: permission matrix (logged out 401; subscriber, author, editor 403; administrator 200; on multisite a site administrator can save their site's options); `GET` shape; **sanitiser parity**: for a table of submissions (every case of `test-settings-page.php`'s sanitiser tests: unknown key, removed key, value outside a select, both highlighters, post types including `attachment` and a stored unregistered type, URL field) the option stored through the route equals `Settings::sanitize_group()` applied to the merged array; diff-only save leaves never-stored keys unset (the `fresh-install` meaning of `support_html_figure` survives toggling another key of the same group); a 1.17.0 options fixture round-trips with no change when nothing is submitted for a group; `effective()` table.
+- PHPUnit, `test-admin-page.php` (replaces the page parts of `test-settings-page.php`; the sanitiser and schema tests there stay): menu and submenu slugs and capability; redirect of the old address; assets on the two screens only; inline configuration valid JSON with a `</script>` payload; action link target.
+- Vitest: components; tab definitions cover the schema exactly once; card list equals the table of D2; the relations of D4 as state transitions; diff computation (only changed keys are sent).
+- E2E: `settings.spec.js` rewritten (toggle a card, save, reload, state kept and stored option as expected through WP-CLI or REST; Prism/highlight.js exclusion; child fields disabled; unsaved-changes guard; old address redirects); `a11y.spec.js` scopes; the seven specs that open `options-general.php?page=githuber-md` use a shared helper for the new address; `multisite.spec.js` and `dist.spec.js` save through the new UI; `i18n.spec.js` checks a translated card and a translated field.
+- Goldens: `save/`, `display/`, `assets/` and the front-end screenshots **must not change** (the phase touches no front-end or save code). Admin screenshots (settings page) are replaced by new baselines of the dashboard and each settings tab; old ones are deleted and listed.
+- Gates as P5: lint, PHPUnit (main, and the PHP 7.4 matrix), Vitest, E2E five consecutive green runs on both themes, `make dist` and `@dist`, `@multisite`, axe, no external request, budgets.
+
+#### Risks
+
+- wp-admin's own form styles (`.wp-core-ui`, `input[type=checkbox]` rules in `forms.css`) fighting the ported controls. airygen-seo solves this with rules scoped to its root (its checkbox and radio blocks); those are ported with the stylesheet. Mitigation: per-component screenshots.
+- Unset meanings shown wrongly, or changed by a save. Mitigation: `effective()` and the diff-only save, both tested against the `fresh-install` profile.
+- Scope creep from a 7,000-line `app.tsx`. Only the listed components are ported; the app file is written new and small.
+- React version differences across WordPress 6.7 to current: only hooks present in React 18 are used; the 6.7 E2E run covers it.
+
+#### Questions for the user (the brief proceeds with the recommendation unless told otherwise)
+
+1. **Menu location.** Recommended: a top-level "Githuber MD" menu with Dashboard and Settings, as Airygen SEO does. Alternative: stay under Settings with one entry. A top-level menu is more visible but adds an item to every administrator's sidebar for a plugin that is mostly set up once.
+2. **Saving on the dashboard.** Recommended: toggles change the state and a Save button stores it, as in Airygen SEO, with an unsaved-changes guard. Alternative: each toggle saves at once.
+3. **Version.** Recommended: 2.1.0 (new admin UI, no storage change). 2.0.0 is committed but, as far as this repository shows, not yet released; if it has not shipped, P6 could still go out as part of 2.0.0.
+4. **Visual identity.** The port keeps Airygen SEO's sky-blue accent and layout so the two plugins look like one family. Say so if Githuber MD should have its own accent colour.
+5. **Reference images** of Airygen SEO are kept in the scratchpad, not in this repository. Say so if they should be committed under `docs/`.
 
 ---
 

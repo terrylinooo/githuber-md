@@ -32,8 +32,21 @@ export async function logIn( page, user, password ) {
 	await page.goto(
 		`/wp-login.php?redirect_to=${ encodeURIComponent( target ) }`
 	);
+	// The login screen loads more scripts after `load` (zxcvbn through
+	// zxcvbn-async.js, password tools). A click on "Log In" while they ran
+	// once submitted nothing (P6 gate run 4: no POST reached the server).
+	// Use the form only once the page is quiet.
+	await page.waitForFunction(
+		() =>
+			'complete' === document.readyState &&
+			( ! document.querySelector( 'script[src*="zxcvbn-async"]' ) ||
+				'function' === typeof window.zxcvbn )
+	);
 	await page.getByLabel( 'Username or Email Address' ).fill( user );
 	await page.getByLabel( 'Password', { exact: true } ).fill( password );
+	await expect( page.getByLabel( 'Password', { exact: true } ) ).toHaveValue(
+		password
+	);
 
 	await Promise.all( [
 		page.waitForURL( /\/wp-admin\/edit\.php/ ),

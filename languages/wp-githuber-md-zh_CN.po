@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WP Githuber MD 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-githuber-md\n"
-"POT-Creation-Date: 2026-11-27T20:23:20+00:00\n"
+"POT-Creation-Date: 2026-11-28T05:35:35+00:00\n"
 "PO-Revision-Date: 2026-11-28 12:00+0800\n"
 "Last-Translator: Terry Lin <contact@terryl.in>\n"
 "Language-Team: Chinese (China)\n"
@@ -16,11 +16,7 @@ msgstr ""
 "X-Domain: wp-githuber-md\n"
 
 #. Plugin Name of the plugin
-#: githuber-md.php dist/wp-githuber-md/src/admin/class-settings-page.php:120
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:121
-#: dist/wp-githuber-md/src/views/settings/page.php:20
-#: src/admin/class-settings-page.php:120 src/admin/class-settings-page.php:121
-#: src/views/settings/page.php:20
+#: githuber-md.php
 msgid "WP Githuber MD"
 msgstr "WP Githuber MD"
 
@@ -44,844 +40,835 @@ msgstr "Terry Lin"
 msgid "https://terryl.in/"
 msgstr "https://terryl.in/"
 
-#: dist/wp-githuber-md/src/admin/class-media-insert-field.php:43
+#: src/admin/class-admin-page.php:140 src/admin/class-admin-page.php:141
+#: src/admin/class-admin-page.php:255 resources/js/admin/App.jsx:222
+msgid "Githuber MD"
+msgstr "Githuber MD"
+
+#: src/admin/class-admin-page.php:149 resources/js/admin/App.jsx:216
+msgid "Dashboard"
+msgstr "仪表盘"
+
+#: src/admin/class-admin-page.php:150 src/admin/class-admin-page.php:329
+#: resources/js/admin/App.jsx:217
+#: resources/js/admin/components/ModuleCard.jsx:82
+#: resources/js/admin/components/ModuleCard.jsx:84
+msgid "Settings"
+msgstr "设置"
+
+#: src/admin/class-admin-page.php:250
+msgid "Sorry, you are not allowed to manage options for this site."
+msgstr "抱歉，您无权管理此站点的选项。"
+
+#: src/admin/class-admin-page.php:348
+msgid "View GitHub project"
+msgstr "查看 GitHub 项目"
+
+#: src/admin/class-admin-page.php:349
+msgid "Report issues"
+msgstr "反馈问题"
+
 #: src/admin/class-media-insert-field.php:43
 msgid "Code type"
 msgstr "代码类型"
 
-#: dist/wp-githuber-md/src/admin/class-meta-boxes.php:53
-#: dist/wp-githuber-md/src/views/metabox/markdown-per-post.php:21
-#: dist/wp-githuber-md/src/views/metabox/markdown-per-post.php:23
-#: dist/wp-githuber-md/src/views/metabox/markdown-per-post.php:28
 #: src/admin/class-meta-boxes.php:53 src/views/metabox/markdown-per-post.php:21
 #: src/views/metabox/markdown-per-post.php:23
 #: src/views/metabox/markdown-per-post.php:28
 msgid "Enable Markdown"
 msgstr "启用 Markdown"
 
-#: dist/wp-githuber-md/src/admin/class-meta-boxes.php:60
 #: src/admin/class-meta-boxes.php:60
 msgid "HTML to Markdown"
 msgstr "HTML 转 Markdown"
 
-#: dist/wp-githuber-md/src/admin/class-meta-boxes.php:67
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:361
-#: src/admin/class-meta-boxes.php:67 src/admin/class-settings-page.php:361
+#: src/admin/class-meta-boxes.php:67 src/admin/class-settings-texts.php:140
 msgid "Fetch Remote Image"
 msgstr "抓取远程图片"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:175
-#: src/admin/class-settings-page.php:175
-msgid "Sorry, you are not allowed to manage options for this site."
-msgstr "抱歉，您无权管理此站点的选项。"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:197
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:593
-#: dist/wp-githuber-md/src/views/metabox/custom-media-library.php:11
-#: src/admin/class-settings-page.php:197 src/admin/class-settings-page.php:593
-#: src/views/metabox/custom-media-library.php:11
-msgid "Markdown"
-msgstr "Markdown"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:198
-#: src/admin/class-settings-page.php:198
-msgid "Modules"
-msgstr "模块"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:199
-#: src/admin/class-settings-page.php:199
-msgid "Extensions"
-msgstr "扩展语法"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:200
-#: src/admin/class-settings-page.php:200
-msgid "Preferences"
-msgstr "偏好设置"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:201
-#: src/admin/class-settings-page.php:201
-msgid "About"
-msgstr "关于"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:271
-#: src/admin/class-settings-page.php:271
+#: src/admin/class-settings-texts.php:56 src/admin/class-settings-texts.php:550
 msgid "Every library is bundled with the plugin; nothing is loaded from another site."
 msgstr "所有库都随插件一起打包，不会从其他网站加载任何内容。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:293
-#: src/admin/class-settings-page.php:293
+#: src/admin/class-settings-texts.php:72 resources/js/admin/data/tabs.js:27
 msgid "Writing"
 msgstr "写作"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:299
-#: src/admin/class-settings-page.php:299
+#: src/admin/class-settings-texts.php:78
 msgid "Enable"
 msgstr "启用"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:300
-#: src/admin/class-settings-page.php:300
-msgid "Which post types you would like to enable Markdown editor for."
-msgstr "选择要使用 Markdown 编辑器的文章类型。"
+#: src/admin/class-settings-texts.php:79
+msgid "The post types edited with the Markdown editor."
+msgstr "使用 Markdown 编辑器编写的文章类型。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:308
-#: src/admin/class-settings-page.php:308
+#: src/admin/class-settings-texts.php:87
 msgid "Disable Revision"
 msgstr "禁用修订版本"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:309
-#: src/admin/class-settings-page.php:309
-msgid "If you think the revision function is annoying when you're writing, you can disable it."
-msgstr "如果写作时觉得修订版本功能碍事，可以将其禁用。"
+#: src/admin/class-settings-texts.php:88
+msgid "Stop WordPress from keeping revisions of posts."
+msgstr "让 WordPress 不再保存文章的修订版本。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:316
-#: src/admin/class-settings-page.php:316
+#: src/admin/class-settings-texts.php:95
 msgid "Disable Auto-save"
 msgstr "禁用自动保存"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:317
-#: src/admin/class-settings-page.php:317
-msgid "If you think the auto-save function is annoying when you're writing, you can disable it."
-msgstr "如果写作时觉得自动保存功能碍事，可以将其禁用。"
+#: src/admin/class-settings-texts.php:96
+msgid "Stop WordPress from saving drafts automatically while you write."
+msgstr "写作时不让 WordPress 自动保存草稿。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:324
-#: src/admin/class-settings-page.php:324
+#: src/admin/class-settings-texts.php:103
 msgid "Spell Check"
 msgstr "拼写检查"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:325
-#: src/admin/class-settings-page.php:325
-msgid "Enable spell check on the input. (This feature does not apply to code blocks.)"
-msgstr "在输入时检查拼写（不检查代码块）。"
+#: src/admin/class-settings-texts.php:104
+msgid "Let the browser check the spelling of the text you type (code blocks are not checked)."
+msgstr "让浏览器检查输入文字的拼写（不检查代码块）。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:332
-#: src/admin/class-settings-page.php:332
+#: src/admin/class-settings-texts.php:111
 msgid "Match Highlighter"
 msgstr "相同词语高亮"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:333
-#: src/admin/class-settings-page.php:333
-msgid "Everywhere else in your text where <strong>current word</strong> appears will automatically illuminate."
-msgstr "文中其他出现<strong>光标所在词语</strong>的地方会自动高亮显示。"
+#: src/admin/class-settings-texts.php:112
+msgid "Highlight the other places where the word at the cursor appears."
+msgstr "高亮显示光标所在词语在文中出现的其他位置。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:339
-#: src/admin/class-settings-page.php:339
+#: src/admin/class-settings-texts.php:118
 msgid "Meta Boxes"
 msgstr "编辑页面元框"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:345
-#: src/admin/class-settings-page.php:345
+#: src/admin/class-settings-texts.php:124
 msgid "HTML-to-Markdown"
 msgstr "HTML 转 Markdown"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:346
-#: src/admin/class-settings-page.php:346
-msgid "Display a <strong>HTML to Markdown</strong> helper widget beside the Markdown editor to assist in converting an <strong>old post</strong> into Markdown. Turning on this option also turns <strong>auto-save</strong> off on the Markdown editor."
-msgstr "在 Markdown 编辑器旁显示“<strong>HTML 转 Markdown</strong>”工具，帮助把<strong>旧文章</strong>转换为 Markdown。开启此选项后，Markdown 编辑器的<strong>自动保存</strong>也会关闭。"
+#: src/admin/class-settings-texts.php:125
+msgid "Add an HTML to Markdown box to the edit screen, to convert an old post into Markdown."
+msgstr "在编辑页面添加“HTML 转 Markdown”框，用于把旧文章转换为 Markdown。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:353
-#: src/admin/class-settings-page.php:353
+#: src/admin/class-settings-texts.php:132
 msgid "Markdown Editor Switcher"
 msgstr "Markdown 编辑器开关"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:354
-#: src/admin/class-settings-page.php:354
-msgid "Display a switch to turn the Markdown editor on or off for a single post."
-msgstr "显示一个开关，可针对单篇文章开启或关闭 Markdown 编辑器。"
+#: src/admin/class-settings-texts.php:133
+msgid "Add a switch to the edit screen that turns the Markdown editor on or off for that post."
+msgstr "在编辑页面添加开关，可针对该文章开启或关闭 Markdown 编辑器。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:362
-#: src/admin/class-settings-page.php:362
-msgid "A remote image means that it is not a URL from your site. This option allows you to fetch remote images and save them into local folder."
-msgstr "远程图片是指网址不属于本站的图片。开启此选项后，可以把远程图片下载并保存到本站的目录中。"
+#: src/admin/class-settings-texts.php:141
+msgid "Add a box to the edit screen: when it is ticked, images from other sites are copied into your uploads folder on save."
+msgstr "在编辑页面添加一个选项：勾选后，保存文章时会把其他网站的图片复制到本站的上传目录。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:368
-#: src/admin/class-settings-page.php:368
+#: src/admin/class-settings-texts.php:147
 msgid "Markdown Editor"
 msgstr "Markdown 编辑器"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:374
-#: src/admin/class-settings-page.php:374
+#: src/admin/class-settings-texts.php:153
 msgid "Live Preview"
 msgstr "实时预览"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:375
-#: src/admin/class-settings-page.php:375
-msgid "Split editor into two panes to display a live preview when editing post."
-msgstr "编辑文章时将编辑器分为左右两栏，同时显示实时预览。"
+#: src/admin/class-settings-texts.php:154
+msgid "Show the editor and a live preview side by side."
+msgstr "让编辑器和实时预览左右并排显示。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:382
-#: src/admin/class-settings-page.php:382
+#: src/admin/class-settings-texts.php:161
 msgid "Sync Scrolling"
 msgstr "同步滚动"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:383
-#: src/admin/class-settings-page.php:383
-msgid "Synchronize scrolling of two editor panes by content."
-msgstr "按内容同步滚动编辑器的两个窗格。"
+#: src/admin/class-settings-texts.php:162
+msgid "Keep the preview scrolled to the part you are editing."
+msgstr "让预览跟随你编辑的位置一起滚动。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:390
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:423
-#: src/admin/class-settings-page.php:390 src/admin/class-settings-page.php:423
+#: src/admin/class-settings-texts.php:169
+#: src/admin/class-settings-texts.php:202
 msgid "Line Number"
 msgstr "行号"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:391
-#: src/admin/class-settings-page.php:391
-msgid "Display line number in the Markdown Editor."
+#: src/admin/class-settings-texts.php:170
+msgid "Show line numbers in the Markdown editor."
 msgstr "在 Markdown 编辑器中显示行号。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:398
-#: src/admin/class-settings-page.php:398
+#: src/admin/class-settings-texts.php:177
 msgid "Editing Area"
 msgstr "编辑区"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:399
-#: src/admin/class-settings-page.php:399
-msgid "Choose a preferred style for the Editor's editing area."
-msgstr "选择编辑器编辑区的外观。"
+#: src/admin/class-settings-texts.php:178
+msgid "The look of the editing area: light or dark."
+msgstr "编辑区的外观：浅色或深色。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:408
-#: src/admin/class-settings-page.php:408
+#: src/admin/class-settings-texts.php:187
 msgid "Syntax Highlight: Prism.js"
 msgstr "语法高亮：Prism.js"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:409
-#: src/admin/class-settings-page.php:409
-msgid "Highlight the syntax in your code snippets by Prism.js."
-msgstr "使用 Prism.js 为代码片段进行语法高亮。"
+#: src/admin/class-settings-texts.php:188
+msgid "Highlight code blocks with Prism. Only one highlighter runs at a time."
+msgstr "用 Prism 高亮代码块。同一时间只运行一个语法高亮工具。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:409
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:433
-#: src/admin/class-settings-page.php:409 src/admin/class-settings-page.php:433
-msgid "This option is not available if you choose another highlighter modules."
-msgstr "如果已选用另一个语法高亮模块，则无法使用此选项。"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:415
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:439
-#: src/admin/class-settings-page.php:415 src/admin/class-settings-page.php:439
+#: src/admin/class-settings-texts.php:194
+#: src/admin/class-settings-texts.php:218
 msgid "Theme"
 msgstr "主题"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:416
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:440
-#: src/admin/class-settings-page.php:416 src/admin/class-settings-page.php:440
+#: src/admin/class-settings-texts.php:195
+#: src/admin/class-settings-texts.php:219
 msgid "Choose a preferred theme for the syntax highlighter."
 msgstr "选择语法高亮的配色主题。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:424
-#: src/admin/class-settings-page.php:424
-msgid "Show line number in code area?"
-msgstr "是否在代码区域显示行号？"
+#: src/admin/class-settings-texts.php:203
+msgid "Show line numbers in highlighted code blocks."
+msgstr "在高亮的代码块中显示行号。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:432
-#: src/admin/class-settings-page.php:432
+#: src/admin/class-settings-texts.php:211
 msgid "Syntax Highlight: highlight.js"
 msgstr "语法高亮：highlight.js"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:433
-#: src/admin/class-settings-page.php:433
-msgid "Highlight the syntax in your code snippets by Highlight.js."
-msgstr "使用 Highlight.js 为代码片段进行语法高亮。"
+#: src/admin/class-settings-texts.php:212
+msgid "Highlight code blocks with highlight.js. Only one highlighter runs at a time."
+msgstr "用 highlight.js 高亮代码块。同一时间只运行一个语法高亮工具。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:448
-#: src/admin/class-settings-page.php:448
+#: src/admin/class-settings-texts.php:227
 msgid "Copy to Clipboard"
 msgstr "复制到剪贴板"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:449
-#: src/admin/class-settings-page.php:449
-msgid "Display a `Copy` button on the highlighting code block. Copy the text into clipboard by clicking the button."
-msgstr "在高亮的代码块上显示“复制”按钮，点击即可将内容复制到剪贴板。"
+#: src/admin/class-settings-texts.php:228
+msgid "Add a Copy button to highlighted code blocks."
+msgstr "在高亮的代码块上添加“复制”按钮。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:453
-#: src/admin/class-settings-page.php:453
+#: src/admin/class-settings-texts.php:232
 msgid "Image Paste"
 msgstr "粘贴图片"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:454
-#: src/admin/class-settings-page.php:454
+#: src/admin/class-settings-texts.php:233
 msgid "Paste or drop an image into the Markdown editor to upload it."
 msgstr "在 Markdown 编辑器中粘贴或拖放图片即可上传。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:460
-#: src/admin/class-settings-page.php:460
+#: src/admin/class-settings-texts.php:239
 msgid "Storage Space"
 msgstr "存储位置"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:461
-#: src/admin/class-settings-page.php:461
-msgid "Images are stored in WordPress's <strong>uploads</strong> folder by default. However, you can use Imgur instead of the default place."
-msgstr "图片默认保存在 WordPress 的 <strong>uploads</strong> 目录，也可以改用 Imgur 等图床存储。"
+#: src/admin/class-settings-texts.php:240
+msgid "Where pasted images go: your uploads folder (default) or an image hosting service."
+msgstr "粘贴的图片存放在哪里：本站的上传目录（默认），或者图床服务。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:463
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:540
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:577
-#: src/admin/class-settings-page.php:463 src/admin/class-settings-page.php:540
-#: src/admin/class-settings-page.php:577
+#: src/admin/class-settings-texts.php:242
+#: src/admin/class-settings-texts.php:319
+#: src/admin/class-settings-texts.php:356
 msgid "default"
 msgstr "默认"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:464
-#: src/admin/class-settings-page.php:464
+#: src/admin/class-settings-texts.php:243
 msgid "imgur.com"
 msgstr "imgur.com"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:465
-#: src/admin/class-settings-page.php:465
+#: src/admin/class-settings-texts.php:244
 msgid "sm.ms"
 msgstr "sm.ms"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:466
-#: src/admin/class-settings-page.php:466
+#: src/admin/class-settings-texts.php:245
 msgid "chevereto"
 msgstr "Chevereto"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:474
-#: src/admin/class-settings-page.php:474
+#: src/admin/class-settings-texts.php:253
 msgid "Imgur Client ID"
 msgstr "Imgur 客户端 ID"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:475
-#: src/admin/class-settings-page.php:475
+#: src/admin/class-settings-texts.php:254
 msgid "Required when the chosen storage space is <u>imgur.com</u>."
 msgstr "存储位置选择 <u>imgur.com</u> 时必须填写。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:482
-#: src/admin/class-settings-page.php:482
+#: src/admin/class-settings-texts.php:261
 msgid "sm.ms API Key"
 msgstr "sm.ms API 密钥"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:483
-#: src/admin/class-settings-page.php:483
+#: src/admin/class-settings-texts.php:262
 msgid "Required when the chosen storage space is <u>sm.ms</u>."
 msgstr "存储位置选择 <u>sm.ms</u> 时必须填写。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:490
-#: src/admin/class-settings-page.php:490
+#: src/admin/class-settings-texts.php:269
 msgid "Chevereto API URL"
 msgstr "Chevereto API 地址"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:491
-#: src/admin/class-settings-page.php:491
+#: src/admin/class-settings-texts.php:270
 msgid "Example: https://your-server-domain/api/1/upload"
 msgstr "示例：https://your-server-domain/api/1/upload"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:498
-#: src/admin/class-settings-page.php:498
+#: src/admin/class-settings-texts.php:277
 msgid "Chevereto API Key"
 msgstr "Chevereto API 密钥"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:499
-#: src/admin/class-settings-page.php:499
+#: src/admin/class-settings-texts.php:278
 msgid "Visit https://your-server-domain/dashboard/settings/api"
 msgstr "请前往 https://your-server-domain/dashboard/settings/api 获取"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:506
-#: src/admin/class-settings-page.php:506
+#: src/admin/class-settings-texts.php:285
 msgid "Upload to Media Library?"
 msgstr "上传到媒体库？"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:507
-#: src/admin/class-settings-page.php:507
-msgid "Store the image as an attachment of the post; otherwise only the file is saved in the uploads folder."
-msgstr "将图片保存为文章的附件；不开启时，仅把文件保存到 uploads 目录。"
+#: src/admin/class-settings-texts.php:286
+msgid "Add pasted images to the media library as attachments of the post; when off, only the file is saved in the uploads folder."
+msgstr "把粘贴的图片加入媒体库，作为文章的附件；关闭时只把文件保存到上传目录。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:514
-#: dist/wp-githuber-md/src/frontend/class-frontend.php:108
-#: src/admin/class-settings-page.php:514 src/frontend/class-frontend.php:108
+#: src/admin/class-settings-texts.php:293 src/frontend/class-frontend.php:108
 msgid "Table of Contents"
 msgstr "目录"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:515
-#: src/admin/class-settings-page.php:515
-msgid "Support Table of Contents."
-msgstr "支持文章目录。"
+#: src/admin/class-settings-texts.php:294
+msgid "Add a table of contents of the post's headings to single posts."
+msgstr "在单篇文章中添加由标题组成的目录。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:521
-#: src/admin/class-settings-page.php:521
+#: src/admin/class-settings-texts.php:300
 msgid "Widget"
 msgstr "小工具"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:522
-#: src/admin/class-settings-page.php:522
-msgid "Display a TOC in the widget area for single post."
-msgstr "在单篇文章页面的小工具区域显示目录。"
+#: src/admin/class-settings-texts.php:301
+msgid "Show the table of contents in a widget on single posts."
+msgstr "在单篇文章页面的小工具中显示目录。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:529
-#: src/admin/class-settings-page.php:529
+#: src/admin/class-settings-texts.php:308
 msgid "Inside a Post"
 msgstr "文章内"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:530
-#: src/admin/class-settings-page.php:530
-msgid "Insert a TOC inside a post header location."
-msgstr "在文章开头插入目录。"
+#: src/admin/class-settings-texts.php:309
+msgid "Show the table of contents at the top of the post."
+msgstr "在文章开头显示目录。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:537
-#: src/admin/class-settings-page.php:537
+#: src/admin/class-settings-texts.php:316
 msgid "Float"
 msgstr "浮动"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:538
-#: src/admin/class-settings-page.php:538
-msgid "Would you like to float the TOC in the post to left or right?"
-msgstr "文章内的目录要向左还是向右浮动？"
+#: src/admin/class-settings-texts.php:317
+msgid "Float the table of contents in the post to the left or right."
+msgstr "让文章内的目录向左或向右浮动。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:541
-#: src/admin/class-settings-page.php:541
+#: src/admin/class-settings-texts.php:320
 msgid "right"
 msgstr "靠右"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:542
-#: src/admin/class-settings-page.php:542
+#: src/admin/class-settings-texts.php:321
 msgid "left"
 msgstr "靠左"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:550
-#: src/admin/class-settings-page.php:550
+#: src/admin/class-settings-texts.php:329
 msgid "Border"
 msgstr "边框"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:551
-#: src/admin/class-settings-page.php:551
-msgid "Would you like to show the border of the TOC in the post?"
-msgstr "文章内的目录是否显示边框？"
+#: src/admin/class-settings-texts.php:330
+msgid "Draw a border around the table of contents in the post."
+msgstr "在文章内的目录周围加上边框。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:556
-#: src/admin/class-settings-page.php:556
+#: src/admin/class-settings-texts.php:335
 msgid "KaTeX"
 msgstr "KaTeX"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:556
-#: src/admin/class-settings-page.php:556
-msgid "Support KaTeX math typesetting."
-msgstr "支持用 KaTeX 排版数学公式。"
+#: src/admin/class-settings-texts.php:335
+msgid "Typeset math with KaTeX."
+msgstr "用 KaTeX 排版数学公式。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:557
-#: src/admin/class-settings-page.php:557
+#: src/admin/class-settings-texts.php:336
 msgid "Mermaid"
 msgstr "Mermaid"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:557
-#: src/admin/class-settings-page.php:557
-msgid "Support Mermaid.js, a Markdownish syntax for generating charts."
-msgstr "支持 Mermaid.js，用类似 Markdown 的语法生成图表。"
+#: src/admin/class-settings-texts.php:336
+msgid "Draw diagrams and charts written in Mermaid syntax."
+msgstr "绘制用 Mermaid 语法编写的图表。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:558
-#: src/admin/class-settings-page.php:558
+#: src/admin/class-settings-texts.php:337
 msgid "Flow Chart"
 msgstr "流程图"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:558
-#: src/admin/class-settings-page.php:558
-msgid "Support flowchart.js to draw simple SVG flow chart diagrams."
-msgstr "支持 flowchart.js，绘制简单的 SVG 流程图。"
+#: src/admin/class-settings-texts.php:337
+msgid "Draw flow charts written in flowchart.js syntax."
+msgstr "绘制用 flowchart.js 语法编写的流程图。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:559
-#: src/admin/class-settings-page.php:559
+#: src/admin/class-settings-texts.php:338
 msgid "Sequence Diagrams"
 msgstr "时序图"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:559
-#: src/admin/class-settings-page.php:559
-msgid "Support js-sequence-diagrams to turn text into vector UML sequence diagrams."
-msgstr "支持 js-sequence-diagrams，将文本转换为矢量 UML 时序图。"
+#: src/admin/class-settings-texts.php:338
+msgid "Draw UML sequence diagrams written as text."
+msgstr "绘制用文字描述的 UML 时序图。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:560
-#: src/admin/class-settings-page.php:560
+#: src/admin/class-settings-texts.php:339
 msgid "MathJax"
 msgstr "MathJax"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:560
-#: src/admin/class-settings-page.php:560
-msgid "MathJax displays mathematical notation in web browsers, using LaTeX markup."
-msgstr "MathJax 用 LaTeX 语法在浏览器中显示数学公式。"
+#: src/admin/class-settings-texts.php:339
+msgid "Typeset LaTeX math with MathJax."
+msgstr "用 MathJax 排版 LaTeX 数学公式。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:563
-#: src/admin/class-settings-page.php:563
+#: src/admin/class-settings-texts.php:342
 msgid "Emoji"
 msgstr "表情符号"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:564
-#: src/admin/class-settings-page.php:564
-msgid "Turn emoji shortcodes such as :smile: into emoji in posts."
-msgstr "把文章中 :smile: 这类表情代码转换为表情符号。"
+#: src/admin/class-settings-texts.php:343
+msgid "Turn shortcodes such as :smile: into emoji in posts."
+msgstr "把文章中 :smile: 这类代码转换为表情符号。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:570
-#: src/admin/class-settings-page.php:570
+#: src/admin/class-settings-texts.php:349
 msgid "Size"
 msgstr "大小"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:571
-#: src/admin/class-settings-page.php:571
-msgid "What size would you want the emojis to be in your posts."
-msgstr "文章中表情符号的显示大小。"
+#: src/admin/class-settings-texts.php:350
+msgid "The size of emoji in posts."
+msgstr "文章中表情符号的大小。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:599
-#: src/admin/class-settings-page.php:599
+#: src/admin/class-settings-texts.php:372
+#: src/views/metabox/custom-media-library.php:11
+#: resources/js/admin/data/cards.js:112
+msgid "Markdown"
+msgstr "Markdown"
+
+#: src/admin/class-settings-texts.php:378
 msgid "Markdown Extra"
 msgstr "Markdown Extra"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:600
-#: src/admin/class-settings-page.php:600
-msgid "Support Markdown Extra."
-msgstr "支持 Markdown Extra 语法。"
+#: src/admin/class-settings-texts.php:379
+msgid "Add the Markdown Extra syntax: tables, footnotes, definition lists, abbreviations and attributes."
+msgstr "加入 Markdown Extra 语法：表格、脚注、定义列表、缩写和属性。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:607
-#: src/admin/class-settings-page.php:607
+#: src/admin/class-settings-texts.php:386
 msgid "GFM Task List"
 msgstr "GFM 任务列表"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:608
-#: src/admin/class-settings-page.php:608
-msgid "Support Github Flavored Markdown task lists."
-msgstr "支持 GitHub Flavored Markdown 的任务列表。"
+#: src/admin/class-settings-texts.php:387
+msgid "Show GitHub-style task lists (- [ ] and - [x]) as checkboxes."
+msgstr "把 GitHub 格式的任务列表（- [ ] 和 - [x]）显示为复选框。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:614
-#: src/admin/class-settings-page.php:614
+#: src/admin/class-settings-texts.php:393
 msgid "Githuber MD Extensions"
 msgstr "Githuber MD 扩展语法"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:620
-#: src/admin/class-settings-page.php:620
+#: src/admin/class-settings-texts.php:399
 msgid "HTML5 Figure"
 msgstr "HTML5 Figure"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:621
-#: src/admin/class-settings-page.php:621
-msgid "%[Alt text](https://example.com/a.jpg \"Caption\") becomes a figure with a caption."
-msgstr "%[替代文本](https://example.com/a.jpg \"说明文字\") 会转换为带说明文字的 figure 元素。"
+#: src/admin/class-settings-texts.php:400
+msgid "Turn an image written with a leading % into a figure, with its title as the caption."
+msgstr "以 % 开头的图片语法会转换为 figure 元素，图片标题作为说明文字。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:628
-#: src/admin/class-settings-page.php:628
+#: src/admin/class-settings-texts.php:407
 msgid "Inline Code Block with Keyboard Style"
 msgstr "以键盘按键样式显示行内代码"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:629
-#: src/admin/class-settings-page.php:629
-msgid "`{ctrl}`+`{c}` is shown as keyboard keys."
-msgstr "`{ctrl}`+`{c}` 会显示为键盘按键。"
+#: src/admin/class-settings-texts.php:408
+msgid "Show inline code in braces, such as {Ctrl}, as a keyboard key."
+msgstr "把大括号括起来的行内代码（例如 {Ctrl}）显示为键盘按键。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:643
-#: src/admin/class-settings-page.php:643
+#: src/admin/class-settings-texts.php:422
 msgid "Link Opening Method"
 msgstr "链接打开方式"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:644
-#: src/admin/class-settings-page.php:644
-msgid "For links in posts, please specify where to open the linked document."
-msgstr "设置文章中的链接在何处打开。"
+#: src/admin/class-settings-texts.php:423
+msgid "Where links in posts open."
+msgstr "文章中的链接在哪里打开。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:646
-#: src/admin/class-settings-page.php:646
+#: src/admin/class-settings-texts.php:425
 msgid "Same window. (default)"
 msgstr "同一窗口（默认）"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:647
-#: src/admin/class-settings-page.php:647
+#: src/admin/class-settings-texts.php:426
 msgid "New window."
 msgstr "新窗口"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:655
-#: src/admin/class-settings-page.php:655
+#: src/admin/class-settings-texts.php:434
 msgid "Shortcode"
 msgstr "简码"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:656
-#: src/admin/class-settings-page.php:656
-msgid "Allow using shortcode in Markdown text."
-msgstr "允许在 Markdown 正文中使用简码。"
+#: src/admin/class-settings-texts.php:435
+msgid "Run shortcodes written in the Markdown."
+msgstr "执行 Markdown 正文中的简码。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:663
-#: src/admin/class-settings-page.php:663
+#: src/admin/class-settings-texts.php:442
 msgid "Smart Quotes"
 msgstr "智能引号"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:664
-#: src/admin/class-settings-page.php:664
+#: src/admin/class-settings-texts.php:443
 msgid "Turn straight quotes into curly quotes (wptexturize)."
 msgstr "把直引号转换为弯引号（wptexturize）。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:671
-#: src/admin/class-settings-page.php:671
+#: src/admin/class-settings-texts.php:450
 msgid "Ampersands in URL"
 msgstr "网址中的 & 符号"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:672
-#: src/admin/class-settings-page.php:672
-msgid "Replace `&amp;amp;` to `&` in URLs."
-msgstr "把网址中的 `&amp;amp;` 替换为 `&`。"
+#: src/admin/class-settings-texts.php:451
+msgid "Write & instead of &amp;amp; in the URLs of posts."
+msgstr "把文章网址中的 &amp;amp; 替换为 &。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:679
-#: src/admin/class-settings-page.php:679
+#: src/admin/class-settings-texts.php:458
 msgid "Yoast SEO Analysis"
 msgstr "Yoast SEO 分析"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:680
-#: src/admin/class-settings-page.php:680
-msgid "Support Yoast SEO readability analysis."
-msgstr "支持 Yoast SEO 的可读性分析。"
+#: src/admin/class-settings-texts.php:459
+msgid "Let Yoast SEO analyze the readability of the Markdown."
+msgstr "让 Yoast SEO 分析 Markdown 内容的可读性。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:687
-#: src/admin/class-settings-page.php:687
+#: src/admin/class-settings-texts.php:466
 msgid "Clear all Settings"
 msgstr "清除所有设置"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:688
-#: src/admin/class-settings-page.php:688
-msgid "Clear all settings when uninstalling WP GitHuber MD."
-msgstr "卸载 WP GitHuber MD 时一并清除所有设置。"
+#: src/admin/class-settings-texts.php:467
+msgid "Delete the plugin's options and post meta when it is uninstalled. Post content is kept."
+msgstr "卸载插件时一并删除其选项和文章元数据；文章内容会保留。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:695
-#: src/admin/class-settings-page.php:695
+#: src/admin/class-settings-texts.php:474
 msgid "Decode Code Blocks"
 msgstr "解码代码块"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:696
-#: src/admin/class-settings-page.php:696
-msgid "Try enabling this if code blocks show HTML entities such as &amp;lt; after saving (issues #30, #89)."
-msgstr "如果保存后代码块出现 &amp;lt; 之类的 HTML 实体字符，可以尝试开启此选项（issue #30、#89）。"
+#: src/admin/class-settings-texts.php:475
+msgid "Turn this on if code blocks show HTML entities such as &amp;lt; after saving (issues #30, #89)."
+msgstr "如果保存后代码块出现 &amp;lt; 之类的 HTML 实体字符，请开启此选项（issue #30、#89）。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:703
-#: src/admin/class-settings-page.php:703
+#: src/admin/class-settings-texts.php:482
 msgid "Default: Rich Editor"
 msgstr "默认使用可视化编辑器"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:704
-#: src/admin/class-settings-page.php:704
-msgid "Notice: Your users might be confused because if they switch to the Markdown editor and then switch back to the Rich editor or Gutenberg, the Markdown text for that single post will be lost. This is because the Rich editor and Markdown editor use different fields to store data."
-msgstr "注意：可视化编辑器和 Markdown 编辑器把数据存放在不同的字段中，因此用户切换到 Markdown 编辑器后再切回可视化编辑器或 Gutenberg，该文章的 Markdown 文本就会丢失，可能会让用户感到困惑。"
+#: src/admin/class-settings-texts.php:483
+msgid "Posts that are not Markdown yet open in the rich editor or the block editor; posts that are already Markdown keep the Markdown editor."
+msgstr "还不是 Markdown 的文章会用可视化编辑器或区块编辑器打开；已经是 Markdown 的文章仍使用 Markdown 编辑器。"
 
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:743
-#: src/admin/class-settings-page.php:743
-msgid "Settings"
-msgstr "设置"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:762
-#: src/admin/class-settings-page.php:762
-msgid "View GitHub project"
-msgstr "查看 GitHub 项目"
-
-#: dist/wp-githuber-md/src/admin/class-settings-page.php:763
-#: src/admin/class-settings-page.php:763
-msgid "Report issues"
-msgstr "反馈问题"
-
-#: dist/wp-githuber-md/src/frontend/class-assets.php:105
 #: src/frontend/class-assets.php:105
 msgid "Copy"
 msgstr "复制"
 
-#: dist/wp-githuber-md/src/frontend/class-assets.php:106
 #: src/frontend/class-assets.php:106
 msgid "Copied"
 msgstr "已复制"
 
-#: dist/wp-githuber-md/src/frontend/class-assets.php:173
 #: src/frontend/class-assets.php:173
 msgid "WP Githuber MD: the front-end build is missing. Run `make assets` (or `npm run build`) in the plugin folder."
 msgstr "WP Githuber MD：缺少前端构建文件。请在插件目录中运行 `make assets`（或 `npm run build`）。"
 
-#: dist/wp-githuber-md/src/frontend/class-toc-widget.php:27
 #: src/frontend/class-toc-widget.php:27
 msgid "Add a Table of Contents for your article. This widget is for single-post pages only."
 msgstr "为文章添加目录。此小工具仅在单篇文章页面显示。"
 
-#: dist/wp-githuber-md/src/frontend/class-toc-widget.php:31
 #: src/frontend/class-toc-widget.php:31
 msgid "Githuber MD: TOC"
 msgstr "Githuber MD：目录"
 
-#: dist/wp-githuber-md/src/frontend/class-toc-widget.php:67
 #: src/frontend/class-toc-widget.php:67
 msgid "New title"
 msgstr "新标题"
 
-#: dist/wp-githuber-md/src/post/class-preview-renderer.php:72
 #: src/post/class-preview-renderer.php:72
 msgid "The post to preview does not exist."
 msgstr "要预览的文章不存在。"
 
-#: dist/wp-githuber-md/src/post/class-revisions.php:24
 #: src/post/class-revisions.php:24
 msgid "Markdown content"
 msgstr "Markdown 内容"
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:75
 #: src/rest/class-html-to-markdown-controller.php:75
 msgid "HTML to convert."
 msgstr "要转换的 HTML。"
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:80
 #: src/rest/class-html-to-markdown-controller.php:80
 msgid "Remove tags that have no Markdown equivalent."
 msgstr "移除没有对应 Markdown 语法的标签。"
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:85
 #: src/rest/class-html-to-markdown-controller.php:85
 msgid "Turn line breaks into hard breaks."
 msgstr "把换行转换为硬换行。"
 
-#: dist/wp-githuber-md/src/rest/class-html-to-markdown-controller.php:131
 #: src/rest/class-html-to-markdown-controller.php:131
 msgid "The HTML is too long to convert."
 msgstr "HTML 过长，无法转换。"
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:121
 #: src/rest/class-image-controller.php:121
 msgid "No file was uploaded."
 msgstr "没有上传任何文件。"
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:131
-#: dist/wp-githuber-md/src/uploads/class-media-library-uploader.php:80
 #: src/rest/class-image-controller.php:131
 #: src/uploads/class-media-library-uploader.php:80
 #: resources/js/editor/index.js:114
 msgid "Error while uploading file."
 msgstr "上传文件时出错。"
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:145
 #: src/rest/class-image-controller.php:145
 msgid "Only PNG, JPEG, GIF and WebP images can be uploaded."
 msgstr "只能上传 PNG、JPEG、GIF 和 WebP 图片。"
 
-#: dist/wp-githuber-md/src/rest/class-image-controller.php:168
 #: src/rest/class-image-controller.php:168
 msgid "The image is larger than the upload limit."
 msgstr "图片超出了上传大小限制。"
 
-#: dist/wp-githuber-md/src/rest/class-post-markdown-controller.php:57
 #: src/rest/class-post-markdown-controller.php:57
 msgid "Whether the post uses Markdown."
 msgstr "文章是否使用 Markdown。"
 
-#: dist/wp-githuber-md/src/rest/class-preview-controller.php:62
 #: src/rest/class-preview-controller.php:62
 msgid "Markdown to preview."
 msgstr "要预览的 Markdown。"
 
-#: dist/wp-githuber-md/src/rest/class-preview-controller.php:100
 #: src/rest/class-preview-controller.php:100
 msgid "The text is too long to preview."
 msgstr "文本过长，无法预览。"
 
-#: dist/wp-githuber-md/src/rest/trait-post-permission.php:38
-#: src/rest/trait-post-permission.php:38
-msgid "ID of the post being edited."
-msgstr "正在编辑的文章 ID。"
+#: src/rest/class-settings-controller.php:79
+msgid "Changed settings, by option group and key."
+msgstr "更改的设置，按选项组和键分类。"
 
-#: dist/wp-githuber-md/src/rest/trait-post-permission.php:61
+#: src/rest/class-settings-controller.php:101
 #: src/rest/trait-post-permission.php:61
 msgid "Sorry, you are not allowed to do that."
 msgstr "抱歉，您无权执行此操作。"
 
-#: dist/wp-githuber-md/src/rest/trait-post-permission.php:74
+#: src/rest/class-settings-controller.php:127
+#: src/rest/class-settings-controller.php:136
+msgid "The settings must be an object of known option groups."
+msgstr "设置必须是由已知选项组组成的对象。"
+
+#: src/rest/trait-post-permission.php:38
+msgid "ID of the post being edited."
+msgstr "正在编辑的文章 ID。"
+
 #: src/rest/trait-post-permission.php:74
 msgid "This feature is turned off in the plugin settings."
 msgstr "此功能已在插件设置中关闭。"
 
 #. translators: %s: the service provider's name
-#: dist/wp-githuber-md/src/uploads/trait-remote-request.php:74
 #: src/uploads/trait-remote-request.php:74
 #, php-format
 msgid "Error while processing your request to %s!"
 msgstr "向 %s 发送的请求处理失败！"
 
-#: dist/wp-githuber-md/src/views/message/php-libxml-warning.php:14
 #: src/views/message/php-libxml-warning.php:14
 msgid "Markdown Extra parser requires PHP module <strong>libxml</strong> and your system does not have <strong>libxml</strong> installed. Please disable Markdown Extra."
 msgstr "Markdown Extra 解析器需要 PHP 的 <strong>libxml</strong> 模块，但服务器没有安装 <strong>libxml</strong>。请禁用 Markdown Extra。"
 
 #. translators: 1: minimum PHP version, 2: minimum WordPress version, 3: PHP version of the site, 4: WordPress version of the site.
-#: dist/wp-githuber-md/src/views/message/php-version-warning.php:22
 #: src/views/message/php-version-warning.php:22
 #, php-format
 msgid "WP Githuber MD requires PHP %1$s and WordPress %2$s or later. This site runs PHP %3$s and WordPress %4$s."
 msgstr "WP Githuber MD 需要 PHP %1$s 和 WordPress %2$s 或更高版本，而本站运行的是 PHP %3$s 和 WordPress %4$s。"
 
-#: dist/wp-githuber-md/src/views/message/php-version-warning.php:30
 #: src/views/message/php-version-warning.php:30
 msgid "Please remove WP Githuber MD or upgrade PHP and WordPress."
 msgstr "请删除 WP Githuber MD，或升级 PHP 和 WordPress。"
 
-#: dist/wp-githuber-md/src/views/metabox/custom-media-library.php:12
 #: src/views/metabox/custom-media-library.php:12
 msgid "HTML"
 msgstr "HTML"
 
-#: dist/wp-githuber-md/src/views/metabox/fetch-remote-image.php:19
 #: src/views/metabox/fetch-remote-image.php:19
 msgid "Fetch remote images and save them into local folder."
 msgstr "下载远程图片并保存到本站目录。"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:14
 #: src/views/metabox/html-to-markdown.php:14
 msgid "This tool helps you easily convert an old post into Markdown. If you are not satisfied with the result, do not click the <strong>Update</strong> button."
 msgstr "此工具可以轻松把旧文章转换为 Markdown。如果对转换结果不满意，请不要点击<strong>更新</strong>按钮。"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:19
 #: src/views/metabox/html-to-markdown.php:19
 msgid "Strip tags"
 msgstr "移除标签"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:23
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:34
 #: src/views/metabox/html-to-markdown.php:23
 #: src/views/metabox/html-to-markdown.php:34
 msgid "Yes"
 msgstr "是"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:25
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:36
 #: src/views/metabox/html-to-markdown.php:25
 #: src/views/metabox/html-to-markdown.php:36
 msgid "No"
 msgstr "否"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:30
 #: src/views/metabox/html-to-markdown.php:30
 msgid "Line break"
 msgstr "换行"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:45
 #: src/views/metabox/html-to-markdown.php:45
 msgid "Reload page"
 msgstr "重新加载页面"
 
-#: dist/wp-githuber-md/src/views/metabox/html-to-markdown.php:46
 #: src/views/metabox/html-to-markdown.php:46
 msgid "Convert"
 msgstr "转换"
 
-#: dist/wp-githuber-md/src/views/settings/about.php:18
-#: src/views/settings/about.php:18
-msgid "Author"
-msgstr "作者"
+#: resources/js/admin/App.jsx:192
+msgid "Settings saved."
+msgstr "设置已保存。"
 
-#: dist/wp-githuber-md/src/views/settings/about.php:22
-#: dist/wp-githuber-md/src/views/settings/page.php:23
-#: src/views/settings/about.php:22 src/views/settings/page.php:23
+#: resources/js/admin/App.jsx:197
+msgid "The settings could not be saved."
+msgstr "无法保存设置。"
+
+#: resources/js/admin/App.jsx:261
+msgid "Delete all settings on uninstall?"
+msgstr "卸载插件时删除所有设置？"
+
+#: resources/js/admin/App.jsx:265
+msgid "Cancel"
+msgstr "取消"
+
+#: resources/js/admin/App.jsx:275
+msgid "Turn on"
+msgstr "开启"
+
+#: resources/js/admin/App.jsx:280
+msgid "When the plugin is uninstalled, its options and post meta will be deleted. Post content, including the Markdown, is kept."
+msgstr "卸载插件时，会一并删除其选项和文章元数据；文章内容（包括 Markdown）会保留。"
+
+#: resources/js/admin/components/AdminShell.jsx:99
+#: resources/js/admin/pages/Settings.jsx:44
 msgid "Version"
 msgstr "版本"
 
-#: dist/wp-githuber-md/src/views/settings/about.php:26
-#: src/views/settings/about.php:26
-msgid "GitHub Repository"
-msgstr "GitHub 仓库"
+#: resources/js/admin/components/AdminShell.jsx:105
+msgid "Githuber MD pages"
+msgstr "Githuber MD 页面"
 
-#: dist/wp-githuber-md/src/views/settings/page.php:22
-#: src/views/settings/page.php:22
-msgid "Report an issue"
-msgstr "反馈问题"
-
-#: dist/wp-githuber-md/src/views/settings/page.php:29
-#: src/views/settings/page.php:29
+#: resources/js/admin/components/AdminShell.jsx:142
 msgid "Settings sections"
 msgstr "设置分区"
 
-#: dist/wp-githuber-md/src/views/settings/page.php:84
-#: src/views/settings/page.php:84
-msgid "Example"
-msgstr "示例"
+#: resources/js/admin/components/AdminShell.jsx:196
+msgid "You have unsaved changes."
+msgstr "有未保存的更改。"
+
+#: resources/js/admin/components/AdminShell.jsx:197
+msgid "All changes saved"
+msgstr "所有更改均已保存"
+
+#: resources/js/admin/components/AdminShell.jsx:207
+msgid "Saving…"
+msgstr "保存中…"
+
+#: resources/js/admin/components/AdminShell.jsx:208
+msgid "Save Changes"
+msgstr "保存更改"
+
+#: resources/js/admin/components/Field.jsx:215
+msgid "Turn the feature on to change this."
+msgstr "开启此功能后才能修改。"
+
+#: resources/js/admin/components/InfoPopover.jsx:28
+msgid "More info"
+msgstr "更多信息"
+
+#: resources/js/admin/components/Input.jsx:88
+msgid "Enter a URL that starts with http:// or https://."
+msgstr "请输入以 http:// 或 https:// 开头的网址。"
+
+#: resources/js/admin/components/Modal.jsx:110
+msgid "Close"
+msgstr "关闭"
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:21
+msgid "Front end"
+msgstr "网站前台"
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:24
+#: resources/js/admin/data/tabs.js:44
+msgid "Editor"
+msgstr "编辑器"
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:27
+msgid "Saved HTML"
+msgstr "保存的 HTML"
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:30
+msgid "Tool"
+msgstr "工具"
+
+#: resources/js/admin/components/ModuleTraitIcons.jsx:47
+msgid "What this feature affects"
+msgstr "此功能影响的范围"
+
+#: resources/js/admin/components/Toast.jsx:104
+msgid "Dismiss notification"
+msgstr "关闭通知"
+
+#: resources/js/admin/data/cards.js:24 resources/js/admin/data/tabs.js:83
+msgid "Code"
+msgstr "代码"
+
+#: resources/js/admin/data/cards.js:50
+msgid "Math"
+msgstr "数学公式"
+
+#: resources/js/admin/data/cards.js:68
+msgid "Diagrams"
+msgstr "图表"
+
+#: resources/js/admin/data/cards.js:92 resources/js/admin/data/tabs.js:134
+msgid "Content"
+msgstr "内容"
+
+#: resources/js/admin/data/cards.js:142 resources/js/admin/data/tabs.js:60
+msgid "Editor tools"
+msgstr "编辑器工具"
+
+#: resources/js/admin/data/tabs.js:23
+msgid "General"
+msgstr "常规"
+
+#: resources/js/admin/data/tabs.js:37
+msgid "Uninstall"
+msgstr "卸载"
+
+#: resources/js/admin/data/tabs.js:48
+msgid "Markdown editor"
+msgstr "Markdown 编辑器"
+
+#: resources/js/admin/data/tabs.js:107
+msgid "Math & diagrams"
+msgstr "数学公式与图表"
+
+#: resources/js/admin/data/tabs.js:153
+msgid "Markdown syntax"
+msgstr "Markdown 语法"
+
+#: resources/js/admin/data/tabs.js:163
+msgid "Output"
+msgstr "输出"
+
+#: resources/js/admin/data/tabs.js:177 resources/js/admin/pages/Settings.jsx:40
+msgid "About"
+msgstr "关于"
+
+#: resources/js/admin/pages/Dashboard.jsx:36
+msgid "Turn features on or off, then save. Each card shows what the feature affects: the front end, the editor, the saved HTML, or a tool."
+msgstr "开启或关闭功能后，记得点击保存。每张卡片会标出该功能影响的地方：网站前台、编辑器、保存的 HTML，或者工具。"
+
+#: resources/js/admin/pages/Settings.jsx:48
+msgid "GitHub Repository"
+msgstr "GitHub 仓库"
+
+#: resources/js/admin/pages/Settings.jsx:61
+msgid "Report an issue"
+msgstr "反馈问题"
+
+#: resources/js/admin/pages/Settings.jsx:120
+msgid "The per-post Markdown switch is off: without it, authors cannot move a post to the Markdown editor."
+msgstr "单篇文章的 Markdown 开关已关闭：没有这个开关，作者就无法把文章改用 Markdown 编辑器。"
+
+#: resources/js/admin/pages/Settings.jsx:133
+msgid "The selected service is not set up completely, so images are uploaded to the media library."
+msgstr "所选服务尚未配置完整，因此图片会上传到媒体库。"
+
+#. translators: %s: name of the syntax highlighter that was switched off
+#: resources/js/admin/utils/notes.js:15
+msgid "Only one highlighter runs. %s was switched off."
+msgstr "只会运行一个语法高亮工具，已关闭 %s。"
+
+#: resources/js/admin/utils/notes.js:30
+msgid "The button appears on highlighted code blocks that name a language."
+msgstr "按钮只会出现在标明语言且已高亮的代码块上。"
+
+#: resources/js/admin/utils/notes.js:34
+msgid "Syntax: `$$ … $$` inline and ```katex blocks. KaTeX and MathJax can both be on."
+msgstr "语法：行内用 `$$ … $$`，代码块用 ```katex。KaTeX 和 MathJax 可以同时开启。"
+
+#: resources/js/admin/utils/notes.js:38
+msgid "Syntax: `$ … $` inline and ```mathjax blocks. KaTeX and MathJax can both be on."
+msgstr "语法：行内用 `$ … $`，代码块用 ```mathjax。KaTeX 和 MathJax 可以同时开启。"
+
+#: resources/js/admin/utils/notes.js:42
+msgid "While this is on, autosave is off on the Markdown editor for authors, editors and administrators."
+msgstr "开启期间，作者、编辑和管理员在 Markdown 编辑器中不会自动保存。"
+
+#: resources/js/admin/utils/notes.js:46
+msgid "HTML to Markdown also turns autosave off while it is on."
+msgstr "“HTML 转 Markdown”开启时也会关闭自动保存。"
 
 #: resources/js/editor/create-editor.js:61
 msgid "Happy Markdowning!"

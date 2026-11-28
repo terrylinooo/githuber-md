@@ -16,6 +16,7 @@ use Githuber\Rest\Html_To_Markdown_Controller;
 use Githuber\Rest\Image_Controller;
 use Githuber\Rest\Post_Markdown_Controller;
 use Githuber\Rest\Preview_Controller;
+use Githuber\Rest\Settings_Controller;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,6 +80,7 @@ final class Plugin {
 		( new Post_Markdown_Controller( $this->settings ) )->register_routes();
 		( new Html_To_Markdown_Controller( $this->settings ) )->register_routes();
 		( new Image_Controller( $this->settings ) )->register_routes();
+		( new Settings_Controller( $this->settings ) )->register_routes();
 	}
 
 	/**

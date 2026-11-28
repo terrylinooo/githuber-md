@@ -11,12 +11,38 @@ import { test, expect } from './utils/test';
 
 import { editor, submitPost } from './utils/editor';
 import { logIn } from './utils/login';
+import { setSwitch } from './utils/settings';
 
 const PNG = readFileSync(
 	resolve( import.meta.dirname, '../php/fixtures/images/image.png' )
 );
 
-const SETTINGS = 'wp-admin/options-general.php?page=githuber-md';
+/**
+ * Address of a settings tab of a site.
+ *
+ * @param {string} site Site path, '/' or '/two/'.
+ * @param {string} tab  Tab.
+ * @return {string} Path.
+ */
+const settingsOf = ( site, tab ) =>
+	`${ site }wp-admin/admin.php?page=githuber-md-settings&tab=${ tab }`;
+
+/**
+ * Tab of each toggle the test uses.
+ *
+ * @type {Record<string, string>}
+ */
+const TABS = { disable_revision: 'general', editor_spell_check: 'editor' };
+
+/**
+ * A settings switch of a site.
+ *
+ * @param {import('@playwright/test').Page} page Page.
+ * @param {string}                          name Field name.
+ * @return {import('@playwright/test').Locator} Switch.
+ */
+const switchOf = ( page, name ) =>
+	page.locator( `#githuber-md-field-${ name } input[role="switch"]` );
 
 /**
  * Read a Markdown settings toggle of a site.
@@ -27,9 +53,9 @@ const SETTINGS = 'wp-admin/options-general.php?page=githuber-md';
  * @return {Promise<boolean>} Whether it is on.
  */
 async function toggle( page, site, name ) {
-	await page.goto( `${ site }${ SETTINGS }` );
+	await page.goto( settingsOf( site, TABS[ name ] ) );
 
-	return page.locator( `#wpuf-githuber_markdown-${ name }` ).isChecked();
+	return switchOf( page, name ).isChecked();
 }
 
 /**
@@ -41,22 +67,12 @@ async function toggle( page, site, name ) {
  * @param {boolean}                         on   New value.
  */
 async function setToggle( page, site, name, on ) {
-	await page.goto( `${ site }${ SETTINGS }` );
-	await page.evaluate(
-		( [ field, value ] ) => {
-			const box = document.getElementById(
-				`wpuf-githuber_markdown-${ field }`
-			);
-
-			box.checked = value;
-			window.githuberMsForm = box.form;
-		},
-		[ name, on ]
-	);
-	await Promise.all( [
-		page.waitForURL( /settings-updated=true/ ),
-		page.evaluate( () => window.githuberMsForm.requestSubmit() ),
-	] );
+	await page.goto( settingsOf( site, TABS[ name ] ) );
+	await setSwitch( switchOf( page, name ), on );
+	await page.locator( '[data-githuber-md-e2e="save"]' ).click();
+	await expect(
+		page.locator( '[data-githuber-md-e2e="toast-success"]' )
+	).toBeVisible();
 }
 
 test.describe( 'multisite network', { tag: '@multisite' }, () => {

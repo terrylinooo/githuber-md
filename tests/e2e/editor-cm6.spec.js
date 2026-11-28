@@ -11,6 +11,7 @@ import { test, expect } from './utils/test';
 import { editor, openNewPost, openPost, submitPost } from './utils/editor';
 import { logIn } from './utils/login';
 import { recordRequests } from './utils/requests';
+import { changeSettings } from './utils/settings';
 import { getRawContent } from './utils/rest';
 
 const PNG = readFileSync(
@@ -50,40 +51,29 @@ async function createDraft( request, body ) {
 }
 
 /**
- * Change fields of the "Markdown" settings section through the settings
- * page, as an administrator would.
+ * Change Markdown settings toggles through the settings REST route, as the
+ * admin app does (P6).
  *
  * @param {import('@playwright/test').Page} page   Page.
  * @param {Object<string, boolean>}         fields Toggle name => on.
  * @return {Promise<Object<string, boolean>>} Previous values.
  */
 async function setMarkdownToggles( page, fields ) {
-	await page.goto( '/wp-admin/options-general.php?page=githuber-md' );
+	const values = Object.fromEntries(
+		Object.entries( fields ).map( ( [ key, on ] ) => [
+			key,
+			on ? 'yes' : 'no',
+		] )
+	);
+	const previous = await changeSettings( page.request, {
+		githuber_markdown: values,
+	} );
 
-	const previous = await page.evaluate( ( values ) => {
-		const before = {};
-		let form = null;
-
-		for ( const [ name, on ] of Object.entries( values ) ) {
-			const box = document.getElementById(
-				`wpuf-githuber_markdown-${ name }`
-			);
-
-			before[ name ] = box.checked;
-			box.checked = on;
-			form = box.form;
-		}
-
-		window.githuberE2eForm = form;
-		return before;
-	}, fields );
-
-	await Promise.all( [
-		page.waitForURL( /settings-updated=true/ ),
-		page.evaluate( () => window.githuberE2eForm.requestSubmit() ),
-	] );
-
-	return previous;
+	return Object.fromEntries(
+		Object.entries( previous.githuber_markdown ).map(
+			( [ key, value ] ) => [ key, 'yes' === value ]
+		)
+	);
 }
 
 test.describe( 'CodeMirror 6 editor', () => {

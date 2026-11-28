@@ -1,0 +1,218 @@
+/*
+ * Admin app (docs/architecture.md P6, D6). Ported from Airygen SEO
+ * `packages/admin/styles/tailwind.css`, same author, GPL-3.0.
+ *
+ * No preflight: a small reset scoped to #githuber-md-admin replaces it, and
+ * tailwind.config.cjs makes every utility `#githuber-md-admin .x`. `@tailwind
+ * base` only declares Tailwind's custom properties (--tw-*), which the ring,
+ * shadow and transform utilities read; it sets no real property.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset, inside the app only. */
+#githuber-md-admin {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #0f172a;
+}
+
+#githuber-md-admin[data-locale^="zh"] {
+	font-family: "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans CJK TC", "Noto Sans CJK SC", "PingFang TC", "PingFang SC", sans-serif;
+}
+
+#githuber-md-admin *::before,
+#githuber-md-admin *::after {
+	/* Preflight's default for the `before:` / `after:` utilities. */
+	--tw-content: "";
+}
+
+#githuber-md-admin *,
+#githuber-md-admin *::before,
+#githuber-md-admin *::after {
+	box-sizing: border-box;
+	border-style: solid;
+	border-width: 0;
+	border-color: #e2e8f0;
+}
+
+#githuber-md-admin h1,
+#githuber-md-admin h2,
+#githuber-md-admin h3,
+#githuber-md-admin p,
+#githuber-md-admin dl,
+#githuber-md-admin dd,
+#githuber-md-admin ul,
+#githuber-md-admin fieldset,
+#githuber-md-admin legend {
+	margin: 0;
+	padding: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+#githuber-md-admin ul {
+	list-style: none;
+}
+
+#githuber-md-admin button,
+#githuber-md-admin input,
+#githuber-md-admin select,
+#githuber-md-admin textarea {
+	font: inherit;
+	color: inherit;
+	line-height: inherit;
+}
+
+#githuber-md-admin button {
+	cursor: pointer;
+	background-color: transparent;
+}
+
+#githuber-md-admin a {
+	color: inherit;
+	text-decoration: inherit;
+}
+
+#githuber-md-admin img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* wp-admin's checkbox and radio styles (forms.css), replaced inside the app. */
+#githuber-md-admin input[type="checkbox"]:not(.githuber-md-switch-input) {
+	appearance: none;
+	width: 1rem;
+	height: 1rem;
+	min-width: 0;
+	margin: 0;
+	border: 1px solid #64748b;
+	border-radius: 0.125rem;
+	background-color: #f8fafc;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 0.65rem 0.65rem;
+	box-shadow: none;
+	vertical-align: middle;
+}
+
+#githuber-md-admin input[type="checkbox"]::before,
+#githuber-md-admin input[type="radio"]::before {
+	content: none !important;
+	display: none !important;
+}
+
+#githuber-md-admin input[type="checkbox"]:not(.githuber-md-switch-input):checked {
+	border-color: #0284c7;
+	background-color: #0284c7;
+	background-image: url("data:image/svg+xml,%3Csvg width='12' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.59.59a1 1 0 0 1 1.32 1.5l-6 5a1 1 0 0 1-1.32 0l-3-3a1 1 0 0 1 1.42-1.42L5 5.17 10.59.59Z' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+#githuber-md-admin input[type="radio"] {
+	appearance: none;
+	width: 1rem;
+	height: 1rem;
+	min-width: 0;
+	margin: 0;
+	border: 1px solid #64748b;
+	border-radius: 9999px;
+	background-color: #f8fafc;
+	box-shadow: none;
+	vertical-align: middle;
+}
+
+#githuber-md-admin input[type="radio"]:checked {
+	border-color: #0284c7;
+	background-color: #fff;
+	background-image: radial-gradient(circle at center, #0284c7 0%, #0284c7 40%, transparent 45%);
+}
+
+#githuber-md-admin input[type="checkbox"]:focus-visible,
+#githuber-md-admin input[type="radio"]:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.45);
+}
+
+#githuber-md-admin .githuber-md_h1_title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+#githuber-md-admin .githuber-md_h2_title {
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+#githuber-md-admin .githuber-md_h3_title {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+#githuber-md-admin .githuber-md-field,
+#githuber-md-admin .githuber-md-field-select {
+	display: block;
+	width: 100%;
+	max-width: none;
+	min-height: 2.25rem;
+	margin: 0;
+	padding: 0.5rem;
+	border: 1px solid #94a3b8;
+	border-radius: 0.5rem;
+	background-color: #f9fafb;
+	color: #111827;
+	font-size: 0.8125rem;
+	box-shadow: none;
+}
+
+#githuber-md-admin .githuber-md-field-select {
+	appearance: none;
+	padding-right: 2.5rem;
+	background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+	background-position: calc(100% - 18px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+	background-size: 5px 5px, 5px 5px;
+	background-repeat: no-repeat;
+}
+
+#githuber-md-admin .githuber-md-field:focus,
+#githuber-md-admin .githuber-md-field-select:focus {
+	border-color: #0284c7;
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.5);
+}
+
+#githuber-md-admin .githuber-md-field:disabled,
+#githuber-md-admin .githuber-md-field-select:disabled {
+	cursor: not-allowed;
+	background-color: #f1f5f9;
+	color: #64748b;
+}
+
+#githuber-md-admin code {
+	padding: 0.05rem 0.25rem;
+	border-radius: 0.25rem;
+	background: #f1f5f9;
+	font-size: 0.75rem;
+}
+
+/* The two screens: full width, no notices of other plugins (as Airygen SEO). */
+.githuber-md-admin-screen #wpcontent {
+	padding-left: 0;
+}
+
+.githuber-md-admin-screen .githuber-md-wrap {
+	margin: 0;
+	max-width: none;
+}
+
+.githuber-md-admin-screen #wpbody-content > .notice,
+.githuber-md-admin-screen #wpbody-content > .update-nag,
+.githuber-md-admin-screen #wpbody-content > .updated,
+.githuber-md-admin-screen #wpbody-content > .error {
+	display: none;
+}

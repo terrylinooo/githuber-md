@@ -28,10 +28,11 @@ WP Githuber MD lets you write WordPress posts and pages in Markdown. It replaces
 
 1. Install the plugin from the Plugins screen, or upload the `wp-githuber-md` folder to `/wp-content/plugins/`.
 2. Activate it on the Plugins screen.
-3. Go to Settings > WP Githuber MD to choose the post types and modules.
+3. Go to Githuber MD > Dashboard to switch features on, and Githuber MD > Settings for the details.
 
 ## Features
 
+* A Dashboard of feature cards and a Settings page with tabs, under the Githuber MD menu.
 * Markdown editor (CodeMirror 6): toolbar, keyboard shortcuts, edit, split and preview modes, fullscreen, line numbers, light or dark look.
 * Live preview rendered by the server, the same as the saved post, with highlighted code, math and diagrams.
 * Paste or drop an image into the editor to upload it: to the media library or the uploads folder, or to Imgur, sm.ms or Chevereto.
@@ -53,7 +54,8 @@ WP Githuber MD lets you write WordPress posts and pages in Markdown. It replaces
 | --- | --- |
 | ![Editor](./assets/images/screenshot-editor-2.0.png) | The Markdown editor with the live preview. |
 | ![Post](./assets/images/screenshot-post-2.0.png) | A post with highlighted code, math and a diagram. |
-| ![Settings](./assets/images/screenshot-settings-2.0.png) | The settings page. |
+| ![Dashboard](./assets/images/screenshot-dashboard-2.0.png) | The Dashboard. |
+| ![Settings](./assets/images/screenshot-settings-2.0.png) | The Settings page. |
 
 ## Upgrading from 1.x
 
@@ -74,7 +76,7 @@ Version 2.0.0 is a rewrite of the whole plugin. Posts are not changed by the upg
 | Emoji | `:shortcode:` becomes a Unicode character in `span.githuber-md-emoji` (custom CSS for `.post .emoji` must be changed), only in post content. Names without a Unicode emoji (such as `:octocat:`) stay as text. |
 | Table of contents | Works on block themes, where it lists the article's headings with ids from `toc-0`; ids on classic themes are unchanged. TOC links always point at the heading's final id. The widget still shows on single posts only. |
 | Links in new tab | Works on block themes and adds `rel="noopener"`. |
-| Settings | New page (Settings > WP Githuber MD). Stored options are read unchanged; removed options are dropped on the next save. The post type list shows only types with an admin screen. The About tab is shorter. |
+| Settings | A new top-level Githuber MD menu: a Dashboard with one card per feature (switch it on or off, see what it affects, open its settings) and a Settings page with tabs. The old Settings > WP Githuber MD address opens the dashboard. Changes are stored when you click Save, through the REST route githuber-md/v1/settings; only the options you changed are written, so options you never saved keep their meaning. Stored options are read unchanged; removed options are dropped when their group is saved. Unset options show what they actually do. The post type list shows only types with an admin screen. The About tab is shorter. |
 | Tools and permissions | The per-post switch, HTML to Markdown and image paste use the REST API (`githuber-md/v1`) and follow capabilities (`edit_post`, `publish_posts`, `upload_files`) instead of role names. HTML to Markdown no longer deletes double quotes. Image paste accepts PNG, JPEG, GIF and WebP, checks the real file content and the upload size limit, and sends Imgur, sm.ms and Chevereto uploads through the WordPress HTTP API with certificate checks. |
 | Switching a post to the rich editor | Saving it from the rich editor now replaces the Markdown source (older revisions keep it). With "rich editor by default", posts that are already Markdown keep opening in the Markdown editor, and posts that are not Markdown yet are saved as HTML. |
 | Remote image fetch | Uses the WordPress HTTP API, refuses private and local addresses (also as redirect targets), accepts PNG, JPEG, GIF and WebP only, and leaves the URL alone when a download fails. |
@@ -125,7 +127,9 @@ names (`Githuber\Post\Save_Handler` is `src/post/class-save-handler.php`; see
 `src/class-autoloader.php`): `markdown/` converts Markdown to HTML, `post/` holds the save,
 edit and revision hooks, `rest/` the REST API, `uploads/` the image upload backends,
 `admin/` the wp-admin wiring, settings page and meta boxes, `frontend/` the front-end output,
-`views/` the templates. `src/deprecated.php` keeps four 1.x global functions as deprecated
+`views/` the templates. `admin/class-admin-page.php` serves the Dashboard and Settings app
+(`resources/js/admin`, React from WordPress, Tailwind scoped to `#githuber-md-admin`) and
+`rest/class-settings-controller.php` saves its options. `src/deprecated.php` keeps four 1.x global functions as deprecated
 shims. `docs/architecture.md` is the design.
 
 **Front end.** `resources/js` is the source: `frontend/index.js` is the only script the
@@ -133,7 +137,7 @@ plugin puts on a page (a script module of a few kilobytes); it reads its configu
 finds what the page needs and imports the feature chunks (`features/*.js`: Prism or
 highlight.js, copy buttons, link target, KaTeX, MathJax 3, Mermaid, flowchart, sequence
 diagrams, emoji, table of contents) on demand. `editor/` is the CodeMirror 6 editor and
-`admin/settings.js` the settings page. No jQuery.
+`admin/` the Dashboard and Settings app (its components ported from Airygen SEO). No jQuery.
 Every library comes from `node_modules` and is bundled by Vite into `build/` (not in Git;
 `make dist` and the release workflow build it). `build/entries.php` tells PHP the hashed
 entry files. No file is loaded from another host.

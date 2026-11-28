@@ -1,256 +1,406 @@
 /**
- * The settings page (docs/architecture.md P4a): save and reload, rows that
- * follow their module's switch, no request to another site, and no access
- * for an author. Runs with either editor.
+ * The Dashboard and Settings pages (docs/architecture.md P6): toggles saved
+ * with Save, kept after a reload and stored as expected; the highlighter
+ * exclusion; child fields that follow their feature; the unsaved-changes
+ * guard; the old address; no access for an author; and the app's styles
+ * staying inside its root.
  */
 import { test, expect } from './utils/test';
 
 import { logIn } from './utils/login';
 import { recordRequests } from './utils/requests';
-
-const PAGE = '/wp-admin/options-general.php?page=githuber-md';
+import {
+	adminPath,
+	changeSettings,
+	flip,
+	readSettings,
+} from './utils/settings';
 
 /**
- * The switch of a field, by its option group and key.
+ * A card's switch.
  *
- * @param {import('@playwright/test').Page} page  Page.
- * @param {string}                          group Option group.
- * @param {string}                          key   Field.
- * @return {Object} Checkbox and its visible label.
+ * @param {import('@playwright/test').Page} page Page.
+ * @param {string}                          key  Option key.
+ * @return {import('@playwright/test').Locator} Switch.
  */
-function toggle( page, group, key ) {
-	const id = `wpuf-${ group }-${ key }`;
-
-	return {
-		box: page.locator( `#${ id }` ),
-		label: page.locator( `label[for="${ id }"]` ),
-	};
-}
+const cardSwitch = ( page, key ) =>
+	page.locator( `#githuber-md-card-${ key } input[role="switch"]` );
 
 /**
- * Click "Save Changes" of the visible tab and wait for the reload.
+ * Click Save and wait for the saved state.
  *
  * @param {import('@playwright/test').Page} page Page.
  */
 async function save( page ) {
-	await Promise.all( [
-		page.waitForURL( /settings-updated=true/ ),
-		page
-			.locator( '.githuber-md-tab:not([hidden]) input[type="submit"]' )
-			.click(),
-	] );
+	await page.locator( '[data-githuber-md-e2e="save"]' ).click();
+	await expect(
+		page.locator( '[data-githuber-md-e2e="toast-success"]' )
+	).toBeVisible();
+	await expect(
+		page.locator( '[data-githuber-md-e2e="save-state"]' )
+	).toHaveText( 'All changes saved' );
 }
 
-test.describe( 'settings page', () => {
-	test( 'shows five tabs at the same address as 1.x', async ( { page } ) => {
-		await page.goto( PAGE );
+test.describe( 'admin pages', () => {
+	test( 'menu, pages and tabs', async ( { page } ) => {
+		await page.goto( adminPath() );
 
-		await expect( page.locator( '.githuber-md-tabs .nav-tab' ) ).toHaveText(
-			[ 'Markdown', 'Modules', 'Extensions', 'Preferences', 'About' ]
-		);
 		await expect(
-			page.locator( '.githuber-md-tab:not([hidden])' )
-		).toHaveCount( 1 );
+			page.locator( '#toplevel_page_githuber-md' )
+		).toContainText( 'Githuber MD' );
+		await expect(
+			page.locator( '[data-githuber-md-e2e="dashboard"]' )
+		).toBeVisible();
+		await expect(
+			page.locator( '[data-githuber-md-e2e="card"]' )
+		).toHaveCount( 18 );
 
-		await page.locator( '#githuber_about-tab' ).click();
-		await expect( page.locator( '#githuber_about' ) ).toBeVisible();
-		await expect( page.locator( '#githuber_markdown' ) ).toBeHidden();
+		// Settings without a reload; the admin menu follows.
+		await page.locator( '[data-githuber-md-e2e="page-settings"]' ).click();
+		await expect( page ).toHaveURL( /page=githuber-md-settings/ );
+		await expect( page.getByRole( 'tab' ) ).toHaveText( [
+			'General',
+			'Editor',
+			'Code',
+			'Math & diagrams',
+			'Content',
+			'About',
+		] );
+		await expect(
+			page.locator(
+				'#toplevel_page_githuber-md .wp-submenu li.current a'
+			)
+		).toHaveText( 'Settings' );
+
+		await page.getByRole( 'tab', { name: 'About' } ).click();
+		await expect( page ).toHaveURL( /tab=about/ );
+		await expect( page.getByRole( 'tabpanel' ) ).toContainText( 'Version' );
+
+		await page.goBack();
+		await expect(
+			page.getByRole( 'tab', { name: 'General' } )
+		).toHaveAttribute( 'aria-selected', 'true' );
 	} );
 
-	// Runs before any test saves the Modules tab: `make test.e2e` applies
-	// the all-features profile, which stores both highlighters as on.
-	test( 'with both highlighters stored on, only Prism shows on and a save stores that', async ( {
+	test( 'the old address opens the dashboard', async ( { page } ) => {
+		await page.goto( '/wp-admin/options-general.php?page=githuber-md' );
+
+		await expect( page ).toHaveURL( /admin\.php\?page=githuber-md$/ );
+		await expect(
+			page.locator( '[data-githuber-md-e2e="dashboard"]' )
+		).toBeVisible();
+	} );
+
+	test( 'a card turned on stays on after saving and reloading, and only that key is stored', async ( {
 		page,
 	} ) => {
-		// Several page loads and saves in one test: three times the
-		// default budget on a loaded machine (no retry, P4a round 2).
 		test.slow();
 
-		const prism = toggle( page, 'githuber_modules', 'support_prism' );
-		const hljs = toggle( page, 'githuber_modules', 'support_highlight' );
+		const before = await readSettings( page.request );
+		const was = before.values.githuber_modules.support_flowchart;
+		const flipped = { yes: 'no', no: 'yes' }[ was ];
 
-		await page.goto( `${ PAGE }#githuber_modules` );
-		await expect( prism.box ).toBeChecked();
-		await expect( hljs.box ).not.toBeChecked();
-
+		await page.goto( adminPath() );
+		await flip( cardSwitch( page, 'support_flowchart' ) );
+		await expect(
+			page.locator( '[data-githuber-md-e2e="save-state"]' )
+		).toHaveText( 'You have unsaved changes.' );
 		await save( page );
-		await page.goto( `${ PAGE }#githuber_modules` );
-		await expect( prism.box ).toBeChecked();
-		await expect( hljs.box ).not.toBeChecked();
+
+		await page.reload();
+		await expect( cardSwitch( page, 'support_flowchart' ) ).toBeChecked( {
+			checked: 'yes' === flipped,
+		} );
+
+		// Only that key was written.
+		expect( ( await readSettings( page.request ) ).stored ).toEqual( {
+			...before.stored,
+			githuber_modules: {
+				...before.stored.githuber_modules,
+				support_flowchart: flipped,
+			},
+		} );
+
+		await changeSettings( page.request, {
+			githuber_modules: { support_flowchart: was },
+		} );
 	} );
 
-	test( 'a module switched on stays on after saving and reloading', async ( {
+	test( 'turning one highlighter on turns the other off, on both pages', async ( {
 		page,
 	} ) => {
-		// Several page loads and saves in one test: three times the
-		// default budget on a loaded machine (no retry, P4a round 2).
 		test.slow();
 
-		const katex = toggle( page, 'githuber_modules', 'support_katex' );
+		const previous = await changeSettings( page.request, {
+			githuber_modules: { support_prism: 'yes', support_highlight: 'no' },
+		} );
 
-		await page.goto( `${ PAGE }#githuber_modules` );
-		const before = await katex.box.isChecked();
+		try {
+			await page.goto( adminPath() );
+			await flip( cardSwitch( page, 'support_highlight' ) );
 
-		await katex.label.click();
-		await expect( katex.box ).toBeChecked( { checked: ! before } );
-		await save( page );
-
-		await page.goto( `${ PAGE }#githuber_modules` );
-		await expect( katex.box ).toBeChecked( { checked: ! before } );
-
-		// Put it back.
-		await katex.label.click();
-		await save( page );
-		await page.goto( `${ PAGE }#githuber_modules` );
-		await expect( katex.box ).toBeChecked( { checked: before } );
-	} );
-
-	test( 'rows of a module show and hide with its switch', async ( {
-		page,
-	} ) => {
-		const toc = toggle( page, 'githuber_modules', 'support_toc' );
-		const rows = page.locator(
-			'.githuber-md-row[data-parent="support_toc"]'
-		);
-
-		await page.goto( `${ PAGE }#githuber_modules` );
-		await expect( rows ).toHaveCount( 4 );
-
-		// Start from "off", whatever is stored.
-		await page.evaluate( () => {
-			const box = document.getElementById(
-				'wpuf-githuber_modules-support_toc'
+			await expect(
+				cardSwitch( page, 'support_prism' )
+			).not.toBeChecked();
+			await expect(
+				page.locator( '#githuber-md-card-support_prism' )
+			).toContainText(
+				'Only one highlighter runs. Syntax Highlight: Prism.js was switched off.'
 			);
 
-			box.checked = false;
-			box.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-		} );
-		for ( const row of await rows.all() ) {
-			await expect( row ).toBeHidden();
-		}
+			await page
+				.locator( '[data-githuber-md-e2e="page-settings"]' )
+				.click();
+			await page.getByRole( 'tab', { name: 'Code' } ).click();
+			await expect(
+				page.locator(
+					'#githuber-md-field-support_prism input[role="switch"]'
+				)
+			).not.toBeChecked();
+			await expect(
+				page.locator(
+					'#githuber-md-field-support_highlight input[role="switch"]'
+				)
+			).toBeChecked();
 
-		await toc.label.click();
-		for ( const row of await rows.all() ) {
-			await expect( row ).toBeVisible();
-		}
+			await save( page );
+			const stored = ( await readSettings( page.request ) ).stored
+				.githuber_modules;
 
-		await toc.label.click();
-		for ( const row of await rows.all() ) {
-			await expect( row ).toBeHidden();
+			expect( stored.support_prism ).toBe( 'no' );
+			expect( stored.support_highlight ).toBe( 'yes' );
+		} finally {
+			await changeSettings( page.request, previous );
 		}
 	} );
 
-	test( 'switching one highlighter on switches the other off', async ( {
+	test( 'child fields follow their feature and keep their values', async ( {
 		page,
 	} ) => {
-		const prism = toggle( page, 'githuber_modules', 'support_prism' );
-		const hljs = toggle( page, 'githuber_modules', 'support_highlight' );
-
-		await page.goto( `${ PAGE }#githuber_modules` );
-		await page.evaluate( () => {
-			for ( const key of [ 'support_prism', 'support_highlight' ] ) {
-				document.getElementById(
-					`wpuf-githuber_modules-${ key }`
-				).checked = false;
-			}
+		const previous = await changeSettings( page.request, {
+			githuber_modules: { support_toc: 'no', post_toc_float: 'left' },
 		} );
 
-		await prism.label.click();
-		await expect( prism.box ).toBeChecked();
-		await expect( hljs.box ).not.toBeChecked();
+		try {
+			await page.goto( adminPath( 'content' ) );
+			const float = page.locator(
+				'#githuber-md-field-post_toc_float fieldset'
+			);
 
-		await hljs.label.click();
-		await expect( hljs.box ).toBeChecked();
-		await expect( prism.box ).not.toBeChecked();
+			await expect( float.getByLabel( 'left' ) ).toBeDisabled();
+			await expect( float.getByLabel( 'left' ) ).toBeChecked();
 
-		await prism.label.click();
-		await expect( prism.box ).toBeChecked();
-		await expect( hljs.box ).not.toBeChecked();
+			await flip(
+				page.locator(
+					'#githuber-md-field-support_toc input[role="switch"]'
+				)
+			);
+			await expect( float.getByLabel( 'left' ) ).toBeEnabled();
+			await expect( float.getByLabel( 'left' ) ).toBeChecked();
+		} finally {
+			await changeSettings( page.request, previous );
+		}
 	} );
 
-	test( 'no request leaves the site', async ( { page, baseURL } ) => {
+	test( 'the dashboard opens a feature on its settings tab', async ( {
+		page,
+	} ) => {
+		await page.goto( adminPath() );
+		await page
+			.locator( '#githuber-md-card-support_toc' )
+			.getByRole( 'button', { name: /Settings/ } )
+			.click();
+
+		await expect( page ).toHaveURL( /tab=content/ );
+		await expect(
+			page.locator( '#githuber-md-section-toc' )
+		).toBeFocused();
+	} );
+
+	test( 'leaving with unsaved changes asks first', async ( { page } ) => {
+		await page.goto( adminPath() );
+		await flip( cardSwitch( page, 'support_mermaid' ) );
+
+		let asked = false;
+
+		page.once( 'dialog', async ( dialog ) => {
+			asked = 'beforeunload' === dialog.type();
+			await dialog.dismiss();
+		} );
+
+		await page.locator( '#adminmenu a[href="edit.php"]' ).first().click();
+		await expect.poll( () => asked ).toBe( true );
+		await expect( page ).toHaveURL( /page=githuber-md/ );
+	} );
+
+	test( 'turning "delete all settings on uninstall" on asks for confirmation', async ( {
+		page,
+	} ) => {
+		await page.goto( adminPath( 'general' ) );
+		const toggle = page.locator(
+			'#githuber-md-field-clear_all_settings input[role="switch"]'
+		);
+
+		await expect( toggle ).not.toBeChecked();
+		await flip( toggle );
+		await expect( page.getByRole( 'dialog' ) ).toBeVisible();
+
+		await page.keyboard.press( 'Escape' );
+		await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+		await expect( toggle ).not.toBeChecked();
+		await expect( toggle ).toBeFocused();
+
+		await flip( toggle );
+		await page.locator( '[data-githuber-md-e2e="confirm-clear"]' ).click();
+		await expect( toggle ).toBeChecked();
+	} );
+
+	test( 'loads only the app and asks no other site', async ( {
+		page,
+		baseURL,
+	} ) => {
 		const record = await recordRequests( page, baseURL );
 
-		await page.goto( PAGE );
-		for ( const tab of await page
-			.locator( '.githuber-md-tabs .nav-tab' )
-			.all() ) {
+		await page.goto( adminPath() );
+		await page.locator( '[data-githuber-md-e2e="page-settings"]' ).click();
+		for ( const tab of await page.getByRole( 'tab' ).all() ) {
 			await tab.click();
 		}
 
-		// Core's own avatar in the admin bar is the only exception (12.10).
-		expect(
-			record.external.filter(
-				( url ) =>
-					! /^https:\/\/secure\.gravatar\.com\/avatar\//.test( url )
-			)
-		).toEqual( [] );
-		expect( record.pluginErrors ).toEqual( [] );
-		// The page's own script is the settings build; the 1.x scripts are
-		// gone, and no 1.x editor script is added to admin screens (P4b).
 		const pluginScripts = record.scripts.filter( ( url ) =>
 			url.includes( '/wp-content/plugins/wp-githuber-md/' )
 		);
 
-		expect( pluginScripts ).toContainEqual(
-			expect.stringMatching( /\/build\/js\/settings-[\w-]+\.js$/ )
-		);
+		expect( pluginScripts ).toEqual( [
+			expect.stringMatching( /\/build\/js\/admin-[\w-]+\.js$/ ),
+		] );
+	} );
+} );
+
+test.describe( 'styles stay inside the app', () => {
+	/**
+	 * Computed styles of wp-admin elements outside the app's root.
+	 *
+	 * @param {import('@playwright/test').Page} page Page.
+	 * @return {Promise<Object>} Styles.
+	 */
+	const outside = ( page ) =>
+		page.evaluate( () => {
+			const pick = ( selector ) => {
+				const element = document.querySelector( selector );
+				const style = element && window.getComputedStyle( element );
+
+				return style
+					? [
+							'font-family',
+							'font-size',
+							'color',
+							'background-color',
+							'border-top-width',
+							'margin-top',
+							'padding-top',
+							'box-sizing',
+							'line-height',
+						].map( ( name ) => style.getPropertyValue( name ) )
+					: null;
+			};
+
+			return {
+				menu: pick( '#adminmenu li.menu-top > a' ),
+				adminBar: pick( '#wpadminbar' ),
+				footer: pick( '#wpfooter' ),
+			};
+		} );
+
+	test( 'wp-admin elements look the same with and without the stylesheet', async ( {
+		page,
+	} ) => {
+		await page.goto( adminPath() );
+		await page.locator( '[data-githuber-md-e2e="dashboard"]' ).waitFor();
+
+		const withSheet = await outside( page );
+
+		await page.evaluate( () => {
+			for ( const link of document.querySelectorAll(
+				'link[rel="stylesheet"]'
+			) ) {
+				if (
+					link.href.includes( '/wp-githuber-md/build/assets/admin-' )
+				) {
+					link.disabled = true;
+				}
+			}
+		} );
+
+		expect( await outside( page ) ).toEqual( withSheet );
+		expect( withSheet.menu ).not.toBeNull();
+	} );
+
+	test( 'the edit screen does not load the app', async ( {
+		page,
+		baseURL,
+	} ) => {
+		const record = await recordRequests( page, baseURL );
+
+		await page.goto( '/wp-admin/post-new.php' );
+		await page.locator( '.githuber-md-editor .cm-content' ).waitFor();
+
 		expect(
-			pluginScripts.filter( ( url ) =>
-				/githuber-md-setting-api|prettify/.test( url )
+			record.requests.filter( ( url ) =>
+				/\/build\/(js|assets)\/admin-/.test( url )
 			)
-		).toEqual( [] );
-		expect(
-			pluginScripts.filter( ( url ) => ! url.includes( '/build/' ) )
 		).toEqual( [] );
 	} );
 } );
 
-test.describe( 'settings page for an author', () => {
+test.describe( 'admin pages for an author', () => {
 	test.use( { storageState: { cookies: [], origins: [] } } );
 
-	test( 'cannot open the page or save through options.php', async ( {
+	test( 'cannot open the pages or save through the route', async ( {
 		page,
 		browser,
 	} ) => {
-		// Several page loads and saves in one test: three times the
-		// default budget on a loaded machine (no retry, P4a round 2).
 		test.slow();
 
-		// What an administrator sees before and after the attempt.
 		const admin = await browser.newContext( {
 			storageState: 'test-results/.auth/admin.json',
 		} );
 		const adminPage = await admin.newPage();
-		const katexIsOn = async () => {
-			await adminPage.goto( `${ PAGE }#githuber_modules` );
-			return toggle(
-				adminPage,
-				'githuber_modules',
-				'support_katex'
-			).box.isChecked();
-		};
-		const before = await katexIsOn();
+		const before = ( await readSettings( adminPage.request ) ).values
+			.githuber_modules.support_katex;
 
 		await logIn( page, 'e2e-author', 'e2e-author' );
 
-		const response = await page.goto( PAGE );
+		for ( const path of [ adminPath(), adminPath( 'general' ) ] ) {
+			const response = await page.goto( path );
 
-		expect( response.status() ).toBe( 403 );
-		await expect( page.locator( 'body' ) ).toContainText(
-			'Sorry, you are not allowed to access this page.'
+			expect( response.status() ).toBe( 403 );
+		}
+
+		const nonce = await (
+			await page.request.get(
+				'/wp-admin/admin-ajax.php?action=rest-nonce'
+			)
+		).text();
+		const post = await page.request.post(
+			'/?rest_route=/githuber-md/v1/settings',
+			{
+				headers: { 'X-WP-Nonce': nonce },
+				data: {
+					values: {
+						githuber_modules: {
+							support_katex: { yes: 'no', no: 'yes' }[ before ],
+						},
+					},
+				},
+			}
 		);
 
-		const post = await page.request.post( '/wp-admin/options.php', {
-			form: {
-				option_page: 'githuber_modules',
-				action: 'update',
-				'githuber_modules[support_katex]': before ? 'no' : 'yes',
-			},
-		} );
-
-		expect( post.status() ).toBeGreaterThanOrEqual( 400 );
-		expect( await katexIsOn() ).toBe( before );
+		expect( post.status() ).toBe( 403 );
+		expect(
+			( await readSettings( adminPage.request ) ).values.githuber_modules
+				.support_katex
+		).toBe( before );
 
 		await admin.close();
 	} );

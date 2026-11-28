@@ -1,14 +1,15 @@
 /**
  * Smoke test of the release zip on a clean WordPress (docs/architecture.md
  * P5 item 4). Runs only through `make test.dist`, which installs and
- * activates dist/wp-githuber-md-<version>.zip on a throwaway site, turns
- * Prism, copy buttons and Mermaid on, and checks debug.log and uninstall
- * afterwards. The request check of utils/test.js runs as everywhere.
+ * activates dist/wp-githuber-md-<version>.zip on a throwaway site and checks
+ * debug.log and uninstall afterwards; the spec turns Prism, copy buttons and
+ * Mermaid on through the Dashboard. The request check of utils/test.js runs as everywhere.
  */
 import { test, expect } from './utils/test';
 
 import { editor, openNewPost, submitPost } from './utils/editor';
 import { logIn } from './utils/login';
+import { adminPath, setSwitch } from './utils/settings';
 
 const MARKDOWN = [
 	'# Release check',
@@ -39,9 +40,31 @@ test.describe( 'release zip', { tag: '@dist' }, () => {
 			page.locator( 'tr.active[data-slug="wp-githuber-md"]' )
 		).toHaveCount( 1 );
 
-		await page.goto( '/wp-admin/options-general.php?page=githuber-md' );
-		await expect( page.locator( '.githuber-md-settings' ) ).toBeVisible();
-		await expect( page.locator( '#githuber_markdown' ) ).toBeVisible();
+		// Turn Prism, copy buttons and Mermaid on through the dashboard.
+		await page.goto( adminPath() );
+		for ( const key of [
+			'support_prism',
+			'support_clipboard',
+			'support_mermaid',
+		] ) {
+			await setSwitch(
+				page.locator(
+					`#githuber-md-card-${ key } input[role="switch"]`
+				),
+				true
+			);
+		}
+		await page.locator( '[data-githuber-md-e2e="save"]' ).click();
+		await expect(
+			page.locator( '[data-githuber-md-e2e="toast-success"]' )
+		).toBeVisible();
+
+		await page.goto( adminPath( 'code' ) );
+		await expect(
+			page.locator(
+				'#githuber-md-field-support_prism input[role="switch"]'
+			)
+		).toBeChecked();
 
 		await openNewPost( page );
 		await page.locator( '#title' ).fill( 'Release check' );

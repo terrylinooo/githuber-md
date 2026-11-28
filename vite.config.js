@@ -13,7 +13,7 @@ import { defineConfig } from 'vite';
 const require = createRequire( import.meta.url );
 
 /**
- * The entries, each built on its own (`GITHUBER_BUILD=frontend|editor|settings`,
+ * The entries, each built on its own (`GITHUBER_BUILD=frontend|editor|admin`,
  * `npm run build` runs all three). One build per entry keeps the front-end
  * loader a single file: in a shared build the modules both entries use
  * would become a chunk the loader has to download as well.
@@ -21,7 +21,7 @@ const require = createRequire( import.meta.url );
 const ALL_ENTRIES = {
 	frontend: 'resources/js/frontend/index.js',
 	editor: 'resources/js/editor/index.js',
-	settings: 'resources/js/admin/settings.js',
+	admin: 'resources/js/admin/index.jsx',
 };
 
 const TARGET = process.env.GITHUBER_BUILD || 'frontend';
@@ -33,6 +33,20 @@ if ( ! Object.hasOwn( ALL_ENTRIES, TARGET ) ) {
 const ENTRIES = { [ TARGET ]: ALL_ENTRIES[ TARGET ] };
 
 const HIGHLIGHT_ALIASES = 'virtual:githuber-md/highlight-aliases';
+
+/**
+ * The admin app (docs/architecture.md P6, D1): React and the other WordPress
+ * packages come from the page's globals through the shims in
+ * resources/js/admin/wp/; JSX uses the classic factory imported from the
+ * element shim; Tailwind runs through PostCSS for this build only.
+ */
+const ADMIN = TARGET === 'admin';
+const ADMIN_SHIMS = {
+	'@wordpress/element': resolve( 'resources/js/admin/wp/element.js' ),
+	'@wordpress/i18n': resolve( 'resources/js/admin/wp/i18n.js' ),
+	'@wordpress/api-fetch': resolve( 'resources/js/admin/wp/api-fetch.js' ),
+	'@wordpress/a11y': resolve( 'resources/js/admin/wp/a11y.js' ),
+};
 
 /**
  * Writes build/entries.php: entry name => file and stylesheets. Each build
@@ -149,6 +163,26 @@ export default defineConfig( {
 	base: './',
 	publicDir: false,
 	plugins: [ highlightAliases(), entriesPhp() ],
+	resolve: ADMIN ? { alias: ADMIN_SHIMS } : {},
+	oxc: {
+		jsx: {
+			runtime: 'classic',
+			pragma: 'createElement',
+			pragmaFrag: 'Fragment',
+		},
+	},
+	css: ADMIN
+		? {
+				postcss: {
+					plugins: [
+						require( 'tailwindcss' )( {
+							config: resolve( 'tailwind.config.cjs' ),
+						} ),
+						require( 'autoprefixer' ),
+					],
+				},
+			}
+		: {},
 	build: {
 		outDir: 'build',
 		// The front-end build starts from an empty folder; the editor build

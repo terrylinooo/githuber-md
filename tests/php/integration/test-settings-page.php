@@ -5,14 +5,15 @@
  * @package Githuber\Tests
  */
 
-use Githuber\Admin\Settings_Page;
+use Githuber\Admin\Admin_Page;
 use Githuber\Frontend\Assets;
 use Githuber\Settings;
 
 /**
- * Covers docs/architecture.md P4a: page, links, Settings API registration,
- * the sanitiser per tab, the 1.17.0 options round trip and the unset
- * meanings of F3.
+ * Covers docs/architecture.md P4a and P6: Settings API registration, the
+ * sanitiser per option group and the 1.17.0 options round trip. The admin
+ * pages are covered by test-admin-page.php, the REST route by
+ * test-rest-settings.php.
  */
 class Test_Settings_Page extends Githuber_Test_Case {
 
@@ -41,40 +42,6 @@ class Test_Settings_Page extends Githuber_Test_Case {
 	}
 
 	/**
-	 * Same address as 1.x, for manage_options only.
-	 */
-	public function test_page_address_and_capability() {
-		$this->log_in( 'administrator' );
-		$page = $this->page();
-
-		$this->with_settings_menu();
-		$page->add_page();
-
-		$this->assertSame( admin_url( 'options-general.php?page=githuber-md' ), menu_page_url( 'githuber-md', false ) );
-		$this->assertArrayHasKey( 'settings_page_githuber-md', $GLOBALS['_registered_pages'] );
-
-		$GLOBALS['submenu']           = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$GLOBALS['_registered_pages'] = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-
-		foreach ( array( 'editor', 'author', 'subscriber' ) as $role ) {
-			$this->log_in( $role );
-			$page->add_page();
-
-			$this->assertArrayNotHasKey( 'settings_page_githuber-md', $GLOBALS['_registered_pages'], $role );
-		}
-	}
-
-	/**
-	 * A user without manage_options who reaches render() gets nothing.
-	 */
-	public function test_render_refuses_users_without_the_capability() {
-		$this->log_in( 'editor' );
-
-		$this->expectException( WPDieException::class );
-		$this->page()->render();
-	}
-
-	/**
 	 * Saving through options.php: the groups are allowed for the Settings API, and
 	 * saving needs manage_options (core's default for option pages).
 	 */
@@ -93,43 +60,6 @@ class Test_Settings_Page extends Githuber_Test_Case {
 			$this->log_in( 'administrator' );
 			$this->assertTrue( current_user_can( $capability ), $group );
 		}
-	}
-
-	/**
-	 * The plugin row: "Settings" for administrators, the two project links
-	 * for users who may install plugins, nothing for other plugins.
-	 */
-	public function test_plugin_links() {
-		$page = $this->page();
-
-		$this->log_in( 'administrator' );
-		$this->assertSame(
-			array( 'x', '<a href="' . esc_url( admin_url( 'options-general.php?page=githuber-md' ) ) . '">Settings</a>' ),
-			$page->action_links( array( 'x' ) )
-		);
-
-		$meta = $page->row_meta( array( 'x' ), GITHUBER_PLUGIN_NAME );
-		$this->assertCount( 3, $meta );
-		$this->assertStringContainsString( 'href="https://github.com/terrylinooo/githuber-md"', $meta[1] );
-		$this->assertStringContainsString( 'href="https://github.com/terrylinooo/githuber-md/issues"', $meta[2] );
-		$this->assertSame( array( 'x' ), $page->row_meta( array( 'x' ), 'other/other.php' ) );
-
-		$this->log_in( 'editor' );
-		$this->assertSame( array( 'x' ), $page->action_links( array( 'x' ) ) );
-		$this->assertSame( array( 'x' ), $page->row_meta( array( 'x' ), GITHUBER_PLUGIN_NAME ) );
-	}
-
-	/**
-	 * Hooks are added by the admin wiring (Admin::register()).
-	 */
-	public function test_admin_registers_the_page() {
-		$this->log_in( 'administrator' );
-		$this->boot_plugin( true );
-
-		$this->assertContains( 'register_settings@10', $this->plugin_callbacks( 'admin_init' ) );
-		$this->assertContains( 'add_page@10', $this->plugin_callbacks( 'admin_menu' ) );
-		$this->assertContains( 'action_links@10', $this->plugin_callbacks( 'plugin_action_links_' . GITHUBER_PLUGIN_NAME ) );
-		$this->assertContains( 'row_meta@10', $this->plugin_callbacks( 'plugin_row_meta' ) );
 	}
 
 	/**
@@ -173,8 +103,8 @@ class Test_Settings_Page extends Githuber_Test_Case {
 
 		$this->assertSame( array_keys( $schema[ $group ] ), array_keys( $stored ) );
 
-		foreach ( $schema[ $group ] as $key => $field ) {
-			$expected = isset( $legacy[ $group ][ $key ] ) ? $legacy[ $group ][ $key ] : $field['default'];
+		foreach ( array_keys( $schema[ $group ] ) as $key ) {
+			$expected = Settings::sanitize_group( $group, array( $key => isset( $legacy[ $group ][ $key ] ) ? $legacy[ $group ][ $key ] : ( new Settings() )->effective( $key, $group ) ) )[ $key ];
 
 			$this->assertSame( $expected, $stored[ $key ], "{$group}[{$key}]" );
 		}
@@ -276,7 +206,7 @@ class Test_Settings_Page extends Githuber_Test_Case {
 		$expected = array_combine( array_values( $stored ), array_values( $stored ) );
 		$posted   = $this->submitted_form( 'githuber_markdown' );
 
-		$this->assertSame( $expected, $posted['enable_markdown_for_post_types'] );
+		$this->assertSame( array_values( $expected ), array_values( $posted['enable_markdown_for_post_types'] ) );
 
 		$this->page()->register_settings();
 		update_option( 'githuber_markdown', $posted );
@@ -487,30 +417,6 @@ class Test_Settings_Page extends Githuber_Test_Case {
 	}
 
 	/**
-	 * A tab that was never saved shows, and so saves, every field with its
-	 * default on this page, exactly as the 1.x page did: the unset meanings
-	 * of F3 end for that group in both directions (support_html_figure off,
-	 * smart_quotes on), and nothing else.
-	 */
-	public function test_never_saved_tab_saves_the_page_defaults() {
-		$profile = Golden_File::profiles()['fresh-install'];
-
-		$this->store( $profile['options'] );
-		$this->log_in( 'administrator' );
-
-		foreach ( array( 'githuber_modules', 'githuber_extensions', 'githuber_preferences' ) as $group ) {
-			$this->assertFalse( get_option( $group ), "{$group} was never saved" );
-
-			$defaults = array_map( static fn ( $field ) => $field['default'], Settings::schema()[ $group ] );
-
-			$this->assertSame( $defaults, $this->submitted_form( $group ), $group );
-		}
-
-		$this->assertSame( 'no', $this->submitted_form( 'githuber_extensions' )['support_html_figure'] );
-		$this->assertSame( 'yes', $this->submitted_form( 'githuber_preferences' )['smart_quotes'] );
-	}
-
-	/**
 	 * A database with every 1.17.0 key boots without notices in the admin
 	 * and on the front end, before and after a save of every tab, and the
 	 * front-end configuration names no other host.
@@ -554,85 +460,52 @@ class Test_Settings_Page extends Githuber_Test_Case {
 	}
 
 	/**
-	 * Every field is rendered escaped: a stored value with markup comes back
-	 * as text.
+	 * The settings page offers exactly the post types the sanitiser accepts
+	 * (P6 round 2, F1): types with an admin screen and stored ones, never
+	 * attachments.
 	 */
-	public function test_values_are_escaped() {
-		$this->store( array( 'githuber_modules' => array( 'imgur_client_id' => '"><script>alert(1)</script>' ) ) );
-		$this->log_in( 'administrator' );
+	public function test_offered_post_types_are_the_accepted_ones() {
+		register_post_type(
+			'gh_public_hidden',
+			array(
+				'public'  => true,
+				'show_ui' => false,
+			)
+		);
+		register_post_type(
+			'gh_private_ui',
+			array(
+				'public'  => false,
+				'show_ui' => true,
+			)
+		);
+		update_option( 'githuber_markdown', array( 'enable_markdown_for_post_types' => array( 'githuber_gone' => 'githuber_gone' ) ) );
 
-		$html = $this->render_page();
+		$choices = Settings::post_type_choices();
+		$texts   = ( new Githuber\Admin\Settings_Texts() )->fields();
 
-		$this->assertStringNotContainsString( '<script>alert(1)</script>', $html );
-		$this->assertStringContainsString( 'value="&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;"', $html );
-	}
-
-	/**
-	 * The page has four forms posting to options.php with core's fields,
-	 * and an About tab.
-	 */
-	public function test_forms() {
-		$this->log_in( 'administrator' );
-		$html = $this->render_page();
-
-		foreach ( Settings::GROUPS as $group ) {
-			$this->assertStringContainsString( "name='option_page' value='{$group}'", $html );
+		$this->assertSame( $choices, $texts['githuber_markdown']['enable_markdown_for_post_types']['options'] );
+		$this->assertArrayHasKey( 'gh_private_ui', $choices );
+		$this->assertArrayHasKey( 'githuber_gone', $choices );
+		$this->assertArrayNotHasKey( 'gh_public_hidden', $choices );
+		$this->assertArrayNotHasKey( 'attachment', $choices );
+		$this->assertArrayHasKey( 'post', $choices );
+		$this->assertArrayHasKey( 'page', $choices );
+		foreach ( array( 'wp_block', 'wp_navigation', 'wp_template', 'wp_template_part' ) as $core_type ) {
+			$this->assertArrayNotHasKey( $core_type, $choices, $core_type );
 		}
 
-		$this->assertSame( 4, substr_count( $html, '<form method="post" action="options.php">' ) );
-		$this->assertStringContainsString( 'id="githuber_about"', $html );
-		$this->assertSame( 4, substr_count( $html, 'name="_wpnonce"' ) );
-	}
+		$everything = array();
+		foreach ( array_merge( array_keys( get_post_types() ), array( 'githuber_gone', 'nope' ) ) as $name ) {
+			$everything[ $name ] = $name;
+		}
 
-	/**
-	 * The page's build is enqueued on the page only.
-	 */
-	public function test_assets_only_on_the_page() {
-		add_filter(
-			'githuber_md_asset_entries',
-			static function () {
-				return array(
-					'settings' => array(
-						'file' => 'js/settings-test.js',
-						'css'  => array( 'assets/settings-test.css' ),
-					),
-				);
-			}
-		);
-		$GLOBALS['wp_scripts'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$GLOBALS['wp_styles']  = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$stored = Settings::sanitize_group( 'githuber_markdown', array( 'enable_markdown_for_post_types' => $everything ) );
 
-		$this->log_in( 'administrator' );
-		$page = $this->page();
-		$this->with_settings_menu();
-		$page->add_page();
+		$this->assertEqualsCanonicalizing( array_keys( $choices ), array_keys( $stored['enable_markdown_for_post_types'] ) );
 
-		$page->enqueue( 'options-general.php' );
-		$this->assertFalse( wp_script_is( Settings_Page::HANDLE, 'enqueued' ) );
-
-		$page->enqueue( 'settings_page_githuber-md' );
-		$this->assertTrue( wp_script_is( Settings_Page::HANDLE, 'enqueued' ) );
-		$this->assertSame( GITHUBER_PLUGIN_URL . 'build/js/settings-test.js', wp_scripts()->registered[ Settings_Page::HANDLE ]->src );
-		$this->assertTrue( wp_style_is( Settings_Page::HANDLE . '-0', 'enqueued' ) );
-		$this->assertSame(
-			array(
-				'id'   => Settings_Page::HANDLE . '-js',
-				'type' => 'module',
-			),
-			$page->script_attributes( array( 'id' => Settings_Page::HANDLE . '-js' ) )
-		);
-		$this->assertSame( array( 'id' => 'other-js' ), $page->script_attributes( array( 'id' => 'other-js' ) ) );
-
-		$GLOBALS['wp_scripts'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$GLOBALS['wp_styles']  = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-	}
-
-	/**
-	 * The Settings menu as wp-admin/menu.php registers it, so an options
-	 * page gets core's hook name `settings_page_<slug>`.
-	 */
-	private function with_settings_menu() {
-		$GLOBALS['admin_page_hooks']['options-general.php'] = 'settings'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		unregister_post_type( 'gh_public_hidden' );
+		unregister_post_type( 'gh_private_ui' );
 	}
 
 	/**
@@ -687,61 +560,15 @@ class Test_Settings_Page extends Githuber_Test_Case {
 	}
 
 	/**
-	 * The page's HTML.
-	 *
-	 * @return string
-	 */
-	private function render_page() {
-		ob_start();
-		$this->page()->render();
-		return (string) ob_get_clean();
-	}
-
-	/**
-	 * What the browser submits for a tab: the form's fields in document
-	 * order, as PHP parses them into $_POST (a later field of the same name
-	 * wins, `a[b]` builds arrays).
+	 * What the admin app submits for a group when every key of it is
+	 * changed: the value each field shows, Settings::effective() (P6, D3).
+	 * The app itself sends only changed keys (test-rest-settings.php).
 	 *
 	 * @param string $group Option group.
 	 * @return array The group's value.
 	 */
 	private function submitted_form( $group ) {
-		$document = new DOMDocument();
-		libxml_use_internal_errors( true );
-		$document->loadHTML( '<?xml encoding="utf-8"?>' . $this->render_page() );
-		libxml_clear_errors();
-
-		$xpath = new DOMXPath( $document );
-		$pairs = array();
-
-		foreach ( $xpath->query( "//section[@id='{$group}']//form//*[self::input or self::select]" ) as $element ) {
-			$name = $element->getAttribute( 'name' );
-			$type = $element->getAttribute( 'type' );
-
-			if ( '' === $name || 'submit' === $type ) {
-				continue;
-			}
-
-			if ( 'select' === $element->nodeName ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM property.
-				foreach ( $xpath->query( './/option', $element ) as $option ) {
-					if ( $option->hasAttribute( 'selected' ) ) {
-						$pairs[] = rawurlencode( $name ) . '=' . rawurlencode( $option->getAttribute( 'value' ) );
-					}
-				}
-				continue;
-			}
-
-			if ( in_array( $type, array( 'checkbox', 'radio' ), true ) && ! $element->hasAttribute( 'checked' ) ) {
-				continue;
-			}
-
-			$pairs[] = rawurlencode( $name ) . '=' . rawurlencode( $element->getAttribute( 'value' ) );
-		}
-
-		$posted = array();
-		parse_str( implode( '&', $pairs ), $posted );
-
-		return isset( $posted[ $group ] ) ? $posted[ $group ] : array();
+		return ( new Settings() )->effective_values()[ $group ];
 	}
 
 	/**
@@ -754,12 +581,12 @@ class Test_Settings_Page extends Githuber_Test_Case {
 	}
 
 	/**
-	 * A page object with the current settings.
+	 * The admin page object, which registers the option groups.
 	 *
-	 * @return Settings_Page
+	 * @return Admin_Page
 	 */
 	private function page() {
-		return new Settings_Page( new Settings(), new Assets( new Settings() ) );
+		return new Admin_Page( new Settings(), new Assets( new Settings() ) );
 	}
 
 	/**
