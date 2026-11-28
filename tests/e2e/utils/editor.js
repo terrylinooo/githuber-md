@@ -5,6 +5,8 @@
  * since P4b) through this module, except editor-cm6.spec.js, which tests the
  * editor itself (docs/architecture.md 11.3).
  */
+import { expect } from '@playwright/test';
+
 /**
  * Wait until the CodeMirror 6 preview shows the editor's current text
  * (rendered and drawn), when the layout shows the preview at all.
@@ -101,6 +103,12 @@ export async function openPost( page, postId ) {
  * @return {Promise<number>} Post ID.
  */
 export async function submitPost( page ) {
+	// While an autosave runs (on a new post one starts when the title loses
+	// focus), post.js marks the submit buttons `.disabled` and ignores
+	// clicks on them, so the form would never be sent.
+	await expect( page.locator( '#publish' ) ).not.toHaveClass(
+		/(^|\s)disabled(\s|$)/
+	);
 	await Promise.all( [
 		page.waitForURL( /post\.php\?post=\d+&action=edit/ ),
 		page.locator( '#publish' ).click(),
