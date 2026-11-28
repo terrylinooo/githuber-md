@@ -78,10 +78,10 @@ On [GitHub](https://github.com/terrylinooo/githuber-md/issues).
 
 == Screenshots ==
 
-1. The Markdown editor with the live preview (`assets/images/screenshot-editor-2.0.png`).
-2. A post with highlighted code, math and a diagram (`assets/images/screenshot-post-2.0.png`).
-3. The Dashboard (`assets/images/screenshot-dashboard-2.0.png`).
-4. The Settings page (`assets/images/screenshot-settings-2.0.png`).
+1. The Markdown editor with the live preview (`assets/images/readme/editor.png`).
+2. A post with highlighted code, math and a diagram (`assets/images/readme/post.png`).
+3. The Dashboard (`assets/images/readme/dashboard.png`).
+4. The Settings page (`assets/images/readme/settings-editor.png`).
 
 == Translations ==
 
