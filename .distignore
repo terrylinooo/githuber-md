@@ -6,13 +6,38 @@
 # Development / CI files
 composer.json
 composer.lock
+package.json
+package-lock.json
+node_modules
 phpcs.xml
+phpunit.xml.dist
+eslint.config.mjs
+vitest.config.js
+vite.config.js
+resources
+playwright.config.js
+.prettierrc.cjs
 Makefile
 docker-compose.yml
-Dockerfile
+docker
+bin
+tests
+test-results
+playwright-report
 
 # Docs
 README.md
+docs
+
+# Packaging output and local tooling (docs/architecture.md P5 item 3).
+# vendor/ is not copied: bin/build-dist.php installs the runtime packages
+# into the staging copy with `composer install --no-dev`.
+dist
+vendor
+build/.entries-*.json
+*.map
+.claude
+scratchpad
 
 # OS/editor junk
 .DS_Store

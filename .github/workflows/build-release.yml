@@ -58,41 +58,29 @@ jobs:
             echo "Pre-release detected ($RELEASE_TAG). Will build but skip deploy."
           fi
 
-      - name: Build
-        run: |
-          composer install --no-dev --optimize-autoloader
+      # The same packaging as a local `make dist` (bin/build-dist.php and
+      # bin/check-dist.php in the tools image), so CI and local builds cannot
+      # differ.
+      - name: Build tools image
+        run: make build
 
-      - name: Verify vendor folder
-        run: |
-          if [ ! -d vendor ]; then
-            echo "vendor/ was not generated. Check Composer logs and PHP platform constraints."
-            exit 1
-          fi
+      - name: Install dependencies
+        run: make install
 
-      - name: Stage release payload
+      - name: Build and check the release zip
         run: |
           set -euo pipefail
-          rm -rf .release
-          mkdir -p .release
-          for d in assets languages src vendor; do
-            [ -d "$d" ] && cp -R "$d" .release/
-          done
-          cp -v "$PLUGIN_FILE" .release/
-          cp -v uninstall.php .release/
-          cp -v README.txt .release/
-          cp -v LICENSE .release/
-          echo "Staged payload tree:"
-          (cd .release && find . -maxdepth 2 -print)
+          make dist
+          # The zip carries the header version; a pre-release tag names it
+          # after the tag instead.
+          ZIP=$(ls dist/${{ env.WP_SLUG }}-*.zip | head -n1)
+          TARGET="dist/${{ env.WP_SLUG }}-${{ steps.validate.outputs.tag }}.zip"
+          [ "$ZIP" = "$TARGET" ] || cp "$ZIP" "$TARGET"
 
-      - name: Create release zip
-        run: |
-          cd .release
-          zip -r "../${{ env.WP_SLUG }}-${{ steps.validate.outputs.tag }}.zip" .
-  
       - name: Attach zip to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ env.WP_SLUG }}-${{ steps.validate.outputs.tag }}.zip
+          files: dist/${{ env.WP_SLUG }}-${{ steps.validate.outputs.tag }}.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
@@ -104,5 +92,5 @@ jobs:
           SVN_PASSWORD: ${{ secrets.WP_SVN_PASS }}
         with:
           slug: ${{ env.WP_SLUG }}
-          build-dir: .release
+          build-dir: dist/${{ env.WP_SLUG }}
           generate-zip: true

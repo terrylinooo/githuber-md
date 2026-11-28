@@ -1,124 +1,173 @@
 # Markdown editor plugin for WordPress
 
-![Screenshot](./assets/images/wp-githuber-md-cover.png)
+![WP Githuber MD](./assets/images/wp-githuber-md-cover.png)
 
-An all-in-on [WordPress Markdown Plugin](https://terryl.in/en/repository/wordpress-markdown-plugin-githuber-md/) provides a variety of features such as Markdown editor, live-preview, image-paste, HTML-to-Markdown helper, and more..
+WP Githuber MD lets you write WordPress posts and pages in Markdown. It replaces the classic editor's text box with a CodeMirror 6 Markdown editor and a live preview; on the front end it adds code highlighting, math, diagrams, emoji and a table of contents. Every library is bundled with the plugin: neither the editor nor the front end loads anything from another site.
+
+![The editor with the live preview](./assets/images/screenshot-editor-2.0.png)
 
 ## How it works
 
-1. WP Githuber MD will save your Markdown content into `wp_posts`.`post_content_filtered`.
-2. Parse the Markdown to HTML, save the parsed HTML content into `wp_posts`.`post_content`.
+1. Your Markdown is saved in `wp_posts.post_content_filtered`.
+2. The Markdown is converted to HTML on save, and the HTML is saved in `wp_posts.post_content`, which is what visitors, feeds and other plugins see.
+3. On the front end one small script looks at the page and loads only the libraries it needs. Posts saved before a module was turned on get it too, without saving them again.
 
-This plugin will detect your Markdown content and decide what scripts will be loaded, to avoid loading unnecessary scripts.
-For example, if you enabled `syntax highlight`, you have to update your post again to take effects.
+## Requirements
 
-## Demo
-
-### GIF animation
-
-The demo shows you the following steps:
-
-![Screenshot](./assets/images/screenshot-1.gif)
-
-1. Convert HTML to Markdown by using `HTML to Markdown` tool.
-
-![Screenshot](./assets/images/screenshot-2.gif)
-
-2. Cut up a selection area of an image and copy it from Photoshop, then paste it to Markdown Editor.
-
-![Screenshot](./assets/images/screenshot-3.gif)
-
-3. Click "Update" button to save Markdown to `post_content_filtered` and save HTML to `post_content` (it is what you will see in result). 
-4. View the result.
-
-### Video
-
-https://youtu.be/it1noNCTXa4
-
-## Requirement
-
-* PHP version > 5.3.0
-* WordPress version > 4.0
-* Tested up to 5.5.1
+* WordPress 6.7 or later (tested up to 7.1)
+* PHP 7.4 or later
 
 ## Download
 
-| source | download | 
-| --- | --- | 
+| Source | Download |
+| --- | --- |
 | WordPress | https://wordpress.org/plugins/wp-githuber-md |
-| GitHub repository | https://github.com/terrylinooo/githuber-md/releases | 
-| PHP Composer | `composer create-project terrylinooo/githuber-md wp-githuber-md` |
+| GitHub releases | https://github.com/terrylinooo/githuber-md/releases |
 
 ## Installation
 
-1. Upload the plugin files to the `/wp-content/plugins/wp-githuber-md` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the `Plugins` screen in WordPress.
-3. Go to the `WP Githuber MD` menu in Plugins and set your Markdown options.
-
-## Suggestions
-
-The better situation to use this plugin is you just started a new blog.
-
-If you're planning to use this plugin in an existing blog, be sure to:
-
-- Turn off other Markdown plugins, because the similar plugins might do the same things when submitting your posts, may have some syntax conversion issues between Markdown and HTML.
-- My personal suggestion is to turn off `revision` and `auto-save`, there are options in setting page.
+1. Install the plugin from the Plugins screen, or upload the `wp-githuber-md` folder to `/wp-content/plugins/`.
+2. Activate it on the Plugins screen.
+3. Go to Settings > WP Githuber MD to choose the post types and modules.
 
 ## Features
 
-* All-in-one [Markdown editor](https://markdown-editor.github.io/).
-* Live preview.
-* Spell check.
-* Enable / disable Markdown for single post.
-* Support Gutenberg editor.
-* Support custom post types.
-* HTML-to-Markdown helper
-* Image copy & paste (support uploading to Imgur.com and sm.ms)
-* Syntax highlight.
-* Flow chart.
-* KaTex.
-* Sequence diagram.
-* Mermaid.
-* MathJax.
-* Emoji.
-* Github flavored Markdown task list.
-* Markdown extra...
-* Keyword suggestion tool.
+* Markdown editor (CodeMirror 6): toolbar, keyboard shortcuts, edit, split and preview modes, fullscreen, line numbers, light or dark look.
+* Live preview rendered by the server, the same as the saved post, with highlighted code, math and diagrams.
+* Paste or drop an image into the editor to upload it: to the media library or the uploads folder, or to Imgur, sm.ms or Chevereto.
+* "HTML to Markdown" tool, and a "Convert to Markdown" notice for posts written in HTML.
+* Turn Markdown on or off for a single post; works with the block editor and custom post types.
+* Optional download of remote images into your uploads folder on save.
+* Markdown Extra, GitHub-flavored task lists, HTML5 figure with caption, keyboard-key style for inline code.
+* Syntax highlighting with Prism or highlight.js, with a copy button.
+* KaTeX and MathJax math, Mermaid, flowchart and sequence diagrams.
+* Unicode emoji from `:shortcode:`.
+* Table of contents inside the post and as a widget.
+* Yoast SEO readability analysis of the Markdown.
+* A REST API (`githuber-md/v1`) behind every editor tool, checked against the user's capabilities.
+* Translations: Traditional Chinese (zh_TW) and Simplified Chinese (zh_CN).
 
-## Sceenshots
+## Screenshots
 
-|  | thumbnail | screenshot | description |
-| --- | --- | --- | --- |
-| Image copy & paste | ![Image copy & paste](https://i.imgur.com/gX4buPZ.gif) | [view](https://i.imgur.com/FObsHBG.gif) | Uplaoding images becomes much more eaiser, just copy and paste, then done. You can upload to your `upload` folder or host your images to `Imgur.com`. |
-| HTML to Markdown | ![HTML-to-Markdown helper](https://i.imgur.com/P5bOKn8.gif) |[view](https://i.imgur.com/DmLhnXM.gif) | Convert your old posts into Markdown by using HTML-to-Markdown helper that beside the Editor. |
-| Syntax Highlighing | ![Syntax Highlighing](https://i.imgur.com/sJclXdRm.png)  |[view](https://i.imgur.com/sJclXdR.gif) | Use Google `prettify.js` for the Editor's live-preview pane, and use `prism.js` for the fontend pages. You can choose your favorite theme for syntax hgihlighing. |
-| Mermaid | ![Module: Mermaid](https://i.imgur.com/6dfCQT6m.png) | [view](https://i.imgur.com/6dfCQT6.gif) | Mermaid is a Markdownish syntax for generating flowcharts, sequence diagrams, class diagrams, gantt charts and git graphs.
-| KaTex | ![Module: Katex](https://i.imgur.com/ZWUaNNOm.png) | [view](https://i.imgur.com/ZWUaNNO.gif) | KaTex is a fast, easy-to-use JavaScript library for TeX math rendering on the web. |
-| Flow Chart | ![Module: Flow Chart](https://i.imgur.com/3ZQRuwQm.png) | [view](https://i.imgur.com/3ZQRuwQ.gif) | Draws simple SVG flow chart diagrams from textual representation of the diagram. |
-| Sequence Diagram | ![Module: Sequence diagram](https://i.imgur.com/P7ymz9am.png) | [view](https://i.imgur.com/P7ymz9a.gif) | Turns Text Into Vector UML sequence diagrams. |
-| Setting Page 1 | ![Setting page 1](https://i.imgur.com/0yhHBhLm.png) | [view](https://i.imgur.com/0yhHBhL.gif) | Markdown settings. |
-| Setting page 2 | ![Setting page 2](https://i.imgur.com/Va8z7Jgm.png) | [view](https://i.imgur.com/Va8z7Jg.gif) | Modules settings. |
+| | |
+| --- | --- |
+| ![Editor](./assets/images/screenshot-editor-2.0.png) | The Markdown editor with the live preview. |
+| ![Post](./assets/images/screenshot-post-2.0.png) | A post with highlighted code, math and a diagram. |
+| ![Settings](./assets/images/screenshot-settings-2.0.png) | The settings page. |
 
-### Author
+## Upgrading from 1.x
 
-Created by [Terry L.](https://terryl.in) and contributors.
-Thanks for the [donators](https://terryl.in/thank-you/) for supporting me, and the translators such as [CoLocal](https://colocal.com/) and others for providing translation.
+Version 2.0.0 is a rewrite of the whole plugin. Posts are not changed by the upgrade. What a 1.x user will notice:
 
-### Notes
+| Area | What changed |
+| --- | --- |
+| Requirements | WordPress 6.7 and PHP 7.4 or later. On older versions the plugin shows a notice and does nothing else; published posts still display. |
+| Posts | Stored posts are not changed by the upgrade. Markdown is still stored in `post_content_filtered` and HTML in `post_content`, as before. |
+| Editor | CodeMirror 6 replaces Editor.md, with toolbar, keyboard shortcuts, edit / split / preview modes, fullscreen, image paste and drop, and the media modal. There is no setting to go back (the `editor_engine` option existed only during development). A post written in HTML shows a "Convert to Markdown" notice. |
+| Editor tools removed | Spell-check dictionaries (the browser's own spell check is used), the keyword suggestion tool, the Editor.md themes (the editor is now light or dark), the toolbar theme, the "HTML decode" option, and the date/time, HTML entities, reference-link and emoji-picker buttons. Ctrl/Cmd-K is now "link". |
+| Preview | Rendered by the server through the same code as a save, so it equals the saved post. `[toc]` is shown literally, as on the site. An embed that was never displayed shows as a link until the post has been viewed. The preview writes nothing and makes no request to another site. |
+| No CDN | Every library is bundled with the plugin. The `cdnjs` / `jsDelivr` choices are gone and stored values are ignored. Nothing is loaded from another site, in the editor or on the front end. |
+| Loading | One small script on the front end; libraries load only on pages that need them. Posts saved before a module was enabled now get it without a re-save. Archive pages render every post's blocks. The package is about half its 1.x size. |
+| Highlighting | Prism 1.30 and highlight.js 11 (new class names; a few highlight.js themes were renamed). When both are on only Prism runs, and the settings page stores it that way. The copy button sits outside the `<pre>`, so code blocks are slightly narrower on the left. |
+| Math | KaTeX 0.19; MathJax 3 from the plugin (no right-click menu). |
+| Diagrams | Mermaid 12 (new default look, wider nodes). Mermaid no longer breaks when Prism is on. A diagram with an error keeps its source text instead of an error image, and does not stop the other diagrams. flowchart.js and sequence diagrams updated. |
+| Emoji | `:shortcode:` becomes a Unicode character in `span.githuber-md-emoji` (custom CSS for `.post .emoji` must be changed), only in post content. Names without a Unicode emoji (such as `:octocat:`) stay as text. |
+| Table of contents | Works on block themes, where it lists the article's headings with ids from `toc-0`; ids on classic themes are unchanged. TOC links always point at the heading's final id. The widget still shows on single posts only. |
+| Links in new tab | Works on block themes and adds `rel="noopener"`. |
+| Settings | New page (Settings > WP Githuber MD). Stored options are read unchanged; removed options are dropped on the next save. The post type list shows only types with an admin screen. The About tab is shorter. |
+| Tools and permissions | The per-post switch, HTML to Markdown and image paste use the REST API (`githuber-md/v1`) and follow capabilities (`edit_post`, `publish_posts`, `upload_files`) instead of role names. HTML to Markdown no longer deletes double quotes. Image paste accepts PNG, JPEG, GIF and WebP, checks the real file content and the upload size limit, and sends Imgur, sm.ms and Chevereto uploads through the WordPress HTTP API with certificate checks. |
+| Switching a post to the rich editor | Saving it from the rich editor now replaces the Markdown source (older revisions keep it). With "rich editor by default", posts that are already Markdown keep opening in the Markdown editor, and posts that are not Markdown yet are saved as HTML. |
+| Remote image fetch | Uses the WordPress HTTP API, refuses private and local addresses (also as redirect targets), accepts PNG, JPEG, GIF and WebP only, and leaves the URL alone when a download fails. |
+| Removed | Comment Markdown code (it never worked), debug mode, XML-RPC code (it never ran), and all admin-ajax endpoints. |
+| Admin | The plugin no longer adds a stylesheet to every admin screen. The revisions screen labels the Markdown field "Markdown content". |
+| Translations | Traditional Chinese (zh_TW) and Simplified Chinese (zh_CN) cover every string, the editor included. |
+| Developers | The global functions `githuber_get_current_post_id()`, `githuber_get_current_post_type()`, `githuber_current_user_can()` and `githuber_load_view()` are deprecated: they still exist and log a deprecation notice, and go in a later major version. `githuber_get_option()` stays. New filters: `githuber_md_supported_post_types`, `githuber_md_content_selector`, `githuber_md_preview_max_bytes`, `githuber_md_html_max_bytes`; the misspelt `githuber_md_suppot_post_types` still works. |
+| Uninstall | With "Clear all settings" on, uninstalling also removes the MathJax post meta. On multisite it cleans the site it runs on only. |
 
-- [Changelog](https://github.com/terrylinooo/githuber-md/wiki/Changelog) 
-- [Translations](https://github.com/terrylinooo/githuber-md/wiki/Translations)
-- [Known issues](https://github.com/terrylinooo/githuber-md/wiki/Known-Issues)
+## FAQ
 
-### Development
+**What does uninstalling remove?** Only with "Clear all settings" turned on (Preferences tab) are the plugin's options and post meta deleted. Post content, including the Markdown, is never deleted. On a multisite network, uninstalling cleans the site it runs on only; the other sites keep their options and post meta.
+
+**I switched a post to the rich editor. What happens to its Markdown?** When you save the post from the rich editor, its HTML replaces the Markdown source. The revisions saved before still hold the Markdown and can be restored.
+
+## Author
+
+Created by [Terry L.](https://terryl.in) and contributors. Thanks to the [donators](https://terryl.in/thank-you/) for supporting me, and to the translators such as [CoLocal](https://colocal.com/) and others.
+
+## Development
+
+Only Docker and Make are needed on the host; PHP, Composer and Node run in containers.
 
 ```
-make up
-make wp.init-dev-site
+make setup     # build images, start containers, install dependencies and WordPress
 ```
-Then, you can visit http://localhost:8000 to view the development site.
-Log in to the admin dashboard with username: admin and password: admin.
 
-### License
+Visit http://localhost:8000 and log in with `admin` / `admin`. Set `WP_PORT=8080` to use another port. Run `make help` for every target.
+
+| Command | What it does |
+|---|---|
+| `make assets` | Build the front end into `build/` with Vite (`make assets.watch` rebuilds on change) |
+| `make lint` | WordPress Coding Standards (PHPCS with WPCS and PHPCompatibilityWP for PHP 7.4+) and ESLint (`@wordpress/eslint-plugin`) |
+| `make lint.php74` | `php -l` on every PHP file of the release zip in `php:7.4-cli` |
+| `make test.php` | PHPUnit: golden snapshots and integration tests |
+| `make compat.install` / `make test.php.matrix` | PHPUnit on PHP 7.4: against the WordPress 7.1 test libraries (no skips) and against WordPress 6.7, the minimum (`tests/compat/`; `make test.php74 COMPAT_WP=wp67` runs one leg) |
+| `make test.js` | Vitest unit tests (builds first) |
+| `make test.e2e` | Playwright end-to-end tests: everything on the block theme, then the front-end specs on the classic fixture theme `tests/e2e/fixtures/themes/githuber-classic` |
+| `make test.e2e.min` | The same suite on WordPress 6.7, in a throwaway Compose project |
+| `make i18n` / `make i18n.check` | Rebuild the POT and the editor's JSON translations / check that they are up to date |
+| `make dist` | Build `dist/wp-githuber-md-<version>.zip` (the release workflow uses the same script) and check its contents |
+| `make test.dist` | Install that zip on a clean WordPress in a throwaway Compose project and run the `@dist` smoke test |
+| `make test.multisite` | Install the zip network-wide on a throwaway multisite at http://localhost (port 80) and run the `@multisite` smoke test |
+| `make wp.profile PROFILE=defaults` | Apply a settings profile from `tests/golden/profiles.php` |
+
+**Code layout.** PHP lives in `src/` under the `Githuber` namespace with WordPress file
+names (`Githuber\Post\Save_Handler` is `src/post/class-save-handler.php`; see
+`src/class-autoloader.php`): `markdown/` converts Markdown to HTML, `post/` holds the save,
+edit and revision hooks, `rest/` the REST API, `uploads/` the image upload backends,
+`admin/` the wp-admin wiring, settings page and meta boxes, `frontend/` the front-end output,
+`views/` the templates. `src/deprecated.php` keeps four 1.x global functions as deprecated
+shims. `docs/architecture.md` is the design.
+
+**Front end.** `resources/js` is the source: `frontend/index.js` is the only script the
+plugin puts on a page (a script module of a few kilobytes); it reads its configuration,
+finds what the page needs and imports the feature chunks (`features/*.js`: Prism or
+highlight.js, copy buttons, link target, KaTeX, MathJax 3, Mermaid, flowchart, sequence
+diagrams, emoji, table of contents) on demand. `editor/` is the CodeMirror 6 editor and
+`admin/settings.js` the settings page. No jQuery.
+Every library comes from `node_modules` and is bundled by Vite into `build/` (not in Git;
+`make dist` and the release workflow build it). `build/entries.php` tells PHP the hashed
+entry files. No file is loaded from another host.
+
+**Golden snapshots.** `tests/golden/fixtures/*.md` are saved under every profile in
+`tests/golden/profiles.php`; what lands in the database, what the editor gets back and
+what visitors see are compared with `tests/golden/expected/`. They are the compatibility
+contract for existing posts. Update them with `make test.golden.update` only when an output
+change is intended, and review the diff.
+
+**Updating snapshots.** Each kind of snapshot has its own way to be rewritten; run it only
+for an intended output change and review the diff before keeping it.
+
+| Snapshot | Where | How to rewrite |
+|---|---|---|
+| Golden save, display and assets output | `tests/golden/expected/` | `make test.golden.update` (deletes the folder, then reruns `--group golden` with `GOLDEN_UPDATE=1`) |
+| Inline front-end CSS (`md-style`) per profile | `tests/php/fixtures/md-style/*.css` | `docker compose run --rm php env GOLDEN_UPDATE=1 vendor/bin/phpunit --filter Test_Frontend_Style` (`make test.golden.update` does not touch these) |
+| Recorded HTTP responses (oEmbed) | `tests/php/fixtures/http/` | Fetch the URL again by hand and replace the file. The PHPUnit suite never goes online: any HTTP request without a recorded response fails the test. |
+| E2E screenshots (one per feature block and theme, plus the whole post) | `tests/e2e/__screenshots__/` | `make test.e2e.update` (both themes) |
+
+**Probe scripts.** `tests/php/fixtures/probes/` holds scripts that tests run in a new PHP
+process, for what cannot happen inside PHPUnit: the requirement notices are decided while
+the plugin's main file is included (`admin-notices.php`, used by `test-requirements.php`), and
+`uninstall.php` needs the constant `WP_UNINSTALL_PLUGIN`, which would stay defined for the rest
+of the run (`uninstall.php`, used by `test-uninstall.php`). They read the PHPUnit test
+database, roll back anything they write and print their result as a last line
+`GITHUBER_PROBE <JSON>`. To debug one, run it by hand while the test database exists, for
+example `docker compose run --rm php php tests/php/fixtures/probes/admin-notices.php '{}' control`.
+
+**Translations.** `languages/` holds the POT, the `zh_TW` and `zh_CN` catalogues and the
+editor's JSON files. After changing strings: `make i18n`, translate the new entries,
+compile the `.mo` files (`msgfmt`), `make i18n` again; `tests/js/translations.test.js`
+checks that every entry is translated.
+
+## License
 
 GPLv3 or later

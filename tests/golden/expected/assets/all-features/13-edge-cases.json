@@ -1,0 +1,14 @@
+{
+    "scripts": [],
+    "styles": {
+        "wp-emoji-styles": false,
+        "wp-block-library": "/wp-includes/css/dist/block-library/common.min.css",
+        "classic-theme-styles": "/wp-includes/css/classic-themes.min.css",
+        "wp-block-styles-placeholder": false,
+        "wp-global-styles-placeholder": false,
+        "md-style": false
+    },
+    "modules": {
+        "@githuber-md/frontend": "{plugin_url}/build/js/frontend-HASH.js"
+    }
+}

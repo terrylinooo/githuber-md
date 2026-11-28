@@ -1,0 +1,8 @@
+/*
+ * Applied while Playwright takes screenshots: the admin bar of the logged-in
+ * test user is fixed to the top of the window and can cover the element, or
+ * show a menu where the mouse happens to be.
+ */
+#wpadminbar {
+	display: none !important;
+}

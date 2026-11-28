@@ -1,34 +1,149 @@
-version: '3.8'
+# Local development environment for WP Githuber MD.
+#
+# Always-on services:  db, wordpress
+# On-demand tools:     cli (WP-CLI), php (Composer / PHPCS / PHPUnit),
+#                      node (Vite / Vitest / ESLint), playwright (E2E)
+#
+# Use the Makefile targets instead of calling these directly; run `make help`.
+
+name: githuber-md
+
+x-plugin-volume: &plugin-volume .:/var/www/html/wp-content/plugins/wp-githuber-md
+# Classic theme used by the front-end E2E specs (tests/e2e/fixtures/themes).
+x-theme-volume: &theme-volume ./tests/e2e/fixtures/themes/githuber-classic:/var/www/html/wp-content/themes/githuber-classic:ro
+
+x-wp-db-env: &wp-db-env
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wp_user
+  WORDPRESS_DB_PASSWORD: wp_pass
 
 services:
-  wordpress:
-    build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - .:/var/www/html/wp-content/plugins/wp-githuber-md
-      - ./vendor:/var/www/html/wp-content/plugins/wp-githuber-md/vendor
-    depends_on:
-      - db
-    environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: wordpress
-      WORDPRESS_DB_USER: wp_user
-      WORDPRESS_DB_PASSWORD: wp_pass
-    command: >
-      sh -c "php -S 0.0.0.0:8000 -t /var/www/html"
-
   db:
-    image: mysql:8
-    restart: always
+    image: mariadb:11.4
+    restart: unless-stopped
     environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wp_user
-      MYSQL_PASSWORD: wp_pass
-      MYSQL_ROOT_PASSWORD: root_pass
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp_user
+      MARIADB_PASSWORD: wp_pass
+      MARIADB_ROOT_PASSWORD: root_pass
     volumes:
       - db_data:/var/lib/mysql
+      - ./docker/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WP_PORT:-8000}:80"
+    environment:
+      <<: *wp-db-env
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'SCRIPT_DEBUG', true );
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    volumes:
+      - wp_data:/var/www/html
+      - *plugin-volume
+      - *theme-volume
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *wp-db-env
+      WP_PORT: ${WP_PORT:-8000}
+    volumes:
+      - wp_data:/var/www/html
+      - *plugin-volume
+      - *theme-volume
+
+  php:
+    build:
+      context: docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: githuber-md-php
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WP_TESTS_DB_HOST: db
+      WP_TESTS_DB_NAME: wordpress_test
+      WP_TESTS_DB_USER: wp_user
+      WP_TESTS_DB_PASSWORD: wp_pass
+    volumes:
+      - .:/app
+      - composer_cache:/home/dev/.composer/cache
+
+  # PHPUnit on the minimum PHP (docs/architecture.md P5 item 7): PHP 7.4 with
+  # a tests-only Composer manifest, tests/compat/wp71 (WordPress 7.1, the
+  # test libraries of the main manifest) or tests/compat/wp67 (WordPress 6.7,
+  # the minimum), chosen by COMPAT_WP. Its vendor folder is mounted over the
+  # dev one for this container only.
+  php74:
+    build:
+      context: docker/php74
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: githuber-md-php:7.4
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WP_TESTS_DB_HOST: db
+      WP_TESTS_DB_NAME: wordpress_test
+      WP_TESTS_DB_USER: wp_user
+      WP_TESTS_DB_PASSWORD: wp_pass
+      GITHUBER_COMPAT: "1"
+    volumes:
+      - .:/app
+      - ./tests/compat/${COMPAT_WP:-wp71}/vendor:/app/vendor
+
+  node:
+    image: node:22-bookworm-slim
+    profiles: ["tools"]
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    environment:
+      npm_config_cache: /tmp/.npm
+    volumes:
+      - .:/app
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    profiles: ["tools"]
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    # Host networking so the browser reaches WordPress at the same
+    # http://localhost:<port> URL that WordPress uses for its siteurl.
+    network_mode: host
+    ipc: host
+    environment:
+      HOME: /tmp
+      WP_BASE_URL: http://localhost:${WP_PORT:-8000}
+    volumes:
+      - .:/app
 
 volumes:
   db_data:
-
+  wp_data:
+  composer_cache:

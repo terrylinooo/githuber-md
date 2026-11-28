@@ -1,25 +1,79 @@
 <?xml version="1.0"?>
-<ruleset name="WordPress Coding Standards for Plugins">
-	<description>Generally-applicable sniffs for WordPress plugins</description>
+<ruleset name="WP Githuber MD">
+	<description>WordPress Coding Standards for WP Githuber MD.</description>
 
-	<rule ref="WordPress-Core">
-		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar" />
-		<exclude name="Squiz.Commenting.FunctionComment.ParamCommentFullStop" />
-		<exclude name="Squiz.Commenting.FileComment.MissingPackageTag" />
-		<exclude name="WordPress.Files.FileName.InvalidClassFileName" />
-		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase" />
-		<exclude name="Squiz.Commenting.FileComment.Missing" />
-	</rule>
-	<rule ref="WordPress-Docs" />
+	<!-- Linted paths. -->
+	<file>src</file>
+	<file>githuber-md.php</file>
+	<file>uninstall.php</file>
+	<file>tests</file>
+	<file>bin</file>
 
-	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
-	<rule ref="Generic.WhiteSpace.ScopeIndent">
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>tests/golden/expected/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="minimum_wp_version" value="6.7"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
 		<properties>
-		    <property name="indent" value="4" />
-			<property name="exact" value="true" />
-			<property name="tabIndent" value="true" />
+			<property name="text_domain" type="array">
+				<element value="wp-githuber-md"/>
+			</property>
 		</properties>
 	</rule>
-</ruleset>
 
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="githuber"/>
+				<element value="Githuber"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		Parsedown's API dictates camelCase names (inlineFigure(),
+		$this->InlineTypes, $this->inlineMarkerList) in the parsers.
+	-->
+	<rule ref="WordPress.NamingConventions.ValidFunctionName">
+		<exclude-pattern>src/markdown/class-parser*.php</exclude-pattern>
+		<exclude-pattern>src/markdown/trait-parser-extensions.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidVariableName">
+		<exclude-pattern>src/markdown/class-parser*.php</exclude-pattern>
+		<exclude-pattern>src/markdown/trait-parser-extensions.php</exclude-pattern>
+	</rule>
+
+	<!-- Test files: PHPUnit discovers test-*.php, and test classes are not prefixed. -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>tests/php/*/test-*.php</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Tests fire core hooks (the_content, wp_enqueue_scripts, ...) on purpose. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Tests read rows directly to see what is stored, bypassing every filter. -->
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<!-- The WordPress test config defines core constants by design. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound">
+		<exclude-pattern>tests/wp-tests-config.php</exclude-pattern>
+	</rule>
+</ruleset>

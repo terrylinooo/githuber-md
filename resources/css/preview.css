@@ -1,0 +1,142 @@
+/**
+ * Editor preview pane (docs/architecture.md 6.3, 7.6).
+ */
+
+.githuber-md-preview {
+	font-size: 15px;
+	line-height: 1.7;
+	word-wrap: break-word;
+}
+
+/*
+ * The preview shows the post as a light page in both editor themes: code
+ * themes, math and diagrams are drawn for a light background.
+ */
+.githuber-md-editor .githuber-md-preview {
+	background: #fff;
+	color: #1d2327;
+}
+
+.githuber-md-preview[aria-busy="true"] {
+	opacity: 0.85;
+}
+
+/*
+ * Headings: wp-admin styles `#poststuff h2` as a small box title; the id
+ * in the selector wins over that rule.
+ */
+#wp-content-editor-container .githuber-md-preview h1,
+#wp-content-editor-container .githuber-md-preview h2,
+#wp-content-editor-container .githuber-md-preview h3,
+#wp-content-editor-container .githuber-md-preview h4,
+#wp-content-editor-container .githuber-md-preview h5,
+#wp-content-editor-container .githuber-md-preview h6 {
+	margin: 1.2em 0 0.6em;
+	padding: 0;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+#wp-content-editor-container .githuber-md-preview h1 {
+	font-size: 1.9em;
+}
+
+#wp-content-editor-container .githuber-md-preview h2 {
+	font-size: 1.5em;
+}
+
+#wp-content-editor-container .githuber-md-preview h3 {
+	font-size: 1.25em;
+}
+
+#wp-content-editor-container .githuber-md-preview h4 {
+	font-size: 1.1em;
+}
+
+#wp-content-editor-container .githuber-md-preview h5,
+#wp-content-editor-container .githuber-md-preview h6 {
+	font-size: 1em;
+}
+
+.githuber-md-preview > :first-child {
+	margin-top: 0;
+}
+
+/* Drawn math and diagrams have no code background. */
+.githuber-md-preview code.katex-container,
+.githuber-md-preview code.mermaid,
+.githuber-md-preview code.flowchart,
+.githuber-md-preview code.sequence-diagram,
+.githuber-md-preview code.language-mathjax {
+	background: transparent;
+}
+
+/* The copy button of the code blocks (the front end styles it inline). */
+.githuber-md-preview .copy-button {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	padding: 2px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	background: #fff;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.githuber-md-preview img {
+	max-width: 100%;
+	height: auto;
+}
+
+.githuber-md-preview pre {
+	overflow: auto;
+	padding: 10px 12px;
+	background: #f6f7f7;
+}
+
+.githuber-md-preview table {
+	border-collapse: collapse;
+}
+
+.githuber-md-preview th,
+.githuber-md-preview td {
+	padding: 4px 8px;
+	border: 1px solid #dcdcde;
+}
+
+.githuber-md-preview blockquote {
+	margin-left: 0;
+	padding-left: 12px;
+	border-left: 4px solid #dcdcde;
+	color: #50575e;
+}
+
+/*
+ * A math or diagram block that could not be drawn keeps its source; in the
+ * editor it is marked so the author sees it (on the front end it has no
+ * style, carry-over N2 of P2b).
+ */
+.githuber-md-preview .githuber-md-error,
+.githuber-md-preview code.githuber-md-error {
+	display: block;
+	position: relative;
+	padding: 1.5em 0.6em 0.5em;
+	outline: 2px solid #d63638;
+	outline-offset: 2px;
+	background: #fcf0f1;
+	color: #8a2424;
+	text-align: left;
+	white-space: pre-wrap;
+}
+
+/* The label sits in the top padding, right above the source. */
+.githuber-md-preview .githuber-md-error::before {
+	content: "\26A0";
+	position: absolute;
+	top: 0.2em;
+	left: 0.6em;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.2;
+}

@@ -1,7 +1,24 @@
-phpunit
-phpunit.xml.dist
-.phpcs.xml.dist
-tests
-bin
+# Dependencies
+/vendor/
+/tests/compat/*/vendor/
+/node_modules/
+
+# Test output
+/test-results/
+/playwright-report/
+/.phpunit.result.cache
+
+# Local overrides
+/phpunit.xml
+/.env
+
+# Editors
 .vscode
-vendor/
+.idea
+.DS_Store
+
+# Vite output (make assets); shipped in the release, not in Git
+/build/
+
+# Release zip and its staging copy (make dist)
+/dist/

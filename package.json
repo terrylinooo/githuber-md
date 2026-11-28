@@ -1,0 +1,61 @@
+{
+	"name": "wp-githuber-md",
+	"version": "2.0.0",
+	"private": true,
+	"description": "Front-end build and development tooling for WP Githuber MD.",
+	"license": "GPL-3.0-or-later",
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "vite build && GITHUBER_BUILD=editor vite build && GITHUBER_BUILD=settings vite build",
+		"build:watch": "vite build --watch & GITHUBER_BUILD=editor vite build --watch & GITHUBER_BUILD=settings vite build --watch & wait",
+		"lint:js": "eslint .",
+		"test:js": "vitest run",
+		"test:js:watch": "vitest",
+		"test:e2e": "playwright test",
+		"test:e2e:update": "playwright test --update-snapshots"
+	},
+	"dependencies": {
+		"@codemirror/autocomplete": "6.20.4",
+		"@codemirror/commands": "6.11.2",
+		"@codemirror/lang-markdown": "6.5.2",
+		"@codemirror/language": "6.13.1",
+		"@codemirror/language-data": "6.5.2",
+		"@codemirror/search": "6.7.3",
+		"@codemirror/state": "6.7.6",
+		"@codemirror/theme-one-dark": "6.1.3",
+		"@codemirror/view": "6.44.2",
+		"@lezer/highlight": "1.2.5",
+		"@rokt33r/js-sequence-diagrams": "2.0.6-2",
+		"flowchart.js": "1.18.1",
+		"gemoji": "8.1.0",
+		"highlight.js": "11.12.0",
+		"katex": "0.19.1",
+		"mathjax-full": "3.2.2",
+		"mermaid": "12.3.0",
+		"prismjs": "1.30.0",
+		"raphael": "2.3.0",
+		"underscore": "1.13.8"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
+		"@playwright/test": "1.65.1",
+		"@wordpress/eslint-plugin": "^28.2.0",
+		"@wordpress/prettier-config": "^5.2.0",
+		"eslint": "^9.39.5",
+		"gettext-parser": "10.0.0",
+		"globals": "^17.14.0",
+		"jsdom": "^31.0.1",
+		"prettier": "npm:wp-prettier@^3.9.6",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2"
+	},
+	"overrides": {
+		"@rokt33r/js-sequence-diagrams": {
+			"raphael": "2.3.0",
+			"underscore": "1.13.8"
+		}
+	}
+}

@@ -1,0 +1,110 @@
+/**
+ * Settings page (docs/architecture.md P4a). Rules carried over from the 1.x
+ * admin stylesheet, scoped to the page.
+ */
+
+.githuber-md-settings .githuber-md-info-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 10px;
+}
+
+.githuber-md-settings .githuber-md-info-bar .version-info {
+	font-size: 12px;
+}
+
+.githuber-md-settings .githuber-md-info-bar .version-info a {
+	margin-right: 10px;
+	padding: 3px 5px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	background-color: #f6f7f7;
+	text-decoration: none;
+}
+
+.githuber-md-settings .githuber-md-tab {
+	padding: 10px 20px 20px;
+}
+
+.githuber-md-settings .githuber-md-tab[hidden] {
+	display: none;
+}
+
+.githuber-md-settings .githuber-md-section {
+	margin-top: 20px;
+}
+
+.githuber-md-settings .g-section-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #c3c4c7;
+	font-size: 1.2rem;
+}
+
+.githuber-md-settings .githuber-md-section-desc {
+	margin-top: 8px;
+}
+
+.githuber-md-settings .githuber-md-row[hidden] {
+	display: none;
+}
+
+.githuber-md-settings pre.setting-example {
+	margin: 0;
+	padding: 10px;
+	border-radius: 3px;
+	background-color: #fff;
+	white-space: pre-wrap;
+}
+
+/* The yes/no switch. */
+.githuber-md-settings .wpmd {
+	display: inline-block;
+}
+
+.githuber-md-settings .wpmd input[type="checkbox"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+}
+
+.githuber-md-settings .wpmd label {
+	display: inline-block;
+	position: relative;
+	width: 44px;
+	height: 22px;
+	border-radius: 22px;
+	background: #8c8f94;
+	cursor: pointer;
+}
+
+.githuber-md-settings .wpmd label::after {
+	content: "";
+	position: absolute;
+	top: 1px;
+	left: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 11px;
+	background: #fff;
+	transition: 0.3s;
+}
+
+.githuber-md-settings .wpmd input:checked + label {
+	background: #2271b1;
+}
+
+.githuber-md-settings .wpmd input:checked + label::after {
+	left: calc(100% - 2px);
+	transform: translateX(-100%);
+}
+
+.githuber-md-settings .wpmd input:focus-visible + label {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
