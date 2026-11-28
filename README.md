@@ -1,5 +1,7 @@
 # Githuber MD: Markdown editor for WordPress
 
+[English](./README.md) · [繁體中文](./docs/readme/README.zh-tw.md) · [简体中文](./docs/readme/README.zh-cn.md) · [日本語](./docs/readme/README.ja.md) · [한국어](./docs/readme/README.ko.md) · [Français](./docs/readme/README.fr.md) · [Deutsch](./docs/readme/README.de.md) · [Español](./docs/readme/README.es.md) · [Português](./docs/readme/README.pt.md) · [Italiano](./docs/readme/README.it.md) · [Русский](./docs/readme/README.ru.md) · [Türkçe](./docs/readme/README.tr.md) · [Tiếng Việt](./docs/readme/README.vi.md) · [Bahasa Indonesia](./docs/readme/README.id.md) · [العربية](./docs/readme/README.ar.md)
+
 ![Githuber MD](./assets/images/readme/cover.png)
 
 Githuber MD lets you write WordPress posts and pages in Markdown. It replaces the classic editor's text box with a Markdown editor (CodeMirror 6) and a live preview. On your site it adds code highlighting, math, diagrams, emoji and a table of contents.
@@ -118,17 +120,17 @@ Version 2.0.0 is a rewrite of the whole plugin. Posts are not changed by the upg
 | Admin | The plugin no longer adds a stylesheet to every admin screen. The revisions screen labels the Markdown field "Markdown content". |
 | Translations | Traditional Chinese (zh_TW) and Simplified Chinese (zh_CN) cover every string, the editor included. |
 | Developers | The global functions `githuber_get_current_post_id()`, `githuber_get_current_post_type()`, `githuber_current_user_can()` and `githuber_load_view()` are deprecated: they still exist and log a deprecation notice, and go in a later major version. `githuber_get_option()` stays. New filters: `githuber_md_supported_post_types`, `githuber_md_content_selector`, `githuber_md_preview_max_bytes`, `githuber_md_html_max_bytes`; the misspelt `githuber_md_suppot_post_types` still works. |
-| Uninstall | With "Clear all settings" on, uninstalling also removes the MathJax post meta. On multisite it cleans the site it runs on only. |
+| Uninstall | With "Clear all Settings" on, uninstalling also removes the MathJax post meta. On multisite it cleans the site it runs on only. |
 
 ## FAQ
 
-**What does uninstalling remove?** Only with "Clear all settings" turned on (Preferences tab) are the plugin's options and post meta deleted. Post content, including the Markdown, is never deleted. On a multisite network, uninstalling cleans the site it runs on only; the other sites keep their options and post meta.
+**What does uninstalling remove?** Only with "Clear all Settings" turned on (General tab) are the plugin's options and post meta deleted. Post content, including the Markdown, is never deleted. On a multisite network, uninstalling cleans the site it runs on only; the other sites keep their options and post meta.
 
 **I switched a post to the rich editor. What happens to its Markdown?** When you save the post from the rich editor, its HTML replaces the Markdown source. The revisions saved before still hold the Markdown and can be restored.
 
 ## Author
 
-[Terry L.](https://terryl.in)
+[Terry L.](https://terryl.in) · [Blog](https://terryl.in/en/blog)
 
 ## Development
 
