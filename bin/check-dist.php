@@ -91,7 +91,7 @@ foreach ( $githuber_paths as $githuber_path ) {
 		}
 	}
 
-	if ( preg_match( '#^assets/images/(screenshot-|wp-githuber-md-cover)#', $githuber_path ) ) {
+	if ( 0 === strpos( $githuber_path, 'assets/images/readme/' ) ) {
 		$githuber_errors[] = "README image in the zip: {$githuber_path}";
 	}
 

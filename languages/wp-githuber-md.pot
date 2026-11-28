@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T12:35:19+00:00\n"
+"POT-Creation-Date: 2026-11-28T16:01:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-githuber-md\n"
@@ -42,20 +42,20 @@ msgstr ""
 #: src/admin/class-admin-page.php:140
 #: src/admin/class-admin-page.php:141
 #: src/admin/class-admin-page.php:255
-#: resources/js/admin/App.jsx:222
+#: resources/js/admin/App.jsx:208
 msgid "Githuber MD"
 msgstr ""
 
 #: src/admin/class-admin-page.php:149
-#: resources/js/admin/App.jsx:216
+#: resources/js/admin/App.jsx:202
 msgid "Dashboard"
 msgstr ""
 
 #: src/admin/class-admin-page.php:150
 #: src/admin/class-admin-page.php:330
-#: resources/js/admin/App.jsx:217
-#: resources/js/admin/components/ModuleCard.jsx:82
-#: resources/js/admin/components/ModuleCard.jsx:84
+#: resources/js/admin/App.jsx:203
+#: resources/js/admin/components/ModuleCard.jsx:77
+#: resources/js/admin/components/ModuleCard.jsx:79
 msgid "Settings"
 msgstr ""
 
@@ -691,32 +691,32 @@ msgstr ""
 msgid "Convert"
 msgstr ""
 
-#: resources/js/admin/App.jsx:192
+#: resources/js/admin/App.jsx:178
 msgid "Settings saved."
 msgstr ""
 
-#: resources/js/admin/App.jsx:197
+#: resources/js/admin/App.jsx:183
 msgid "The settings could not be saved."
 msgstr ""
 
-#: resources/js/admin/App.jsx:261
+#: resources/js/admin/App.jsx:245
 msgid "Delete all settings on uninstall?"
 msgstr ""
 
-#: resources/js/admin/App.jsx:265
+#: resources/js/admin/App.jsx:249
 msgid "Cancel"
 msgstr ""
 
-#: resources/js/admin/App.jsx:275
+#: resources/js/admin/App.jsx:259
 msgid "Turn on"
 msgstr ""
 
-#: resources/js/admin/App.jsx:280
+#: resources/js/admin/App.jsx:264
 msgid "When the plugin is uninstalled, its options and post meta will be deleted. Post content, including the Markdown, is kept."
 msgstr ""
 
 #: resources/js/admin/components/AdminShell.jsx:99
-#: resources/js/admin/pages/Settings.jsx:44
+#: resources/js/admin/pages/Settings.jsx:43
 msgid "Version"
 msgstr ""
 
@@ -833,54 +833,28 @@ msgid "Output"
 msgstr ""
 
 #: resources/js/admin/data/tabs.js:177
-#: resources/js/admin/pages/Settings.jsx:40
+#: resources/js/admin/pages/Settings.jsx:39
 msgid "About"
 msgstr ""
 
-#: resources/js/admin/pages/Dashboard.jsx:37
+#: resources/js/admin/pages/Dashboard.jsx:32
 msgid "Turn features on or off, then save. Each card shows what the feature affects: the front end, the editor, the saved HTML, or a tool."
 msgstr ""
 
-#: resources/js/admin/pages/Settings.jsx:48
+#: resources/js/admin/pages/Settings.jsx:47
 msgid "GitHub Repository"
 msgstr ""
 
-#: resources/js/admin/pages/Settings.jsx:61
+#: resources/js/admin/pages/Settings.jsx:60
 msgid "Report an issue"
 msgstr ""
 
-#: resources/js/admin/pages/Settings.jsx:120
+#: resources/js/admin/pages/Settings.jsx:116
 msgid "The per-post Markdown switch is off: without it, authors cannot move a post to the Markdown editor."
 msgstr ""
 
-#: resources/js/admin/pages/Settings.jsx:133
+#: resources/js/admin/pages/Settings.jsx:127
 msgid "The selected service is not set up completely, so images are uploaded to the media library."
-msgstr ""
-
-#. translators: %s: name of the syntax highlighter that was switched off
-#: resources/js/admin/utils/notes.js:15
-#, js-format
-msgid "Only one highlighter runs. %s was switched off."
-msgstr ""
-
-#: resources/js/admin/utils/notes.js:30
-msgid "The button appears on highlighted code blocks that name a language."
-msgstr ""
-
-#: resources/js/admin/utils/notes.js:34
-msgid "Syntax: `$$ … $$` inline and ```katex blocks. KaTeX and MathJax can both be on."
-msgstr ""
-
-#: resources/js/admin/utils/notes.js:38
-msgid "Syntax: `$ … $` inline and ```mathjax blocks. KaTeX and MathJax can both be on."
-msgstr ""
-
-#: resources/js/admin/utils/notes.js:42
-msgid "While this is on, autosave is off on the Markdown editor for authors, editors and administrators."
-msgstr ""
-
-#: resources/js/admin/utils/notes.js:46
-msgid "HTML to Markdown also turns autosave off while it is on."
 msgstr ""
 
 #: resources/js/editor/create-editor.js:61
@@ -917,114 +891,114 @@ msgstr ""
 msgid "Switching the editor reloads the page. Unsaved changes will be lost. Once the post is saved from the rich editor, its HTML replaces the Markdown source; earlier revisions keep it. Continue?"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:43
-#: resources/js/editor/toolbar.js:194
+#: resources/js/editor/toolbar.js:42
+#: resources/js/editor/toolbar.js:193
 msgid "Undo"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:49
-#: resources/js/editor/toolbar.js:195
+#: resources/js/editor/toolbar.js:48
+#: resources/js/editor/toolbar.js:194
 msgid "Redo"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:56
-#: resources/js/editor/toolbar.js:196
+#: resources/js/editor/toolbar.js:55
+#: resources/js/editor/toolbar.js:195
 msgid "Bold"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:62
-#: resources/js/editor/toolbar.js:197
+#: resources/js/editor/toolbar.js:61
+#: resources/js/editor/toolbar.js:196
 msgid "Italic"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:68
-#: resources/js/editor/toolbar.js:198
+#: resources/js/editor/toolbar.js:67
+#: resources/js/editor/toolbar.js:197
 msgid "Strikethrough"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:74
-#: resources/js/editor/toolbar.js:199
+#: resources/js/editor/toolbar.js:73
+#: resources/js/editor/toolbar.js:198
 msgid "Quote"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:80
-#: resources/js/editor/toolbar.js:200
+#: resources/js/editor/toolbar.js:79
+#: resources/js/editor/toolbar.js:199
 msgid "Heading"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:91
-#: resources/js/editor/toolbar.js:201
+#: resources/js/editor/toolbar.js:90
+#: resources/js/editor/toolbar.js:200
 msgid "Bulleted list"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:97
-#: resources/js/editor/toolbar.js:202
+#: resources/js/editor/toolbar.js:96
+#: resources/js/editor/toolbar.js:201
 msgid "Numbered list"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:103
+#: resources/js/editor/toolbar.js:102
 msgid "Horizontal rule"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:110
-#: resources/js/editor/toolbar.js:203
+#: resources/js/editor/toolbar.js:109
+#: resources/js/editor/toolbar.js:202
 msgid "Link"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:116
-#: resources/js/editor/toolbar.js:204
+#: resources/js/editor/toolbar.js:115
+#: resources/js/editor/toolbar.js:203
 msgid "Image"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:122
-#: resources/js/editor/toolbar.js:205
+#: resources/js/editor/toolbar.js:121
+#: resources/js/editor/toolbar.js:204
 msgid "Inline code"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:128
-#: resources/js/editor/toolbar.js:206
+#: resources/js/editor/toolbar.js:127
+#: resources/js/editor/toolbar.js:205
 msgid "Code block"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:134
+#: resources/js/editor/toolbar.js:133
 msgid "Table"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:140
+#: resources/js/editor/toolbar.js:139
 msgid "Read more"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:146
+#: resources/js/editor/toolbar.js:145
 msgid "Page break"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:153
+#: resources/js/editor/toolbar.js:152
 msgid "Edit only"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:160
-#: resources/js/editor/toolbar.js:207
+#: resources/js/editor/toolbar.js:159
+#: resources/js/editor/toolbar.js:206
 msgid "Split"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:167
-#: resources/js/editor/toolbar.js:208
+#: resources/js/editor/toolbar.js:166
+#: resources/js/editor/toolbar.js:207
 msgid "Preview only"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:174
-#: resources/js/editor/toolbar.js:209
+#: resources/js/editor/toolbar.js:173
+#: resources/js/editor/toolbar.js:208
 msgid "Fullscreen"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:180
+#: resources/js/editor/toolbar.js:179
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:210
+#: resources/js/editor/toolbar.js:209
 msgid "Save"
 msgstr ""
 
-#: resources/js/editor/toolbar.js:211
+#: resources/js/editor/toolbar.js:210
 msgid "Search"
 msgstr ""

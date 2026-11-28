@@ -192,7 +192,7 @@ test.e2e.min: dist ## Run the E2E suite (both themes) on WordPress 6.7 in a thro
 	$(MIN_WP) theme activate $(E2E_BLOCK_THEME) || status=1; \
 	if [ $$status -eq 0 ]; then \
 		echo "== Block theme, WordPress 6.7"; \
-		$(MIN_PW) --grep-invert "@classic|@dist|@multisite" --output test-results/min $(ARGS) || status=1; \
+		$(MIN_PW) --grep-invert "@classic|@dist|@multisite|@readme" --output test-results/min $(ARGS) || status=1; \
 		$(MIN_WP) theme activate githuber-classic; \
 		$(MIN_WP) eval-file /repo/bin/e2e-fixtures.php widgets; \
 		echo "== Classic theme, WordPress 6.7"; \
@@ -267,12 +267,23 @@ e2e.run:
 	$(WP) theme activate $(E2E_BLOCK_THEME)
 	@status=0; \
 	echo "== Block theme"; \
-	$(PW) npx playwright test $(PW_FLAGS) --grep-invert "@classic|@dist|@multisite" $(ARGS) || status=1; \
+	$(PW) npx playwright test $(PW_FLAGS) --grep-invert "@classic|@dist|@multisite|@readme" $(ARGS) || status=1; \
 	$(WP) theme activate githuber-classic; \
 	$(WP) eval-file $(PLUGIN_DIR)/bin/e2e-fixtures.php widgets; \
 	echo "== Classic theme"; \
 	$(PW) env E2E_THEME=classic npx playwright test $(PW_FLAGS) --grep "@frontend|@classic" --pass-with-no-tests $(ARGS) || status=1; \
 	$(WP) theme activate $(E2E_BLOCK_THEME); \
+	$(MAKE) --no-print-directory wp.profile PROFILE=all-features; \
+	exit $$status
+
+.PHONY: readme.screenshots
+readme.screenshots: assets ## Take the README screenshots into assets/images/readme/ (tests/e2e/readme.spec.js).
+	$(MAKE) --no-print-directory wp.profile PROFILE=all-features
+	$(WP) option patch update githuber_modules support_image_paste yes
+	$(WP) eval-file $(PLUGIN_DIR)/bin/e2e-fixtures.php
+	$(WP) theme activate $(E2E_BLOCK_THEME)
+	@status=0; \
+	$(PW) npx playwright test --grep @readme $(ARGS) || status=1; \
 	$(MAKE) --no-print-directory wp.profile PROFILE=all-features; \
 	exit $$status
 

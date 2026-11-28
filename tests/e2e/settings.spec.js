@@ -142,11 +142,6 @@ test.describe( 'admin pages', () => {
 			await expect(
 				cardSwitch( page, 'support_prism' )
 			).not.toBeChecked();
-			await expect(
-				page.locator( '#githuber-md-card-support_prism' )
-			).toContainText(
-				'Only one highlighter runs. Syntax Highlight: Prism.js was switched off.'
-			);
 
 			await page
 				.locator( '[data-githuber-md-e2e="page-settings"]' )

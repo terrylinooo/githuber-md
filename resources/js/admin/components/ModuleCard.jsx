@@ -1,7 +1,7 @@
 /**
  * Ported from Airygen SEO `packages/admin/components/ModuleCard.tsx`, same author, GPL-3.0.
  * Changes: no drag and drop, no tier; our traits; the description is the
- * server's filtered HTML; an optional note under it.
+ * server's filtered HTML.
  */
 import { createElement, useId } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -24,7 +24,6 @@ import Toggle from './Toggle';
  * @param {(next: boolean) => void} props.onToggle       Toggle handler.
  * @param {() => void}              props.onOpenSettings Opens the feature's settings.
  * @param {string[]}                props.traits         Trait keys.
- * @param {unknown}                       props.note           Note under the description.
  * @return {Object} Element.
  */
 export default function ModuleCard( {
@@ -36,7 +35,6 @@ export default function ModuleCard( {
 	onToggle,
 	onOpenSettings,
 	traits,
-	note,
 } ) {
 	const titleId = `githuber-md-card-${ useId() }`;
 
@@ -61,9 +59,6 @@ export default function ModuleCard( {
 							html={ description }
 							className="mt-1 block text-sm text-slate-600"
 						/>
-						{ note ? (
-							<p className="mt-2 text-xs text-sky-800">{ note }</p>
-						) : null }
 					</div>
 				</div>
 			</div>
