@@ -86,9 +86,9 @@ export default function AdminShell( {
 								<img
 									src={ logoUrl }
 									alt=""
-									width={ 360 }
-									height={ 100 }
-									className="h-12 w-auto object-contain"
+									width={ 48 }
+									height={ 48 }
+									className="h-12 w-12"
 								/>
 							) : null }
 							<div>

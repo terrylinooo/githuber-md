@@ -296,7 +296,7 @@ final class Admin_Page {
 				'issues'     => self::REPOSITORY . '/issues',
 			),
 			'version'  => GITHUBER_PLUGIN_VERSION,
-			'logoUrl'  => GITHUBER_PLUGIN_URL . 'assets/images/logo.png',
+			'logoUrl'  => GITHUBER_PLUGIN_URL . 'assets/images/icon.svg',
 			'locale'   => determine_locale(),
 			'texts'    => $texts->fields(),
 			'notes'    => $texts->notes(),
@@ -305,12 +305,13 @@ final class Admin_Page {
 	}
 
 	/**
-	 * The menu icon: the Markdown mark, as an SVG data URI.
+	 * The menu icon: the plugin mark (assets/images/icon.svg) in one colour,
+	 * as an SVG data URI; WordPress recolours it to the admin colour scheme.
 	 *
 	 * @return string
 	 */
 	public static function icon() {
-		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 128" width="20" height="20"><path fill="black" d="M15 10h178c8 0 15 7 15 15v78c0 8-7 15-15 15H15c-8 0-15-7-15-15V25c0-8 7-15 15-15zm15 83h20V58l15 19 15-19v35h20V35H80L65 54 50 35H30zm134 0 30-33h-20V35h-20v25h-20z"/></svg>';
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1009 1009" width="20" height="20"><path fill="black" transform="matrix(1 0 0 -1 0 1009)" d="M204 1007 c-23 -1 -37 -3 -56 -8 -73 -22 -126 -79 -143 -156 l-2 -12 -1 -317 c0 -335 0 -325 5 -347 19 -88 93 -158 175 -165 5 0 153 0 329 0 l319 1 11 2 c84 16 148 83 165 174 1 8 1 32 1 322 0 196 0 316 -1 323 -9 90 -76 162 -167 180 -12 2 -18 2 -43 3 -36 1 -563 1 -592 0z m361 -126 c89 -8 158 -40 217 -100 15 -16 37 -44 37 -47 0 0 -13 -12 -29 -25 -16 -14 -42 -35 -57 -48 -16 -13 -29 -25 -31 -25 -4 -2 -6 0 -16 11 -47 56 -97 81 -164 81 -64 1 -119 -23 -164 -70 -57 -58 -78 -140 -57 -222 18 -72 70 -129 140 -153 54 -19 119 -17 169 6 5 2 8 3 10 3 1 -1 11 -11 21 -22 11 -12 22 -24 25 -27 33 -35 50 -56 50 -59 0 -4 -3 -6 -17 -15 -46 -29 -111 -49 -169 -51 -6 -1 -15 -1 -20 -2 -10 0 -40 2 -55 4 -106 13 -203 72 -267 162 -67 94 -87 226 -50 340 33 100 103 177 201 221 47 22 102 36 150 39 15 1 61 1 76 -1z m270 -331 l4 -3 -1 -84 0 -85 27 0 28 0 2 -3 c6 -5 4 -8 -7 -22 -54 -62 -113 -127 -118 -132 -2 -1 -7 -1 -10 0 -2 2 -61 65 -78 85 -7 7 -21 23 -31 34 -25 28 -25 29 -19 35 l3 3 29 0 29 0 0 29 0 28 -101 0 c-110 0 -105 0 -108 6 -1 2 -1 17 -1 54 1 57 0 55 7 57 1 1 78 1 172 1 l170 0 3 -3z"/></svg>';
 
 		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- A static SVG for the menu icon.
 	}

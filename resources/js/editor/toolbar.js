@@ -21,6 +21,7 @@ import {
 	toggleStrike,
 } from './commands.js';
 import { SHORTCUTS, readableShortcut } from './keymap.js';
+import mark from '../../../assets/images/icon.svg?raw';
 
 /**
  * Toolbar items; `separator` groups them.
@@ -332,6 +333,16 @@ export function buildToolbar( toolbar, actions ) {
 			fullscreenButton = element;
 		}
 	}
+
+	// The plugin mark at the far end: says which editor this is.
+	const brand = document.createElement( 'span' );
+
+	brand.className = 'githuber-md-brand';
+	brand.setAttribute( 'role', 'img' );
+	brand.setAttribute( 'aria-label', 'Githuber MD' );
+	brand.title = 'Githuber MD';
+	brand.innerHTML = mark;
+	toolbar.append( brand );
 
 	// Roving tabindex: one stop in the tab order, arrows move inside.
 	toolbar.addEventListener( 'keydown', ( event ) => {
