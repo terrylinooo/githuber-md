@@ -182,8 +182,6 @@ test.describe( 'README screenshots', { tag: '@readme' }, () => {
 			visitor.locator( '.katex-container .katex' ).first()
 		).toBeVisible();
 
-		await screen( visitor, `${ OUT }/post.png` );
-
 		const shots = {
 			code: 'div:has(> pre > code.language-php)',
 			katex: '.katex-container:not(.katex-inline)',

@@ -64,19 +64,15 @@ A post written in HTML shows a "Convert to Markdown" notice. The "HTML to Markdo
 
 Each picture is the whole browser window; click it to see it full size.
 
-| | |
+| Screenshot | Feature |
 | --- | --- |
-| <a href="./assets/images/readme/frontend-code.png"><img src="./assets/images/readme/frontend-code.png" width="420" alt="Code highlighting"></a> | **Code highlighting** with Prism or highlight.js, with a copy button. |
-| <a href="./assets/images/readme/frontend-katex.png"><img src="./assets/images/readme/frontend-katex.png" width="420" alt="Math"></a> | **Math** with KaTeX or MathJax. |
-| <a href="./assets/images/readme/frontend-mermaid.png"><img src="./assets/images/readme/frontend-mermaid.png" width="420" alt="Mermaid"></a> | **Mermaid** diagrams. |
-| <a href="./assets/images/readme/frontend-flowchart.png"><img src="./assets/images/readme/frontend-flowchart.png" width="420" alt="Flowchart"></a> | **Flowcharts** (flowchart.js). |
-| <a href="./assets/images/readme/frontend-sequence.png"><img src="./assets/images/readme/frontend-sequence.png" width="420" alt="Sequence diagram"></a> | **Sequence diagrams**. |
-| <a href="./assets/images/readme/frontend-toc.png"><img src="./assets/images/readme/frontend-toc.png" width="420" alt="Table of contents"></a> | **Table of contents**, in the post or as a widget. |
-| <a href="./assets/images/readme/frontend-lists.png"><img src="./assets/images/readme/frontend-lists.png" width="420" alt="Task lists and emoji"></a> | **GitHub-style task lists**, and Unicode **emoji** from `:shortcode:`. |
-
-A post as visitors see it:
-
-![A post on the site](./assets/images/readme/post.png)
+| <a href="./assets/images/readme/frontend-code.png"><img src="./assets/images/readme/frontend-code.png" width="480" alt="Code highlighting"></a> | **Code highlighting**<br>Prism or highlight.js, with a copy button. |
+| <a href="./assets/images/readme/frontend-katex.png"><img src="./assets/images/readme/frontend-katex.png" width="480" alt="Math"></a> | **Math**<br>KaTeX or MathJax. |
+| <a href="./assets/images/readme/frontend-mermaid.png"><img src="./assets/images/readme/frontend-mermaid.png" width="480" alt="Mermaid"></a> | **Mermaid**<br>Diagrams and charts written in Mermaid syntax. |
+| <a href="./assets/images/readme/frontend-flowchart.png"><img src="./assets/images/readme/frontend-flowchart.png" width="480" alt="Flowcharts"></a> | **Flowcharts**<br>Flow charts drawn by flowchart.js. |
+| <a href="./assets/images/readme/frontend-sequence.png"><img src="./assets/images/readme/frontend-sequence.png" width="480" alt="Sequence diagrams"></a> | **Sequence diagrams**<br>UML sequence diagrams written as text. |
+| <a href="./assets/images/readme/frontend-toc.png"><img src="./assets/images/readme/frontend-toc.png" width="480" alt="Table of contents"></a> | **Table of contents**<br>In the post or as a widget. |
+| <a href="./assets/images/readme/frontend-lists.png"><img src="./assets/images/readme/frontend-lists.png" width="480" alt="Task lists and emoji"></a> | **Task lists and emoji**<br>GitHub-style task lists, and Unicode emoji from `:shortcode:`. |
 
 ### Dashboard and settings
 
