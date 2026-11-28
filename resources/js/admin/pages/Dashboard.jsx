@@ -6,7 +6,6 @@ import { __ } from '@wordpress/i18n';
 
 import ModuleCard from '../components/ModuleCard';
 import { cardGroups } from '../data/cards';
-import { fixedNotes } from '../utils/notes';
 
 /**
  * Dashboard.
@@ -14,7 +13,6 @@ import { fixedNotes } from '../utils/notes';
  * @param {Object}   props                Props.
  * @param {Object}   props.draft          Edited values.
  * @param {Object}   props.texts          Field texts.
- * @param {Object}   props.notes          Notes by key (relations).
  * @param {Function} props.onChange       ( group, key, value ).
  * @param {Function} props.onOpenSettings ( key ) opens the key's settings.
  * @param {string}   props.bundledNote    "Everything is bundled" note.
@@ -23,13 +21,10 @@ import { fixedNotes } from '../utils/notes';
 export default function Dashboard( {
 	draft,
 	texts,
-	notes,
 	onChange,
 	onOpenSettings,
 	bundledNote,
 } ) {
-	const fixed = fixedNotes();
-
 	return (
 		<div className="flex flex-col gap-6" data-githuber-md-e2e="dashboard">
 			<div className="text-sm text-slate-600">
@@ -72,7 +67,6 @@ export default function Dashboard( {
 									onOpenSettings={
 										card.tab ? () => onOpenSettings( card.key ) : undefined
 									}
-									note={ notes[ card.key ] || fixed[ card.key ] }
 								/>
 							);
 						} ) }

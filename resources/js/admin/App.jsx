@@ -20,7 +20,6 @@ import Modal from './components/Modal';
 import Dashboard from './pages/Dashboard';
 import Settings from './pages/Settings';
 import { locate, settingsTabs } from './data/tabs';
-import { highlighterNote } from './utils/notes';
 import { changedValues, setValue } from './utils/settings-state';
 
 const PAGES = [ 'dashboard', 'settings' ];
@@ -92,7 +91,6 @@ export default function App( { config } ) {
 	const [ tab, setTab ] = useState( tabNames.includes( config.tab ) ? config.tab : tabNames[ 0 ] );
 	const [ saving, setSaving ] = useState( false );
 	const [ notice, setNotice ] = useState( null );
-	const [ notes, setNotes ] = useState( {} );
 	const [ confirmClear, setConfirmClear ] = useState( false );
 	const [ focusTarget, setFocusTarget ] = useState( null );
 
@@ -165,20 +163,9 @@ export default function App( { config } ) {
 				return;
 			}
 
-			setDraft( ( current ) => {
-				const result = setValue( current, group, key, value );
-
-				if ( result.switchedOff ) {
-					const name = config.texts.githuber_modules[ result.switchedOff ]?.label || result.switchedOff;
-					const note = highlighterNote( name );
-
-					setNotes( { support_prism: note, support_highlight: note } );
-				}
-
-				return result.draft;
-			} );
+			setDraft( ( current ) => setValue( current, group, key, value ).draft );
 		},
-		[ config ]
+		[]
 	);
 
 	const save = useCallback( () => {
@@ -188,7 +175,6 @@ export default function App( { config } ) {
 			.then( ( response ) => {
 				setServer( response );
 				setDraft( copy( response.values ) );
-				setNotes( {} );
 				setNotice( { status: 'success', message: __( 'Settings saved.', 'wp-githuber-md' ) } );
 			} )
 			.catch( ( error ) => {
@@ -238,7 +224,6 @@ export default function App( { config } ) {
 				<Dashboard
 					draft={ draft }
 					texts={ config.texts }
-					notes={ notes }
 					onChange={ onChange }
 					onOpenSettings={ openSettings }
 					bundledNote={ config.notes.bundled }
@@ -250,7 +235,6 @@ export default function App( { config } ) {
 					schema={ server.schema }
 					texts={ config.texts }
 					choices={ server.choices }
-					notes={ notes }
 					onChange={ onChange }
 					config={ config }
 				/>

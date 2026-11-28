@@ -1441,12 +1441,12 @@ Every schema key appears exactly once on the settings page; a Vitest test compar
 
 | Relation | In the code | In the UI |
 |---|---|---|
-| Prism and highlight.js | Only Prism runs when both are on (C8); the sanitiser stores `support_highlight = no` | Turning one on turns the other off in the state at once, with an inline note on both cards ("Only one highlighter runs. Prism was switched off.") |
-| KaTeX and MathJax | Independent: `$$ … $$` and ` ```katex ` go to KaTeX, `$ … $` and ` ```mathjax ` to MathJax; both may be on | No exclusion; each card names its syntax |
+| Prism and highlight.js | Only Prism runs when both are on (C8); the sanitiser stores `support_highlight = no` | Turning one on turns the other off in the state at once (the inline note on both cards was removed after release review; the switch itself shows it) |
+| KaTeX and MathJax | Independent: `$$ … $$` and ` ```katex ` go to KaTeX, `$ … $` and ` ```mathjax ` to MathJax; both may be on | No exclusion (the syntax notes on the cards were removed after release review) |
 | Child options (`parent` in the schema: Prism theme and line numbers, highlight.js theme, TOC options, emoji size, image paste fields) | Read only when the parent is on | Disabled and dimmed while the parent is off; values are kept |
 | Image paste storage | `imgur` without a client ID, or `chevereto` without URL and key, falls back to the media library (7.7) | Only the selected service's fields are shown; a warning notice when the selected service is incomplete, saying uploads go to the media library |
-| Copy button | Buttons only on highlighted code blocks' `pre` with a language | Info text on the card |
-| HTML to Markdown and autosave | `html_to_markdown = yes` turns autosave off for authors and above (5.4) | Stated on the card and next to "Disable autosave" |
+| Copy button | Buttons only on highlighted code blocks' `pre` with a language | None (the info text was removed after release review) |
+| HTML to Markdown and autosave | `html_to_markdown = yes` turns autosave off for authors and above (5.4) | None (the notes on the card and next to "Disable autosave" were removed after release review) |
 | Rich editor by default and the per-post switch | Without the switch a post cannot be moved to Markdown by its author | Warning next to "Rich editor by default" when the switch is off |
 | Delete all settings on uninstall | Destructive on uninstall | Confirmation modal when switched on |
 

@@ -14,7 +14,6 @@ import {
 	isDisabled,
 	serviceFields,
 } from '../utils/settings-state';
-import { fixedNotes } from '../utils/notes';
 
 const SERVICE_KEYS = [
 	'imgur_client_id',
@@ -85,7 +84,6 @@ function About( { config } ) {
  * @param {Object}   props.schema   Schema.
  * @param {Object}   props.texts    Field texts.
  * @param {Object}   props.choices  Post type choices.
- * @param {Object}   props.notes    Notes by key (relations).
  * @param {Function} props.onChange ( group, key, value ).
  * @param {Object}   props.config   App configuration.
  * @return {Object} Element.
@@ -96,12 +94,10 @@ export default function Settings( {
 	schema,
 	texts,
 	choices,
-	notes,
 	onChange,
 	config,
 } ) {
 	const current = settingsTabs().find( ( item ) => item.name === tab ) || settingsTabs()[ 0 ];
-	const fixed = fixedNotes();
 
 	if ( 'about' === current.name ) {
 		return <About config={ config } />;
@@ -112,7 +108,7 @@ export default function Settings( {
 			return null;
 		}
 
-		let note = notes[ key ] || fixed[ key ] || null;
+		let note = null;
 
 		if ( 'richeditor_by_default' === key && 'yes' !== draft.githuber_markdown.markdown_editor_switcher ) {
 			note = (
@@ -123,8 +119,6 @@ export default function Settings( {
 					) }
 				</Notice>
 			);
-		} else if ( note && 'string' === typeof note ) {
-			note = <p className="text-xs text-sky-800">{ note }</p>;
 		}
 
 		if ( 'image_paste_src' === key && imageServiceIncomplete( draft.githuber_modules ) ) {
@@ -161,7 +155,6 @@ export default function Settings( {
 				const toggleText = section.toggle ? texts[ toggleGroup ]?.[ toggleKey ] || {} : null;
 				const title = section.title || toggleText?.label;
 				const headingId = `githuber-md-section-${ section.name }`;
-				const sectionNote = section.toggle ? notes[ toggleKey ] || fixed[ toggleKey ] : null;
 
 				return (
 					<section
@@ -185,11 +178,6 @@ export default function Settings( {
 										html={ toggleText.desc }
 										className="mt-1 block text-sm text-slate-600"
 									/>
-								) : null }
-								{ sectionNote ? (
-									<p className="mt-2 text-xs text-sky-800">
-										{ sectionNote }
-									</p>
 								) : null }
 							</div>
 							{ section.toggle ? (
