@@ -29,6 +29,15 @@ class Parser_Extra extends ParsedownExtra {
 	const FENCED_BACKTICK = 'GITHUBERFENCEDBACKTICKe1f0d4';
 
 	/**
+	 * A fenced code block as this plugin finds it around KSES: three
+	 * backticks or three tildes (never a mix, which Parsedown does not take
+	 * for a fence either), an optional language, and the same fence again.
+	 *
+	 * @var string
+	 */
+	const FENCE_PATTERN = "/^(\t*(?:`{3}|~{3}))([^`\n]+)?\n([\s\S]*?)\n(\\1)/m";
+
+	/**
 	 * Plugin settings.
 	 *
 	 * @var Settings

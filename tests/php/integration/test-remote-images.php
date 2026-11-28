@@ -306,6 +306,35 @@ class Test_Remote_Images extends Githuber_Test_Case {
 	}
 
 	/**
+	 * A user who cannot upload files cannot have the server store copies:
+	 * a contributor who sends the ticked box gets no request and no file.
+	 * The meta box is not shown to contributors, but the form field is only
+	 * a field.
+	 */
+	public function test_save_by_a_user_who_cannot_upload_copies_nothing() {
+		$remote = self::HOST . '/contributor.png';
+
+		$this->answers[ $remote ] = array( 200, $this->image( 'image.png' ) );
+
+		$profile         = Golden_File::profiles()['defaults'];
+		$profile['role'] = 'contributor';
+		$this->apply_profile( $profile );
+
+		$options                       = get_option( 'githuber_markdown' );
+		$options['fetch_remote_image'] = 'yes';
+		update_option( 'githuber_markdown', $options );
+		$this->load_markdown_hooks();
+
+		$this->assertFalse( current_user_can( 'upload_files' ) );
+
+		$this->set_request( array(), array( 'fetch_remote_image' => 'yes' ) );
+		$post_id = $this->save_markdown_post( "A ![pic]({$remote}) here." );
+
+		$this->assertSame( array(), $this->requested );
+		$this->assertStringContainsString( $remote, $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
 	 * The image request asks the HTTP layer for its private-address checks:
 	 * wp_safe_remote_get() sets `reject_unsafe_urls`, which makes WP_Http
 	 * validate the URL and every redirect. With wp_remote_get() it is false.

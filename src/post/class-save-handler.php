@@ -70,6 +70,14 @@ final class Save_Handler {
 	private $code_blocks_preserved = false;
 
 	/**
+	 * The slashed content preserve_code_blocks() last received, before it
+	 * escaped anything; null once a save has used it.
+	 *
+	 * @var string|null
+	 */
+	private $content_before_preserve;
+
+	/**
 	 * Set up the collaborators.
 	 *
 	 * @param Settings         $settings  Plugin settings.
@@ -90,8 +98,49 @@ final class Save_Handler {
 	 * @return string Post content with code blocks escaped.
 	 */
 	public function preserve_code_blocks( $text ) {
-		$this->code_blocks_preserved = true;
+		$this->code_blocks_preserved   = true;
+		$this->content_before_preserve = $text;
+
 		return $this->converter->preserve_code_blocks( $text );
+	}
+
+	/**
+	 * What core stores for content that is not Markdown.
+	 *
+	 * `content_save_pre` runs before the post is known, so
+	 * preserve_code_blocks() has already escaped the fenced code of this
+	 * content, and KSES never saw what was inside. Decoding it again would
+	 * hand back text KSES did not filter. Instead the content goes through
+	 * `content_save_pre` once more, as it arrived and without this plugin's
+	 * step, which is exactly what core does without the plugin.
+	 *
+	 * @param string $content Slashed content as filtered so far.
+	 * @return string Slashed content as core alone would have filtered it.
+	 */
+	private function content_as_core_filters_it( $content ) {
+		$original = $this->content_before_preserve;
+
+		$this->content_before_preserve = null;
+		$this->code_blocks_preserved   = false;
+
+		if ( null === $original ) {
+			return $content;
+		}
+
+		$preserve = array( $this, 'preserve_code_blocks' );
+		$hooked   = has_filter( 'content_save_pre', $preserve );
+
+		if ( false !== $hooked ) {
+			remove_filter( 'content_save_pre', $preserve, $hooked );
+		}
+
+		try {
+			return apply_filters( 'content_save_pre', $original ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+		} finally {
+			if ( false !== $hooked ) {
+				add_filter( 'content_save_pre', $preserve, $hooked );
+			}
+		}
 	}
 
 	/**
@@ -117,9 +166,8 @@ final class Save_Handler {
 			$post_data = $this->clear_stale_markdown( $post_data, $postarr );
 
 			// content_save_pre has no post type to go by and already escaped
-			// the code blocks. Undo that.
-			$post_data['post_content']   = $this->converter->restore_code_blocks( $post_data['post_content'] );
-			$this->code_blocks_preserved = false;
+			// the code blocks. Store what core stores without that step.
+			$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
 			return $post_data;
 		}
 
@@ -150,7 +198,8 @@ final class Save_Handler {
 		$post_data['post_content'] = Converter::fix_issue_209( $post_data['post_content'] );
 
 		// Revisions are not converted; do not let their flag leak into the next save.
-		$this->code_blocks_preserved = false;
+		$this->code_blocks_preserved   = false;
+		$this->content_before_preserve = null;
 
 		return $post_data;
 	}
@@ -215,9 +264,14 @@ final class Save_Handler {
 	 * Reads and clears the flag set by preserve_code_blocks() on this same
 	 * instance.
 	 *
+	 * The HTML is filtered for the weaker of two users: the one who saves
+	 * (core's KSES on `content_save_pre`) and the post's author
+	 * (author_needs_kses()).
+	 *
 	 * @param array $post_data           Slashed post data; post_content holds the Markdown.
 	 * @param bool  $fetch_remote_images Whether to download remote images.
-	 * @param int   $post_id             The post being saved (the copies' file name).
+	 * @param int   $post_id             The post being saved or previewed: the copies' file
+	 *                                   name, and the author the HTML is filtered for.
 	 * @return array
 	 */
 	public function convert( array $post_data, bool $fetch_remote_images, int $post_id = 0 ): array {
@@ -236,10 +290,60 @@ final class Save_Handler {
 		// Core's filter, run again on the HTML so KSES checks what is stored.
 		$post_data['post_content'] = apply_filters( 'content_save_pre', $post_data['post_content'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 
+		// The Markdown of a post is what its author wrote, and the author may
+		// not be the one who saves now. When core did not filter (the user
+		// who saves has unfiltered_html) but the author could not have
+		// stored this HTML, filter it as for the author.
+		if ( false === has_filter( 'content_save_pre', 'wp_filter_post_kses' ) && $this->author_needs_kses( $post_id ) ) {
+			$post_data['post_content'] = wp_filter_post_kses( $post_data['post_content'] );
+		}
+
 		// That filter ran preserve_code_blocks() on HTML; it says nothing about the next save.
-		$this->code_blocks_preserved = false;
+		$this->code_blocks_preserved   = false;
+		$this->content_before_preserve = null;
 
 		return $post_data;
+	}
+
+	/**
+	 * Whether the HTML of a post is filtered because of its author: the
+	 * author exists and does not have `unfiltered_html`.
+	 *
+	 * A contributor's post is published by an editor, who opens it and
+	 * saves. That save converts the contributor's Markdown again. Without
+	 * this rule it would do so with the editor's rights, and anything in the
+	 * Markdown that KSES removed from the contributor's HTML would be back.
+	 * It also means an administrator cannot add an iframe or a script to a
+	 * post whose author may not: make the administrator the author first.
+	 *
+	 * A post without an author, or whose author no longer exists, is not
+	 * filtered: a user without the capability cannot create one.
+	 *
+	 * @param int $post_id Post ID; 0 for a post that has none yet.
+	 * @return bool
+	 */
+	private function author_needs_kses( int $post_id ): bool {
+		$post = $post_id > 0 ? get_post( $post_id ) : null;
+
+		if ( ! $post ) {
+			return false;
+		}
+
+		$author_id = (int) $post->post_author;
+		$filter    = $author_id > 0 && get_userdata( $author_id ) && ! user_can( $author_id, 'unfiltered_html' );
+
+		/**
+		 * Filters whether the HTML of a Markdown post is run through KSES
+		 * because its author does not have the unfiltered_html capability,
+		 * even when the user who saves or previews it does.
+		 *
+		 * @since 2.0.0
+		 *
+		 * @param bool $filter    Whether to filter.
+		 * @param int  $post_id   Post ID.
+		 * @param int  $author_id ID of the post's author.
+		 */
+		return (bool) apply_filters( 'githuber_md_filter_html_for_author', $filter, $post_id, $author_id );
 	}
 
 	/**
@@ -298,13 +402,15 @@ final class Save_Handler {
 	}
 
 	/**
-	 * Whether this save downloads remote images: the option is on and the
-	 * author ticked the box in the meta box.
+	 * Whether this save downloads remote images: the option is on, the
+	 * author ticked the box in the meta box, and the author may upload
+	 * files. The copies land in the uploads folder, so a user who cannot
+	 * upload (a contributor) cannot have the server store files this way.
 	 *
 	 * @return bool
 	 */
 	private function fetch_remote_images() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Part of the edit form, which core verified.
-		return $this->settings->is_yes( 'fetch_remote_image', 'githuber_markdown' ) && isset( $_POST['fetch_remote_image'] ) && 'yes' === $_POST['fetch_remote_image'];
+		return $this->settings->is_yes( 'fetch_remote_image', 'githuber_markdown' ) && isset( $_POST['fetch_remote_image'] ) && 'yes' === $_POST['fetch_remote_image'] && current_user_can( 'upload_files' );
 	}
 }

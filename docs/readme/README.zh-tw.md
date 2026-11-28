@@ -116,10 +116,11 @@ Githuber MD 讓你用 Markdown 撰寫 WordPress 的文章和頁面。它把傳�
 | 工具和權限 | 單篇文章開關、HTML 轉 Markdown 和圖片貼上都改用 REST API（`githuber-md/v1`），並依權限（`edit_post`、`publish_posts`、`upload_files`）判斷，而不是依角色名稱。HTML 轉 Markdown 不會再刪掉雙引號。圖片貼上接受 PNG、JPEG、GIF 和 WebP，會檢查檔案的實際內容和上傳大小限制，上傳到 Imgur、sm.ms 和 Chevereto 時改用 WordPress HTTP API 並驗證憑證。 |
 | 把文章切換到視覺化編輯器 | 從視覺化編輯器儲存後，現在會取代 Markdown 原始內容（較早的修訂版本仍保有它）。開啟「預設使用視覺化編輯器」時，已經是 Markdown 的文章仍會以 Markdown 編輯器開啟，還不是 Markdown 的文章則以 HTML 儲存。 |
 | 遠端圖片下載 | 使用 WordPress HTTP API，拒絕私人和本機位址（包括作為重新導向目標時），只接受 PNG、JPEG、GIF 和 WebP，下載失敗時不更動網址。 |
+| 安全性 | 用 Markdown 語法寫的連結和圖片，只保留 WordPress 允許的 URL 協定（圖片另外允許圖片 data URI）；其他協定對所有使用者一律清空。不以 Markdown 編輯的文章，儲存結果和 WordPress 本身完全相同。行內數學式裡的 `<` 會存成 `&lt;`。MathJax 啟用 Safe 擴充，`\href` 只接受 http 和 https。流程圖節點只保留一般連結，不再執行 `:$function` 點擊回呼。只有能上傳檔案的使用者才會複製遠端圖片。Markdown 文章的 HTML 也會依作者的權限過濾：作者不能發佈未過濾 HTML 時，編輯或管理員存檔一樣會過濾（要在這種文章裡保留 iframe 或 script，請先把作者改成自己）。 |
 | 已移除 | 留言 Markdown 的程式碼（從來沒有正常運作過）、除錯模式、XML-RPC 程式碼（從來沒有執行過），以及所有 admin-ajax 端點。 |
 | 管理後台 | 外掛不再在每個管理畫面加入樣式表。修訂版本畫面會把 Markdown 欄位標示為「Markdown 內容」。 |
 | 翻譯 | 繁體中文（zh_TW）和簡體中文（zh_CN）涵蓋所有字串，包括編輯器。 |
-| 開發者 | 全域函式 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()` 和 `githuber_load_view()` 已棄用：它們仍然存在，會記錄棄用通知，並將在之後的主要版本移除。`githuber_get_option()` 保留。新的 filter：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`；拼錯的 `githuber_md_suppot_post_types` 仍然有效。 |
+| 開發者 | 全域函式 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()` 和 `githuber_load_view()` 已棄用：它們仍然存在，會記錄棄用通知，並將在之後的主要版本移除。`githuber_get_option()` 保留。新的 filter：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`, `githuber_md_filter_html_for_author`；拼錯的 `githuber_md_suppot_post_types` 仍然有效。 |
 | 解除安裝 | 開啟「清除所有設定」時，解除安裝也會移除 MathJax 的文章 meta。在多站網路上只會清理執行解除安裝的那個網站。 |
 
 ## 常見問題

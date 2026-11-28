@@ -116,10 +116,11 @@ Githuber MD 让你用 Markdown 撰写 WordPress 的文章和页面。它把经�
 | 工具和权限 | 单篇文章开关、HTML 转 Markdown 和图片粘贴都改用 REST API（`githuber-md/v1`），并依据权限（`edit_post`、`publish_posts`、`upload_files`）而不是角色名称来判断。HTML 转 Markdown 不再删除双引号。图片粘贴接受 PNG、JPEG、GIF 和 WebP，会检查文件的真实内容和上传大小限制，上传到 Imgur、sm.ms 和 Chevereto 时改用 WordPress HTTP API 并验证证书。 |
 | 将文章切换到可视化编辑器 | 从可视化编辑器保存后，现在会替换 Markdown 源内容（较早的修订版本仍保留它）。开启“默认使用可视化编辑器”时，已经是 Markdown 的文章仍会在 Markdown 编辑器中打开，尚未使用 Markdown 的文章则以 HTML 保存。 |
 | 远程图片下载 | 使用 WordPress HTTP API，拒绝私有和本地地址（包括作为重定向目标时），只接受 PNG、JPEG、GIF 和 WebP，下载失败时不改动网址。 |
+| 安全性 | 用 Markdown 语法写的链接和图片，只保留 WordPress 允许的 URL 协议（图片另外允许图片 data URI）；其他协议对所有用户一律清空。不以 Markdown 编辑的文章，保存结果与 WordPress 本身完全相同。行内数学公式里的 `<` 会存为 `&lt;`。MathJax 启用 Safe 扩展，`\href` 只接受 http 和 https。流程图节点只保留普通链接，不再执行 `:$function` 点击回调。只有能上传文件的用户才会复制远程图片。Markdown 文章的 HTML 也会按作者的权限过滤：作者不能发布未过滤 HTML 时，编辑或管理员保存同样会过滤（要在这种文章里保留 iframe 或 script，请先把作者改成自己）。 |
 | 已移除 | 评论 Markdown 的代码（从未正常工作过）、调试模式、XML-RPC 代码（从未运行过），以及所有 admin-ajax 端点。 |
 | 管理后台 | 插件不再在每个管理页面添加样式表。修订版本页面会将 Markdown 字段标记为“Markdown 内容”。 |
 | 翻译 | 繁体中文（zh_TW）和简体中文（zh_CN）覆盖所有字符串，包括编辑器。 |
-| 开发者 | 全局函数 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()` 和 `githuber_load_view()` 已弃用：它们仍然存在，会记录弃用通知，并将在之后的主要版本中移除。`githuber_get_option()` 保留。新的 filter：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`；拼错的 `githuber_md_suppot_post_types` 仍然有效。 |
+| 开发者 | 全局函数 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()` 和 `githuber_load_view()` 已弃用：它们仍然存在，会记录弃用通知，并将在之后的主要版本中移除。`githuber_get_option()` 保留。新的 filter：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`, `githuber_md_filter_html_for_author`；拼错的 `githuber_md_suppot_post_types` 仍然有效。 |
 | 卸载 | 开启“清除所有设置”时，卸载也会移除 MathJax 的文章 meta。在多站点网络中只清理执行卸载的那个站点。 |
 
 ## 常见问题

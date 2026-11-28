@@ -44,6 +44,102 @@ trait Parser_Extensions {
 	public $preserve_inline_code_blocks = true;
 
 	/**
+	 * Whether the link being parsed is an image source (inlineImage and
+	 * inlineFigure go through inlineLink).
+	 *
+	 * @var bool
+	 */
+	private $parsing_image = false;
+
+	/**
+	 * A link, with a destination whose scheme WordPress allows.
+	 *
+	 * Parsedown's safe mode is off (see Converter::parser()), so Parsedown
+	 * itself lets any scheme through. KSES removes the others for users
+	 * without unfiltered_html, but the Markdown source keeps them, and a
+	 * later save by a user with that capability would bring them back.
+	 *
+	 * @param array $excerpt The excerpt.
+	 * @return array|null
+	 */
+	protected function inlineLink( $excerpt ) {
+		$link = parent::inlineLink( $excerpt );
+
+		if ( isset( $link['element']['attributes']['href'] ) ) {
+			$link['element']['attributes']['href'] = self::safe_url( $link['element']['attributes']['href'], $this->parsing_image );
+		}
+
+		return $link;
+	}
+
+	/**
+	 * An image; its source may also be an image data URI.
+	 *
+	 * @param array $excerpt The excerpt.
+	 * @return array|null
+	 */
+	protected function inlineImage( $excerpt ) {
+		$this->parsing_image = true;
+
+		try {
+			return parent::inlineImage( $excerpt );
+		} finally {
+			$this->parsing_image = false;
+		}
+	}
+
+	/**
+	 * `<scheme://…>`: a link only for a scheme WordPress allows.
+	 *
+	 * @param array $excerpt The excerpt.
+	 * @return array|null
+	 */
+	protected function inlineUrlTag( $excerpt ) {
+		$inline = parent::inlineUrlTag( $excerpt );
+
+		if ( isset( $inline['element']['attributes']['href'] ) && '' === self::safe_url( $inline['element']['attributes']['href'], false ) ) {
+			return null;
+		}
+
+		return $inline;
+	}
+
+	/**
+	 * A URL written in Markdown syntax, or '' when its scheme is not one of
+	 * wp_allowed_protocols(). Relative URLs pass. An image may also be a
+	 * `data:image/…` URI, which cannot run script in an `img`.
+	 *
+	 * Browsers decode character references in attributes and ignore control
+	 * characters and whitespace in a scheme, so the check does the same.
+	 *
+	 * @param string $url   URL as written.
+	 * @param bool   $image Whether it is an image source.
+	 * @return string
+	 */
+	public static function safe_url( $url, $image ) {
+		$plain = preg_replace( '/[\x00-\x20]+/', '', html_entity_decode( (string) $url, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+
+		// No scheme: nothing before the first ":" but letters, digits, "+", "-" and ".".
+		if ( ! preg_match( '/^([a-z][a-z0-9+.\-]*):/i', $plain, $matches ) ) {
+			// A ":" before any "/", "?" or "#" that the pattern did not
+			// accept as a scheme is not a relative URL either.
+			return preg_match( '/^[^\/?#]*:/', $plain ) ? '' : $url;
+		}
+
+		$scheme = strtolower( $matches[1] );
+
+		if ( in_array( $scheme, wp_allowed_protocols(), true ) ) {
+			return $url;
+		}
+
+		if ( $image && 'data' === $scheme && preg_match( '/^data:image\/(?:png|jpeg|gif|webp|avif|bmp|x-icon|vnd\.microsoft\.icon|svg\+xml)[;,]/i', $plain ) ) {
+			return $url;
+		}
+
+		return '';
+	}
+
+	/**
 	 * Remove bare <p> elements. <p>s with attributes will be preserved.
 	 *
 	 * @param  string $text HTML content.
@@ -93,14 +189,23 @@ trait Parser_Extensions {
 
 		$excerpt['text'] = substr( $excerpt['text'], 1 );
 
-		$link = $this->inlineLink( $excerpt );
+		$this->parsing_image = true;
+
+		try {
+			$link = $this->inlineLink( $excerpt );
+		} finally {
+			$this->parsing_image = false;
+		}
 
 		if ( null === $link ) {
 			return;
 		}
 
-		$attr_href  = $link['element']['attributes']['href'];
-		$attr_text  = $link['element']['text'];
+		// The source and the alternative text are attribute values: a quote
+		// in them must not end the attribute. The caption is HTML, as raw
+		// HTML in Markdown is.
+		$attr_href  = esc_attr( $link['element']['attributes']['href'] );
+		$attr_text  = esc_attr( $link['element']['text'] );
 		$attr_title = $link['element']['attributes']['title'];
 
 		$markup = '<figure>';
@@ -198,7 +303,7 @@ trait Parser_Extensions {
 	 */
 	public function fenced_backticks_protect( $text ) {
 		return preg_replace_callback(
-			"/^(\t*[`~]{3})([^`\n]+)?\n([\s\S]*?)\n(\\1)/m",
+			self::FENCE_PATTERN,
 			function ( $matches ) {
 				return $matches[1] . $matches[2] . "\n" . str_replace( '`', self::FENCED_BACKTICK, $matches[3] ) . "\n" . $matches[4];
 			},
@@ -213,7 +318,7 @@ trait Parser_Extensions {
 	 * @return string       Markdown/HTML content with escaped code blocks
 	 */
 	public function codeblock_preserve( $text ) {
-		return preg_replace_callback( "/^(\t*[`~]{3})([^`\n]+)?\n([\s\S]*?)\n(\\1)/m", array( $this, 'do_codeblock_preserve' ), $text );
+		return preg_replace_callback( self::FENCE_PATTERN, array( $this, 'do_codeblock_preserve' ), $text );
 	}
 
 	/**
@@ -245,7 +350,7 @@ trait Parser_Extensions {
 	 * @return string Markdown/HTML content
 	 */
 	public function codeblock_restore( $text ) {
-		return preg_replace_callback( "/^(\t*[`~]{3})([^`\n]+)?\n([\s\S]*?)\n(\\1)/m", array( $this, 'do_codeblock_restore' ), $text );
+		return preg_replace_callback( self::FENCE_PATTERN, array( $this, 'do_codeblock_restore' ), $text );
 	}
 
 	/**

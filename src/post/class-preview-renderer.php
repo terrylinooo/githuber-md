@@ -96,7 +96,9 @@ final class Preview_Renderer {
 					'post_content'          => $content,
 					'post_content_filtered' => '',
 				),
-				false
+				false,
+				// No image is copied; the ID names the author to filter for.
+				$post->ID
 			);
 
 			$stored = wp_unslash( Converter::fix_issue_209( $post_data['post_content'] ) );

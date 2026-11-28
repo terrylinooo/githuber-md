@@ -104,7 +104,7 @@ final class Frontend {
 		// The tabs are those of the 1.x source line the string came from.
 		$indent = "\n\t\t\t\t\t\t";
 
-		return '<div class="post-toc-block float-' . $css . '"> '
+		return '<div class="post-toc-block float-' . esc_attr( $css ) . '"> '
 			. $indent . '<div class="post-toc-header">' . __( 'Table of Contents', 'wp-githuber-md' ) . '</div>'
 			. $indent . '<nav id="md-post-toc" class="md-post-toc"></nav>'
 			. $indent . '</div>' . $content;
@@ -120,7 +120,12 @@ final class Frontend {
 		return preg_replace_callback(
 			'|<a\b([^>]*)>(.*?)</a>|',
 			function ( $matches ) {
-				return '<a' . str_replace( '&amp;', '&', $matches[1] ) . '>' . $matches[2] . '</a>';
+				// An "&" that separates URL parameters, or a doubly encoded
+				// one (`&amp;amp;`). One that would begin another character
+				// reference after the change (`&amp;#58;`, `&amp;colon;`)
+				// stays encoded: the browser would decode the reference and
+				// see another URL than the one stored.
+				return '<a' . preg_replace( '/&amp;(?!#|(?!amp;)[a-z][a-z0-9]*;)/i', '&', $matches[1] ) . '>' . $matches[2] . '</a>';
 			},
 			$content
 		);

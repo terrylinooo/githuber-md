@@ -116,10 +116,11 @@ HTML로 작성된 글에는 "Convert to Markdown" 알림이 표시됩니다. 에
 | 도구와 권한 | 글별 스위치, HTML to Markdown, 이미지 붙여넣기는 REST API(`githuber-md/v1`)를 사용하며, 역할 이름 대신 권한(`edit_post`, `publish_posts`, `upload_files`)을 따릅니다. HTML to Markdown이 더 이상 큰따옴표를 삭제하지 않습니다. 이미지 붙여넣기는 PNG, JPEG, GIF, WebP를 받으며, 파일의 실제 내용과 업로드 크기 제한을 확인하고, Imgur, sm.ms, Chevereto 업로드는 인증서를 검사하는 WordPress HTTP API를 통해 보냅니다. |
 | 글을 리치 에디터로 전환할 때 | 리치 에디터에서 저장하면 이제 Markdown 원본이 대체됩니다(이전 리비전에는 남아 있습니다). "rich editor by default"가 켜져 있어도 이미 Markdown인 글은 계속 Markdown 에디터로 열리고, 아직 Markdown이 아닌 글은 HTML로 저장됩니다. |
 | 외부 이미지 가져오기 | WordPress HTTP API를 사용하고, 사설 주소와 로컬 주소를 거부하며(리디렉션 대상인 경우도 포함), PNG, JPEG, GIF, WebP만 받고, 다운로드에 실패하면 URL을 그대로 둡니다. |
+| 보안 | Markdown 문법으로 쓴 링크와 이미지는 WordPress가 허용하는 URL 스킴만 유지합니다(이미지는 이미지 data URI도 허용). 그 밖의 스킴은 모든 사용자에 대해 비워집니다. Markdown으로 편집하지 않는 글은 WordPress가 저장하는 것과 똑같이 저장됩니다. 인라인 수식의 `<`는 `&lt;`로 저장됩니다. MathJax는 Safe 확장과 함께 실행되므로 `\href`는 http와 https만 받습니다. 순서도 노드는 일반 링크만 유지하며, `:$function` 클릭 콜백은 더 이상 실행되지 않습니다. 원격 이미지는 파일을 업로드할 수 있는 사용자에 한해서만 복사됩니다. Markdown 글의 HTML은 글쓴이의 권한에 맞춰서도 필터링됩니다. 글쓴이가 필터링되지 않은 HTML을 올릴 수 없으면 편집자나 관리자가 저장해도 필터링됩니다(그런 글에 iframe이나 script를 남기려면 먼저 자신을 글쓴이로 바꾸세요). |
 | 제거됨 | 댓글 Markdown 코드(한 번도 작동한 적 없음), 디버그 모드, XML-RPC 코드(한 번도 실행된 적 없음), 모든 admin-ajax 엔드포인트. |
 | 관리자 | 플러그인이 더 이상 모든 관리자 화면에 스타일시트를 추가하지 않습니다. 리비전 화면에서 Markdown 필드에 "Markdown content"라는 레이블이 붙습니다. |
 | 번역 | 번체 중국어(zh_TW)와 간체 중국어(zh_CN)는 에디터를 포함한 모든 문자열을 번역했습니다. |
-| 개발자 | 전역 함수 `githuber_get_current_post_id()`, `githuber_get_current_post_type()`, `githuber_current_user_can()`, `githuber_load_view()`는 더 이상 사용되지 않습니다(deprecated). 함수는 여전히 존재하며 사용 중단 알림을 로그에 남기고, 이후 메이저 버전에서 제거됩니다. `githuber_get_option()`은 유지됩니다. 새 필터: `githuber_md_supported_post_types`, `githuber_md_content_selector`, `githuber_md_preview_max_bytes`, `githuber_md_html_max_bytes`. 철자가 틀린 `githuber_md_suppot_post_types`도 계속 작동합니다. |
+| 개발자 | 전역 함수 `githuber_get_current_post_id()`, `githuber_get_current_post_type()`, `githuber_current_user_can()`, `githuber_load_view()`는 더 이상 사용되지 않습니다(deprecated). 함수는 여전히 존재하며 사용 중단 알림을 로그에 남기고, 이후 메이저 버전에서 제거됩니다. `githuber_get_option()`은 유지됩니다. 새 필터: `githuber_md_supported_post_types`, `githuber_md_content_selector`, `githuber_md_preview_max_bytes`, `githuber_md_html_max_bytes`, `githuber_md_filter_html_for_author`. 철자가 틀린 `githuber_md_suppot_post_types`도 계속 작동합니다. |
 | 제거(삭제) | "Clear all Settings"가 켜져 있으면 플러그인을 삭제할 때 MathJax 글 메타도 제거됩니다. 멀티사이트에서는 실행한 사이트만 정리합니다. |
 
 ## 자주 묻는 질문

@@ -116,10 +116,11 @@ HTML で書かれた投稿には「Convert to Markdown」の通知が表示さ�
 | ツールと権限 | 投稿ごとの切り替え、HTML to Markdown、画像の貼り付けは REST API（`githuber-md/v1`）を使い、ロール名ではなく権限（`edit_post`、`publish_posts`、`upload_files`）に従います。HTML to Markdown がダブルクォートを削除しなくなりました。画像の貼り付けは PNG、JPEG、GIF、WebP を受け付け、ファイルの実際の内容とアップロードサイズの上限をチェックします。Imgur、sm.ms、Chevereto へのアップロードは、証明書を検証する WordPress HTTP API を通して送信します。 |
 | 投稿をリッチエディターに切り替えた場合 | リッチエディターから保存すると、Markdown のソースが置き換えられるようになりました（それ以前のリビジョンには残ります）。「rich editor by default」がオンのときも、すでに Markdown の投稿は引き続き Markdown エディターで開き、まだ Markdown でない投稿は HTML として保存されます。 |
 | 外部画像の取得 | WordPress HTTP API を使い、プライベートアドレスとローカルアドレスを拒否し（リダイレクト先の場合も同様）、PNG、JPEG、GIF、WebP だけを受け付けます。ダウンロードに失敗した場合は URL をそのまま残します。 |
+| セキュリティ | Markdown 記法で書いたリンクと画像は、WordPress が許可する URL スキームだけを残します（画像は画像の data URI も可）。それ以外のスキームは、どのユーザーでも空になります。Markdown で編集しない投稿は、WordPress 本体とまったく同じ内容で保存されます。インライン数式中の `<` は `&lt;` として保存されます。MathJax は Safe 拡張を有効にして動作し、`\href` は http と https のみ受け付けます。フローチャートのノードは通常のリンクだけを残し、`:$function` のクリックコールバックは実行されなくなりました。リモート画像のコピーは、ファイルをアップロードできるユーザーに限られます。Markdown 投稿の HTML は投稿者の権限にも合わせてフィルタリングされます。投稿者がフィルターなしの HTML を投稿できない場合は、編集者や管理者が保存してもフィルタリングされます（そうした投稿に iframe や script を残すには、先に自分を投稿者にしてください）。 |
 | 削除 | コメントの Markdown のコード（一度も動作していませんでした）、デバッグモード、XML-RPC のコード（一度も実行されていませんでした）、admin-ajax のエンドポイントすべて。 |
 | 管理画面 | プラグインがすべての管理画面にスタイルシートを追加することはなくなりました。リビジョン画面では Markdown のフィールドに「Markdown content」というラベルが付きます。 |
 | 翻訳 | 繁体字中国語（zh_TW）と簡体字中国語（zh_CN）は、エディターを含むすべての文字列を翻訳済みです。 |
-| 開発者向け | グローバル関数 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()`、`githuber_load_view()` は非推奨になりました。関数は残っていて非推奨の通知をログに記録し、今後のメジャーバージョンで削除されます。`githuber_get_option()` は残ります。新しいフィルター：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`。綴りを誤った `githuber_md_suppot_post_types` も引き続き動作します。 |
+| 開発者向け | グローバル関数 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()`、`githuber_load_view()` は非推奨になりました。関数は残っていて非推奨の通知をログに記録し、今後のメジャーバージョンで削除されます。`githuber_get_option()` は残ります。新しいフィルター：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`, `githuber_md_filter_html_for_author`。綴りを誤った `githuber_md_suppot_post_types` も引き続き動作します。 |
 | アンインストール | 「Clear all Settings」がオンの場合、アンインストール時に MathJax の投稿メタも削除されます。マルチサイトでは、実行したサイトだけをクリーンアップします。 |
 
 ## よくある質問
