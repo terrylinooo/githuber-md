@@ -1,6 +1,5 @@
 /**
- * The admin app's components, rendered with WordPress's React
- * (docs/architecture.md P6, item 5).
+ * The admin app's components, rendered with WordPress's React.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

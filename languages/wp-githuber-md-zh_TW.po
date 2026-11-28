@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WP Githuber MD 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-githuber-md\n"
-"POT-Creation-Date: 2026-11-28T16:01:35+00:00\n"
+"POT-Creation-Date: 2026-11-28T18:46:35+00:00\n"
 "PO-Revision-Date: 2026-11-28 12:00+0800\n"
 "Last-Translator: Terry Lin <contact@terryl.in>\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -41,16 +41,16 @@ msgid "https://terryl.in/"
 msgstr "https://terryl.in/"
 
 #: src/admin/class-admin-page.php:140 src/admin/class-admin-page.php:141
-#: src/admin/class-admin-page.php:255 resources/js/admin/App.jsx:208
+#: src/admin/class-admin-page.php:255 resources/js/admin/App.jsx:207
 msgid "Githuber MD"
 msgstr "Githuber MD"
 
-#: src/admin/class-admin-page.php:149 resources/js/admin/App.jsx:202
+#: src/admin/class-admin-page.php:149 resources/js/admin/App.jsx:201
 msgid "Dashboard"
 msgstr "控制台"
 
 #: src/admin/class-admin-page.php:150 src/admin/class-admin-page.php:330
-#: resources/js/admin/App.jsx:203
+#: resources/js/admin/App.jsx:202
 #: resources/js/admin/components/ModuleCard.jsx:77
 #: resources/js/admin/components/ModuleCard.jsx:79
 msgid "Settings"
@@ -734,27 +734,27 @@ msgstr "重新載入頁面"
 msgid "Convert"
 msgstr "轉換"
 
-#: resources/js/admin/App.jsx:178
+#: resources/js/admin/App.jsx:177
 msgid "Settings saved."
 msgstr "設定已儲存。"
 
-#: resources/js/admin/App.jsx:183
+#: resources/js/admin/App.jsx:182
 msgid "The settings could not be saved."
 msgstr "無法儲存設定。"
 
-#: resources/js/admin/App.jsx:245
+#: resources/js/admin/App.jsx:244
 msgid "Delete all settings on uninstall?"
 msgstr "移除外掛時要刪除所有設定嗎？"
 
-#: resources/js/admin/App.jsx:249
+#: resources/js/admin/App.jsx:248
 msgid "Cancel"
 msgstr "取消"
 
-#: resources/js/admin/App.jsx:259
+#: resources/js/admin/App.jsx:258
 msgid "Turn on"
 msgstr "開啟"
 
-#: resources/js/admin/App.jsx:264
+#: resources/js/admin/App.jsx:263
 msgid ""
 "When the plugin is uninstalled, its options and post meta will be deleted. "
 "Post content, including the Markdown, is kept."

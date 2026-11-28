@@ -1,4 +1,4 @@
-# PHPUnit on the minimum PHP (docs/architecture.md P5 item 7).
+# PHPUnit on the minimum PHP.
 #
 # Only the mysqli extension is added: Debian 11's security archive, on which
 # php:7.4-cli is built, no longer serves packages, so apt cannot install the

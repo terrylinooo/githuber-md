@@ -92,7 +92,7 @@ services:
       - .:/app
       - composer_cache:/home/dev/.composer/cache
 
-  # PHPUnit on the minimum PHP (docs/architecture.md P5 item 7): PHP 7.4 with
+  # PHPUnit on the minimum PHP: PHP 7.4 with
   # a tests-only Composer manifest, tests/compat/wp71 (WordPress 7.1, the
   # test libraries of the main manifest) or tests/compat/wp67 (WordPress 6.7,
   # the minimum), chosen by COMPAT_WP. Its vendor folder is mounted over the

@@ -1,6 +1,6 @@
 /**
  * `@wordpress/element` for the admin app: React from WordPress
- * (`wp-element`), nothing bundled (docs/architecture.md P6, D1).
+ * (`wp-element`), nothing bundled.
  */
 export const {
 	createElement,

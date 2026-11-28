@@ -1,5 +1,5 @@
 /**
- * The shipped catalogues are complete (docs/architecture.md P4b item 9):
+ * The shipped catalogues are complete:
  * every entry of the POT has a translation in each .po file, nothing is
  * fuzzy, and placeholders and HTML tags match the source.
  */

@@ -1,5 +1,4 @@
-# Throwaway WordPress sites for the release checks (docs/architecture.md P5
-# items 4, 7 and 8): `make test.dist`, `make test.multisite` and
+# Throwaway WordPress sites for the release checks: `make test.dist`, `make test.multisite` and
 # `make test.e2e.min`. Each runs as its own Compose project (-p) with its own
 # database volume and is removed afterwards; the dev site and the test
 # database are not touched.

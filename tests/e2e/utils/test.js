@@ -1,6 +1,6 @@
 /**
- * The `test` every spec uses: Playwright's, with the request check of
- * docs/architecture.md 11.3 switched on for each test.
+ * The `test` every spec uses: Playwright's, with the request check
+ * switched on for each test.
  *
  * The check records every request and response of the test's page. Requests
  * to other hosts are aborted (so a page renders the same on every run) and

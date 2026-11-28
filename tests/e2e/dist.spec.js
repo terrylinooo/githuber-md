@@ -1,6 +1,5 @@
 /**
- * Smoke test of the release zip on a clean WordPress (docs/architecture.md
- * P5 item 4). Runs only through `make test.dist`, which installs and
+ * Smoke test of the release zip on a clean WordPress. Runs only through `make test.dist`, which installs and
  * activates dist/wp-githuber-md-<version>.zip on a throwaway site and checks
  * debug.log and uninstall afterwards; the spec turns Prism, copy buttons and
  * Mermaid on through the Dashboard. The request check of utils/test.js runs as everywhere.

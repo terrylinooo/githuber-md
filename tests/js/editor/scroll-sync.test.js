@@ -1,5 +1,5 @@
 /**
- * Scroll interpolation (docs/architecture.md 7.6).
+ * Scroll interpolation.
  */
 import { describe, expect, it } from 'vitest';
 

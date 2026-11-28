@@ -14,7 +14,7 @@ use Githuber\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The save path (docs/architecture.md 5.1): Markdown goes to
+ * The save path: Markdown goes to
  * post_content_filtered, its HTML to post_content, and the post is flagged
  * as Markdown.
  *

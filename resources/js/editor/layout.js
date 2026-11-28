@@ -1,5 +1,5 @@
 /**
- * The editor's DOM (docs/architecture.md 7.2): wrapper, toolbar, panes,
+ * The editor's DOM: wrapper, toolbar, panes,
  * status line; modes and fullscreen.
  */
 

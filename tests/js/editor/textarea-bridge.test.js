@@ -1,5 +1,5 @@
 /**
- * Textarea bridge (docs/architecture.md 7.5).
+ * Textarea bridge.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { EditorState } from '@codemirror/state';

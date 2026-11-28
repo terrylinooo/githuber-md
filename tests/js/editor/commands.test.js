@@ -1,5 +1,5 @@
 /**
- * Editing commands (docs/architecture.md 7.4).
+ * Editing commands.
  */
 import { describe, expect, it } from 'vitest';
 import { EditorSelection } from '@codemirror/state';

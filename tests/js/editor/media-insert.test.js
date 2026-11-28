@@ -1,7 +1,7 @@
 /**
  * Media modal insert of the new editor: the shared contract of
  * tests/js/fixtures/media-insert-cases.js and the mode handling of the
- * 1.x editor (docs/architecture.md 7.7).
+ * 1.x editor.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

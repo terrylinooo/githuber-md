@@ -16,7 +16,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `POST githuber-md/v1/preview` (docs/architecture.md 5.3).
+ * `POST githuber-md/v1/preview`.
  */
 final class Preview_Controller {
 

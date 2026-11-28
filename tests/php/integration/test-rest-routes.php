@@ -9,7 +9,7 @@
 use Githuber\Post\Post_Meta;
 
 /**
- * Covers docs/architecture.md 5.3, 5.5, 7.7 and the P3a acceptance (nonce and
+ * Covers the REST routes (nonce and
  * capability, permission matrix, preview limit), Round 11.
  */
 class Test_Rest_Routes extends Githuber_Test_Case {

@@ -13,8 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Everything Parser and Parser_Extra have in common: shortcode, inline code
  * and code block preservation around Parsedown, and the HTML5 figure syntax.
  *
- * Moved unchanged from Modules\MarkdownParser and Modules\MarkdownExtraParser
- * (docs/architecture.md 4.1.2). Parsedown's API dictates the camelCase names
+ * Moved unchanged from Modules\MarkdownParser and Modules\MarkdownExtraParser.
+ * Parsedown's API dictates the camelCase names
  * (`inlineFigure`, `$this->InlineTypes`). The using class defines
  * FENCED_BACKTICK, because a trait cannot hold constants on PHP 7.4, and its
  * own do_single_line_code_preserve(), which differs between the two (F4).

@@ -1,5 +1,5 @@
 /**
- * The preview pane (docs/architecture.md 7.6): the server renders the
+ * The preview pane: the server renders the
  * Markdown through the save pipeline, then the front end's feature loader
  * draws code, math and diagrams in the pane. With a render cache, math and
  * diagrams whose source did not change are not drawn again.

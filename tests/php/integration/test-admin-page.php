@@ -10,7 +10,7 @@ use Githuber\Frontend\Assets;
 use Githuber\Settings;
 
 /**
- * Covers docs/architecture.md P6, D2 and D6: the menu, the redirect of the
+ * Covers the menu, the redirect of the
  * old address, the assets on the two screens only (never on the edit
  * screen), the inline configuration and the plugin row links.
  */

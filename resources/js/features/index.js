@@ -1,6 +1,5 @@
 /**
- * Runs the enabled features on a document or an element
- * (docs/architecture.md 6.2).
+ * Runs the enabled features on a document or an element.
  */
 import { PROCESSED, classify } from './classify.js';
 import { findContentRoots, legacyScope } from './content-root.js';

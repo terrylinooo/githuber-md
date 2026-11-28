@@ -17,7 +17,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `POST githuber-md/v1/images` (docs/architecture.md 7.7): checks the
+ * `POST githuber-md/v1/images`: checks the
  * pasted file, then hands it to the configured backend.
  */
 final class Image_Controller {

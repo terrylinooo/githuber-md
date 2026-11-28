@@ -1,5 +1,5 @@
 /**
- * Editing commands of the toolbar and the keymap (docs/architecture.md 7.4).
+ * Editing commands of the toolbar and the keymap.
  *
  * Every command has CodeMirror's command signature: it takes the view (or
  * anything with `state` and `dispatch`), changes the document and returns

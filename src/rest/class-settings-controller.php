@@ -17,7 +17,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `githuber-md/v1/settings` (docs/architecture.md P6, D3): read and save the
+ * `githuber-md/v1/settings`: read and save the
  * four option groups for the admin app.
  *
  * The route is thin: every write goes through Settings::sanitize_group()

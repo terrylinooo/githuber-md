@@ -1,5 +1,5 @@
 /**
- * The "HTML to Markdown" meta box (docs/architecture.md 5.5): converts the
+ * The "HTML to Markdown" meta box: converts the
  * editor's text on the server and puts the Markdown in the editor; nothing
  * is stored until the post is saved.
  */
@@ -68,8 +68,7 @@ export function looksLikeHtml( content, hasMarkdown ) {
 }
 
 /**
- * The "Convert to Markdown" notice above the editor (docs/architecture.md
- * 5.5). Its button converts as the meta box does, with the meta box's
+ * The "Convert to Markdown" notice above the editor. Its button converts as the meta box does, with the meta box's
  * choices when the box is on the screen and its defaults ("Yes") when it is
  * not; the notice goes once the editor holds the Markdown.
  *

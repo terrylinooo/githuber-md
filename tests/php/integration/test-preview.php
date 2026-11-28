@@ -9,8 +9,7 @@ use Githuber\Post\Preview_Renderer;
 use Githuber\Settings;
 
 /**
- * The preview runs the save pipeline without writing anything
- * (docs/architecture.md 5.3, P3a acceptance).
+ * The preview runs the save pipeline without writing anything.
  */
 class Test_Preview extends Githuber_Test_Case {
 

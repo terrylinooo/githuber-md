@@ -1,5 +1,5 @@
 /**
- * Accessibility (docs/architecture.md P5 item 5): axe on what the plugin
+ * Accessibility: axe on what the plugin
  * adds, and keyboard use of the editor.
  *
  * Gate: no axe violation of impact `serious` or `critical`. The other

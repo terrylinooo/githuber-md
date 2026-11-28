@@ -1,5 +1,5 @@
 /**
- * Builds the JavaScript translations (docs/architecture.md 7.8, P6 D5).
+ * Builds the JavaScript translations.
  *
  * For each languages/*.po and each script handle, keeps the entries whose
  * reference is under the handle's sources and writes

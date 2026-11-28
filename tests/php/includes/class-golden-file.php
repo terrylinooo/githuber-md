@@ -16,8 +16,7 @@ class Golden_File {
 
 	/**
 	 * Cases whose expected output is WordPress core's, not the plugin's, and
-	 * differs on WordPress before 7.0 (docs/architecture.md P5 item 7, round
-	 * 22). The snapshots are made with WordPress 7.1; the minimum-version
+	 * differs on WordPress before 7.0. The snapshots are made with WordPress 7.1; the minimum-version
 	 * run on WordPress 6.7 skips exactly these cases and nothing else.
 	 *
 	 * Case => array( first WordPress version with the snapshot's output,

@@ -3,7 +3,7 @@
  *
  * The specs talk to the Markdown editor (CodeMirror 6, the only editor
  * since P4b) through this module, except editor-cm6.spec.js, which tests the
- * editor itself (docs/architecture.md 11.3).
+ * editor itself.
  */
 import { expect } from '@playwright/test';
 

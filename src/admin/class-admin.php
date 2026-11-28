@@ -71,7 +71,7 @@ final class Admin {
 			add_action( 'admin_init', array( $this, 'remove_revisions' ), 999 );
 		}
 
-		// Autosave rule 1 (docs/architecture.md 5.4).
+		// Autosave rule 1.
 		if ( $this->settings->is_yes( 'disable_autosave', 'githuber_markdown' ) ) {
 			add_action( 'wp_print_scripts', array( $this, 'deregister_autosave' ), 10 );
 		}

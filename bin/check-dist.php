@@ -1,6 +1,6 @@
 <?php
 /**
- * Check the release zip's contents (docs/architecture.md P5 item 3): what
+ * Check the release zip's contents: what
  * must be in it, what must not, and its size.
  *
  * Usage: php bin/check-dist.php dist/wp-githuber-md-<version>.zip

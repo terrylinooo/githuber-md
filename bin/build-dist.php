@@ -1,6 +1,6 @@
 <?php
 /**
- * Build the release zip (docs/architecture.md P5 item 3).
+ * Build the release zip.
  *
  * Copies the plugin into dist/wp-githuber-md/ without what .distignore
  * lists, installs the runtime Composer packages there (`composer install

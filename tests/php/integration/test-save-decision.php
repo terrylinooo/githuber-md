@@ -8,7 +8,7 @@
 use Githuber\Post\Post_Meta;
 
 /**
- * Covers docs/architecture.md 5.6 and P4b items 5 and 6, cases (a) to (j):
+ * Covers the save decision, cases (a) to (j):
  * the predicate Post_Meta::is_markdown_active(), the fast path that does
  * not load the save hooks for a post that is not edited as Markdown, the
  * bail-out of the save handler for every other request, and the clearing

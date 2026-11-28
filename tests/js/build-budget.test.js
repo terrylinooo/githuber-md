@@ -1,6 +1,5 @@
 /**
- * The loader stays small and holds no library code (docs/architecture.md
- * 4.3). Runs on the output of `make assets`.
+ * The loader stays small and holds no library code. Runs on the output of `make assets`.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';

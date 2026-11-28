@@ -2,8 +2,7 @@
  * Table of contents: a dependency-free port of the jquery.toc 0.0.6 library
  * (assets/js/jquery.toc.min.js in 1.x) as the plugin called it. Heading ids
  * and the list structure are the library's, byte for byte, because links to
- * those ids exist on the web (docs/architecture.md 6.6;
- * tests/js/features/toc.test.js compares with the library). One deliberate
+ * those ids exist on the web. One deliberate
  * difference: every TOC link points at its heading's final id, where the
  * library left the post TOC pointing at an id the widget run had encoded
  * again (decisions round 10).

@@ -8,7 +8,7 @@
 /**
  * The plugin header, GITHUBER_PLUGIN_VERSION and README.txt's "Stable tag"
  * carry the same version, so the release workflow's own check cannot be the
- * first to notice a mismatch (docs/architecture.md P5 item 1).
+ * first to notice a mismatch.
  */
 class Test_Version extends Githuber_Test_Case {
 
@@ -28,7 +28,7 @@ class Test_Version extends Githuber_Test_Case {
 	 * README.txt passes the WordPress.org readme rules that can be checked
 	 * offline: required headers, "Tested up to" as major.minor, an Upgrade
 	 * Notice for this version of at most 300 characters, and the same
-	 * minimums as the plugin header (docs/architecture.md P5 item 2).
+	 * minimums as the plugin header.
 	 */
 	public function test_readme_headers_and_upgrade_notice() {
 		$readme  = file_get_contents( GITHUBER_PLUGIN_DIR . 'README.txt' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents

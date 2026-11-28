@@ -1,5 +1,5 @@
 /**
- * The toolbar (docs/architecture.md 7.4): buttons with a Dashicon, a label
+ * The toolbar: buttons with a Dashicon, a label
  * and the shortcut in the title; arrow keys move between buttons.
  */
 import { redo, undo } from '@codemirror/commands';

@@ -31,7 +31,7 @@ README.md
 docs
 assets/images/readme
 
-# Packaging output and local tooling (docs/architecture.md P5 item 3).
+# Packaging output and local tooling.
 # vendor/ is not copied: bin/build-dist.php installs the runtime packages
 # into the staging copy with `composer install --no-dev`.
 dist

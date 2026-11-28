@@ -1,5 +1,5 @@
 /**
- * The Dashboard page: feature cards in groups (docs/architecture.md P6, D2).
+ * The Dashboard page: feature cards in groups.
  */
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';

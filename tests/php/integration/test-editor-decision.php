@@ -6,8 +6,8 @@
  */
 
 /**
- * Pins the per-request decision tree of the Markdown controller's init()
- * (docs/architecture.md F2, 5.5): post type support, richeditor_by_default
+ * Pins the per-request decision tree of the Markdown controller's init():
+ * post type support, richeditor_by_default
  * and the per-post value decide whether the Markdown save hooks are loaded,
  * whether the rich editor is allowed (user_can_richedit) and whether the
  * block editor is used (use_block_editor_for_post).

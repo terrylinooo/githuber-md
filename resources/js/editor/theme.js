@@ -1,5 +1,5 @@
 /**
- * Editor themes (docs/architecture.md 7.3, 8.3): `light` with wp-admin
+ * Editor themes: `light` with wp-admin
  * colours, `dark` with One Dark.
  */
 import { EditorView } from '@codemirror/view';

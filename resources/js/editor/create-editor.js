@@ -1,5 +1,5 @@
 /**
- * The CodeMirror 6 view and its extensions (docs/architecture.md 7.3).
+ * The CodeMirror 6 view and its extensions.
  */
 import { Compartment, EditorState } from '@codemirror/state';
 import {

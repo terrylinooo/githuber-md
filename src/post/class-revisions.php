@@ -10,7 +10,7 @@ namespace Githuber\Post;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Revision screen and restore (docs/architecture.md 5.4).
+ * Revision screen and restore.
  */
 final class Revisions {
 

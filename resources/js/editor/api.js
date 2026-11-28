@@ -1,5 +1,5 @@
 /**
- * The plugin's REST routes (docs/architecture.md 5.7), through
+ * The plugin's REST routes, through
  * `wp.apiFetch`, which sends the `X-WP-Nonce` header.
  */
 

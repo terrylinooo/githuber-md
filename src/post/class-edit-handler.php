@@ -12,7 +12,7 @@ use Githuber\Markdown\Converter;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The edit path (docs/architecture.md 5.2).
+ * The edit path.
  */
 final class Edit_Handler {
 

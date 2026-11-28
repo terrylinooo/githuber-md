@@ -1,5 +1,5 @@
 /**
- * JavaScript translations of the editor (docs/architecture.md 7.8).
+ * JavaScript translations of the editor.
  */
 import { describe, expect, it } from 'vitest';
 import gettextParser from 'gettext-parser';

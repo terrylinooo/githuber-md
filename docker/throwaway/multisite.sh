@@ -1,5 +1,5 @@
 #!/bin/sh
-# Multisite smoke test (docs/architecture.md P5 item 8), run by
+# Multisite smoke test, run by
 # `make test.multisite` from the repository root.
 #
 # A throwaway subdirectory network at http://localhost (own Compose project

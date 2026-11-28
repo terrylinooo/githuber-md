@@ -1,5 +1,5 @@
 /**
- * The "Convert to Markdown" notice (docs/architecture.md 5.5, P4b item 8).
+ * The "Convert to Markdown" notice.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

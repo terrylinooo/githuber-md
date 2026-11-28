@@ -162,7 +162,7 @@ MS_PORT ?= 80
 test.multisite: dist ## Install the release zip network-wide on a throwaway multisite and run the @multisite smoke test.
 	sh docker/throwaway/multisite.sh $(VERSION) $(MS_PORT)
 
-# The suite on the minimum WordPress (docs/architecture.md P5 item 7): the
+# The suite on the minimum WordPress: the
 # lowest official 6.7 image (no PHP 7.4 tag exists for 6.7), the plugin from
 # the dist staging copy, screenshot comparisons off (core styles differ).
 MIN_WP_IMAGE ?= wordpress:6.7-php8.1-apache
@@ -222,7 +222,7 @@ test: test.php test.js ## Run PHP and JavaScript tests.
 test.php: ## Run PHPUnit (golden + integration).
 	$(PHP) vendor/bin/phpunit
 
-# PHPUnit on PHP 7.4 (docs/architecture.md P5 item 7, round 22): COMPAT_WP=wp71
+# PHPUnit on PHP 7.4: COMPAT_WP=wp71
 # runs the whole suite against the WordPress 7.1 test libraries with no skip;
 # COMPAT_WP=wp67 runs it against WordPress 6.7, where the two asset suites
 # and the core-difference cases of Golden_File::core_difference() skip.

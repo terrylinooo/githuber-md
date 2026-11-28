@@ -10,7 +10,7 @@ use Githuber\Post\Remote_Images;
 use Githuber\Settings;
 
 /**
- * Covers docs/architecture.md 9.6 and P4b item 2. Every request goes
+ * Covers the copying of remote images. Every request goes
  * through pre_http_request; remote hosts are public IP literals, so
  * wp_http_validate_url() needs no DNS lookup and nothing leaves the
  * machine.

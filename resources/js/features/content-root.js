@@ -1,5 +1,5 @@
 /**
- * Where the post content is (docs/architecture.md 6.6).
+ * Where the post content is.
  */
 
 /**

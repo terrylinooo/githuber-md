@@ -1,5 +1,5 @@
 /**
- * The Settings page: one tab at a time (docs/architecture.md P6, D2).
+ * The Settings page: one tab at a time.
  */
 import { createElement } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';

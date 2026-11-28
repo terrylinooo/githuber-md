@@ -1,6 +1,6 @@
 /**
- * Keeps core's `#content` textarea equal to the editor text
- * (docs/architecture.md 7.5). Core reads the textarea for saving,
+ * Keeps core's `#content` textarea equal to the editor text.
+ * Core reads the textarea for saving,
  * autosave and the "unsaved changes" check.
  */
 

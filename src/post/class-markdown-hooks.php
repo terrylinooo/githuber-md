@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers the save, edit and revision hooks as one set. The admin decides
- * per request whether they are registered (docs/architecture.md F2, 5.6).
+ * per request whether they are registered.
  */
 final class Markdown_Hooks {
 
