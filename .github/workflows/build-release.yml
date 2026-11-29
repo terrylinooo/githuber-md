@@ -84,13 +84,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
+      # .wordpress-org/ replaces /assets on WordPress.org as a whole. It
+      # holds the icon and the small banner; the large banner and the
+      # screenshots are the README's images. WordPress.org shows
+      # screenshot-N.png beside caption N of the Screenshots section of
+      # README.txt, so the names below follow the order of those captions.
+      - name: Images for WordPress.org
+        if: steps.validate.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          cp assets/images/readme/cover.png .wordpress-org/banner-1544x500.png
+          n=0
+          for name in editor frontend-code dashboard settings-editor; do
+            n=$((n + 1))
+            cp "assets/images/readme/${name}.png" ".wordpress-org/screenshot-${n}.png"
+          done
+
       - name: Deploy to WordPress.org
         if: steps.validate.outputs.publish == 'true'
         uses: 10up/action-wordpress-plugin-deploy@2.3.0
+        # The action reads the slug, the version and the build directory from
+        # the environment; it has no inputs for them. Without SLUG it falls
+        # back to the repository name, which is not the plugin's slug.
         env:
           SVN_USERNAME: ${{ secrets.WP_SVN_USER }}
           SVN_PASSWORD: ${{ secrets.WP_SVN_PASS }}
-        with:
-          slug: ${{ env.WP_SLUG }}
-          build-dir: dist/${{ env.WP_SLUG }}
-          generate-zip: true
+          SLUG: ${{ env.WP_SLUG }}
+          VERSION: ${{ steps.validate.outputs.tag }}
+          BUILD_DIR: dist/${{ env.WP_SLUG }}

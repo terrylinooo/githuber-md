@@ -78,10 +78,10 @@ On [GitHub](https://github.com/terrylinooo/githuber-md/issues).
 
 == Screenshots ==
 
-1. The Markdown editor with the live preview (`assets/images/readme/editor.png`).
-2. Highlighted code on the site (`assets/images/readme/frontend-code.png`).
-3. The Dashboard (`assets/images/readme/dashboard.png`).
-4. The Settings page (`assets/images/readme/settings-editor.png`).
+1. The Markdown editor with the live preview.
+2. Highlighted code on the site.
+3. The Dashboard.
+4. The Settings page.
 
 == Translations ==
 

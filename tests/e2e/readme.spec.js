@@ -18,6 +18,7 @@ import { adminPath } from './utils/settings';
 
 const OUT = resolve( import.meta.dirname, '../../assets/images/readme' );
 const FRAMES = resolve( import.meta.dirname, '../../test-results/readme' );
+const DOTORG = resolve( import.meta.dirname, '../../.wordpress-org' );
 
 const VIEWPORT = { width: 1440, height: 900 };
 const SHOT = { animations: 'disabled', caret: 'hide' };
@@ -389,5 +390,38 @@ test.describe( 'README screenshots', { tag: '@readme' }, () => {
 		expect( readFileSync( `${ OUT }/cover.png` ).length ).toBeGreaterThan(
 			0
 		);
+
+		// WordPress.org's plugin banner is the cover: this one at half size,
+		// and cover.png itself, which the release workflow copies beside it
+		// as banner-1544x500.png.
+		await page.addStyleTag( { content: '.cover { zoom: 0.5; }' } );
+		await page
+			.locator( '.cover' )
+			.screenshot( { path: `${ DOTORG }/banner-772x250.png` } );
+	} );
+
+	test( 'WordPress.org icon', async ( { page } ) => {
+		const svg = readFileSync(
+			resolve( import.meta.dirname, '../../assets/images/icon.svg' ),
+			'utf8'
+		);
+
+		// The mark is a rounded square with the letter cut out of it. A white
+		// square under it keeps the letter white on any background.
+		for ( const size of [ 256, 128 ] ) {
+			await page.setViewportSize( { width: size, height: size } );
+			await page.setContent( `<!doctype html><style>
+				body { margin: 0; }
+				.icon { position: relative; width: ${ size }px; height: ${ size }px; }
+				.icon::before { content: ""; position: absolute; inset: 6%;
+					border-radius: 12%; background: #fff; }
+				.icon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+			</style><div class="icon">${ svg }</div>` );
+			const file = `${ DOTORG }/icon-${ size }x${ size }.png`;
+			await page
+				.locator( '.icon' )
+				.screenshot( { path: file, omitBackground: true } );
+			expect( readFileSync( file ).length ).toBeGreaterThan( 0 );
+		}
 	} );
 } );
