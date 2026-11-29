@@ -244,6 +244,11 @@ test.php.matrix: ## PHPUnit on PHP 7.4 with WordPress 7.1 (no skips) and with Wo
 	echo "== PHP 7.4, WordPress 6.7"; $(MAKE) --no-print-directory test.php74 COMPAT_WP=wp67 || status=1; \
 	exit $$status
 
+.PHONY: test.php84
+test.php84: ## Run PHPUnit on PHP 8.4 (builds its image on first use).
+	$(COMPOSE) build -q php84
+	$(COMPOSE) run --rm -q php84 vendor/bin/phpunit
+
 .PHONY: test.golden.update
 test.golden.update: ## Rewrite golden snapshots. Only on code whose output is known to be right.
 	rm -rf tests/golden/expected

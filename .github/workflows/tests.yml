@@ -60,6 +60,24 @@ jobs:
       - name: PHPUnit on PHP 7.4, WordPress 7.1 and WordPress 6.7
         run: make test.php.matrix
 
+  php84:
+    name: PHPUnit on PHP 8.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build tools image
+        run: make build
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Build assets
+        run: make assets
+
+      - name: PHPUnit on PHP 8.4
+        run: make test.php84
+
   e2e-min:
     name: Playwright on WordPress 6.7
     runs-on: ubuntu-latest
