@@ -1,5 +1,9 @@
 # Development tools image: Composer, PHPCS, PHPUnit.
-FROM php:8.3-cli
+#
+# PHP_VERSION is 8.3 for the `php` service and 8.4 for `php84`, which only
+# runs PHPUnit on the newer PHP.
+ARG PHP_VERSION=8.3
+FROM php:${PHP_VERSION}-cli
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends git unzip libzip-dev mariadb-client \

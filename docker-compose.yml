@@ -118,6 +118,28 @@ services:
       - .:/app
       - ./tests/compat/${COMPAT_WP:-wp71}/vendor:/app/vendor
 
+  # PHPUnit on PHP 8.4: the tools image built on PHP 8.4, with the packages
+  # the `php` service installed.
+  php84:
+    build:
+      context: docker/php
+      args:
+        PHP_VERSION: "8.4"
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: githuber-md-php:8.4
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WP_TESTS_DB_HOST: db
+      WP_TESTS_DB_NAME: wordpress_test
+      WP_TESTS_DB_USER: wp_user
+      WP_TESTS_DB_PASSWORD: wp_pass
+    volumes:
+      - .:/app
+
   node:
     image: node:22-bookworm-slim
     profiles: ["tools"]
