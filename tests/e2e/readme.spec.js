@@ -18,6 +18,7 @@ import { adminPath } from './utils/settings';
 
 const OUT = resolve( import.meta.dirname, '../../assets/images/readme' );
 const FRAMES = resolve( import.meta.dirname, '../../test-results/readme' );
+const DOTORG = resolve( import.meta.dirname, '../../.wordpress-org' );
 
 const VIEWPORT = { width: 1440, height: 900 };
 const SHOT = { animations: 'disabled', caret: 'hide' };
@@ -389,5 +390,13 @@ test.describe( 'README screenshots', { tag: '@readme' }, () => {
 		expect( readFileSync( `${ OUT }/cover.png` ).length ).toBeGreaterThan(
 			0
 		);
+
+		// WordPress.org's plugin banner is the cover: this one at half size,
+		// and cover.png itself, which the release workflow copies beside it
+		// as banner-1544x500.png.
+		await page.addStyleTag( { content: '.cover { zoom: 0.5; }' } );
+		await page
+			.locator( '.cover' )
+			.screenshot( { path: `${ DOTORG }/banner-772x250.png` } );
 	} );
 } );

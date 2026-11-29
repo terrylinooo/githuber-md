@@ -84,14 +84,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
-      # WordPress.org shows /assets/screenshot-N.png beside caption N of the
-      # Screenshots section of README.txt. They are the README's images, in
-      # the order of those captions; .wordpress-org/ also holds the banner
-      # and the icon, and replaces /assets as a whole.
-      - name: Screenshots for WordPress.org
+      # .wordpress-org/ replaces /assets on WordPress.org as a whole. It
+      # holds the icon and the small banner; the large banner and the
+      # screenshots are the README's images. WordPress.org shows
+      # screenshot-N.png beside caption N of the Screenshots section of
+      # README.txt, so the names below follow the order of those captions.
+      - name: Images for WordPress.org
         if: steps.validate.outputs.publish == 'true'
         run: |
           set -euo pipefail
+          cp assets/images/readme/cover.png .wordpress-org/banner-1544x500.png
           n=0
           for name in editor frontend-code dashboard settings-editor; do
             n=$((n + 1))
