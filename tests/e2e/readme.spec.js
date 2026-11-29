@@ -399,4 +399,29 @@ test.describe( 'README screenshots', { tag: '@readme' }, () => {
 			.locator( '.cover' )
 			.screenshot( { path: `${ DOTORG }/banner-772x250.png` } );
 	} );
+
+	test( 'WordPress.org icon', async ( { page } ) => {
+		const svg = readFileSync(
+			resolve( import.meta.dirname, '../../assets/images/icon.svg' ),
+			'utf8'
+		);
+
+		// The mark is a rounded square with the letter cut out of it. A white
+		// square under it keeps the letter white on any background.
+		for ( const size of [ 256, 128 ] ) {
+			await page.setViewportSize( { width: size, height: size } );
+			await page.setContent( `<!doctype html><style>
+				body { margin: 0; }
+				.icon { position: relative; width: ${ size }px; height: ${ size }px; }
+				.icon::before { content: ""; position: absolute; inset: 6%;
+					border-radius: 12%; background: #fff; }
+				.icon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+			</style><div class="icon">${ svg }</div>` );
+			const file = `${ DOTORG }/icon-${ size }x${ size }.png`;
+			await page
+				.locator( '.icon' )
+				.screenshot( { path: file, omitBackground: true } );
+			expect( readFileSync( file ).length ).toBeGreaterThan( 0 );
+		}
+	} );
 } );
