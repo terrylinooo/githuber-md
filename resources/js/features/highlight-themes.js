@@ -1,6 +1,5 @@
 /**
- * highlight.js theme option values and their stylesheets in highlight.js 11
- * (docs/architecture.md 8.3).
+ * highlight.js theme option values and their stylesheets in highlight.js 11.
  */
 
 const STYLESHEETS = import.meta.glob(

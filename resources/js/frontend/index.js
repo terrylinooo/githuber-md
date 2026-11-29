@@ -1,7 +1,7 @@
 /**
  * Front-end loader: the only script the plugin puts on a page. It reads the
  * configuration PHP printed, then runs the enabled features that the page
- * needs (docs/architecture.md 6.2).
+ * needs.
  *
  * `window.githuberMd.ready` settles when every feature has finished; then
  * `<html data-githuber-md="done">` is set (tests wait on it).

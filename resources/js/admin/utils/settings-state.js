@@ -1,5 +1,5 @@
 /**
- * Pure state of the settings form (docs/architecture.md P6, D3 and D4).
+ * Pure state of the settings form.
  * `values` are the server's effective values by group and key; the draft
  * is a copy the user edits. Only the keys that differ are sent.
  */

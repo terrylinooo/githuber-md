@@ -1,5 +1,5 @@
 /**
- * Theme option values => stylesheets (docs/architecture.md 8.3).
+ * Theme option values => stylesheets.
  */
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';

@@ -1,5 +1,5 @@
 /**
- * Shortcuts of the editor (docs/architecture.md 7.4).
+ * Shortcuts of the editor.
  */
 import {
 	insertCodeBlock,

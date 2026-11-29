@@ -12,8 +12,8 @@ use Githuber\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Enqueues the loader script module and its configuration
- * (docs/architecture.md 6.1). The loader decides from the page which feature
+ * Enqueues the loader script module and its configuration.
+ * The loader decides from the page which feature
  * chunks to import; PHP only says which features are on.
  */
 final class Assets {

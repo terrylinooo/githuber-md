@@ -8,7 +8,7 @@
 use Githuber\Settings;
 
 /**
- * `githuber-md/v1/settings` (docs/architecture.md P6, D3): permissions, the
+ * `githuber-md/v1/settings`: permissions, the
  * response shape, parity with the sanitiser, and the diff-only save that
  * leaves never-stored keys unset.
  */

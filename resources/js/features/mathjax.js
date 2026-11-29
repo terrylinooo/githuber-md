@@ -8,6 +8,7 @@ import { AllPackages } from 'mathjax-full/js/input/tex/AllPackages.js';
 import { SVG } from 'mathjax-full/js/output/svg.js';
 import { browserAdaptor } from 'mathjax-full/js/adaptors/browserAdaptor.js';
 import { RegisterHTMLHandler } from 'mathjax-full/js/handlers/html.js';
+import { SafeHandler } from 'mathjax-full/js/ui/safe/SafeHandler.js';
 
 import { drawEach } from './diagram-block.js';
 
@@ -62,8 +63,20 @@ function mathDocument() {
 		const adaptor = browserAdaptor();
 		const output = new SVG( { fontCache: 'local' } );
 
-		RegisterHTMLHandler( adaptor );
+		// The formula is the post's text. MathJax's Safe extension keeps
+		// `\href` to http and https, and `\class`, `\cssId` and `\style`
+		// to harmless values.
+		SafeHandler( RegisterHTMLHandler( adaptor ) );
 		mathDocumentInstance = mathjax.document( window.document, {
+			safeOptions: {
+				safeProtocols: {
+					http: true,
+					https: true,
+					file: false,
+					javascript: false,
+					data: false,
+				},
+			},
 			InputJax: new TeX( {
 				packages: AllPackages.filter(
 					( name ) => name !== 'require' && name !== 'autoload'

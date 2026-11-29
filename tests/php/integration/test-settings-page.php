@@ -10,7 +10,7 @@ use Githuber\Frontend\Assets;
 use Githuber\Settings;
 
 /**
- * Covers docs/architecture.md P4a and P6: Settings API registration, the
+ * Covers Settings API registration, the
  * sanitiser per option group and the 1.17.0 options round trip. The admin
  * pages are covered by test-admin-page.php, the REST route by
  * test-rest-settings.php.

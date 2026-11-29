@@ -16,7 +16,7 @@ use WP_Post;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The preview of docs/architecture.md 5.3: the Markdown goes through the same
+ * The preview: the Markdown goes through the same
  * conversion as a save (Save_Handler::convert()), then through `the_content`
  * as the post would on display. Nothing is stored: no post, no meta, no
  * revision, no remote image.
@@ -96,7 +96,9 @@ final class Preview_Renderer {
 					'post_content'          => $content,
 					'post_content_filtered' => '',
 				),
-				false
+				false,
+				// No image is copied; the ID names the author to filter for.
+				$post->ID
 			);
 
 			$stored = wp_unslash( Converter::fix_issue_209( $post_data['post_content'] ) );
@@ -117,7 +119,7 @@ final class Preview_Renderer {
 	/**
 	 * `pre_oembed_result` during render(): no oEmbed request.
 	 *
-	 * Approved deviation from docs/architecture.md 5.3 step 5: `the_content`
+	 * A deliberate difference from a save: `the_content`
 	 * would fetch embeds over HTTP and cache them in the post's meta, and the
 	 * preview must neither request nor write. Core's own filter at priority 10
 	 * still answers embeds of this site's posts; anything else that is not
@@ -133,8 +135,7 @@ final class Preview_Renderer {
 	/**
 	 * `update_post_metadata` during render(): do not store oEmbed results
 	 * (or the failure marker) for the previewed post; WP_Embed writes its
-	 * cache only through update_post_meta() (docs/architecture.md 5.3,
-	 * approved deviation).
+	 * cache only through update_post_meta().
 	 *
 	 * @param null|bool $check     A result from an earlier filter, or null.
 	 * @param int       $object_id Post ID.

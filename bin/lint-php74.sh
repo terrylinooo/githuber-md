@@ -1,7 +1,7 @@
 #!/bin/sh
 # php -l on every PHP file of the release zip's tree (the plugin and its
 # runtime Composer packages), run by `make lint.php74` in the PHP 7.4 image
-# (docs/architecture.md P5 item 7).
+#.
 #
 # Usage: sh bin/lint-php74.sh dist/wp-githuber-md
 

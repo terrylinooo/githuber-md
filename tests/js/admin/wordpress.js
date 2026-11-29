@@ -1,8 +1,7 @@
 /**
  * WordPress's own React (the `wp-element` build's vendor files) loaded into
  * jsdom, and stand-ins for wp.i18n, wp.a11y and wp.apiFetch, so the admin
- * app's components run as they do in wp-admin (docs/architecture.md P6,
- * item 5). Call installWordPress() before importing an admin module: the
+ * app's components run as they do in wp-admin. Call installWordPress() before importing an admin module: the
  * shims read window.wp when they load.
  */
 import { readFileSync } from 'node:fs';

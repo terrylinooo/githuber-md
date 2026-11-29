@@ -12,8 +12,7 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Stores a pasted image somewhere and returns its URL (docs/architecture.md
- * 7.7). The image has been checked by the caller before a backend sees it.
+ * Stores a pasted image somewhere and returns its URL. The image has been checked by the caller before a backend sees it.
  */
 interface Image_Uploader {
 

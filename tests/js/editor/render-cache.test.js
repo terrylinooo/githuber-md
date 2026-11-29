@@ -1,5 +1,5 @@
 /**
- * Render cache of the preview (docs/architecture.md 7.6): an unchanged math
+ * Render cache of the preview: an unchanged math
  * or diagram node is reused, a changed one is drawn again.
  */
 import { describe, expect, it, vi } from 'vitest';

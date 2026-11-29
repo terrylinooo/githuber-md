@@ -12,7 +12,7 @@ use Githuber\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The backend table of docs/architecture.md 7.7, with the fallbacks of 1.x.
+ * Picks the upload backend, with the fallbacks of 1.x.
  */
 final class Uploader_Factory {
 

@@ -8,7 +8,7 @@
 use Githuber\Post\Post_Meta;
 
 /**
- * Pins the two autosave paths of wp_autosave() (docs/architecture.md 5.4):
+ * Pins the two autosave paths of wp_autosave():
  * the autosave of a published post is a revision named
  * `<parent>-autosave-v1`, converted like a normal save; the autosave of a
  * draft by its author updates the post itself through edit_post().

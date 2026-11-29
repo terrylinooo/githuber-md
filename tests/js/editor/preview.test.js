@@ -1,5 +1,5 @@
 /**
- * Preview scheduling (docs/architecture.md 7.6).
+ * Preview scheduling.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

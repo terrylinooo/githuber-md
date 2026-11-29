@@ -1,5 +1,5 @@
 /**
- * The per-post "Enable Markdown" switch (docs/architecture.md 5.5): stores
+ * The per-post "Enable Markdown" switch: stores
  * the choice, then reloads so the screen opens with the chosen editor.
  */
 

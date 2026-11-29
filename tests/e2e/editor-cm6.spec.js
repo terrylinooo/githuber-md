@@ -1,6 +1,6 @@
 /**
- * The CodeMirror 6 editor with real keyboard and mouse events
- * (docs/architecture.md 7, P3b acceptance). `make test.e2e` turns image
+ * The CodeMirror 6 editor with real keyboard and mouse events.
+ * `make test.e2e` turns image
  * paste on for the run.
  */
 import { readFileSync } from 'node:fs';

@@ -9,6 +9,7 @@ import {
 	prepareDiagram,
 	replaceWithDrawing,
 } from './diagram-block.js';
+import { isSafeUrl } from './safe-url.js';
 
 /**
  * Draw flowchart blocks (`flow` and `flowchart`).
@@ -25,6 +26,18 @@ export function render( codes ) {
 		);
 
 		const chart = flowchart.parse( source );
+
+		// The source is the post's text. flowchart.js would turn `:>url`
+		// into a link of any scheme and call the global function named by
+		// `:$name` on a click; only ordinary links are kept.
+		for ( const symbol of Object.values( chart.symbols || {} ) ) {
+			symbol.function = null;
+
+			if ( symbol.link && ! isSafeUrl( symbol.link ) ) {
+				symbol.link = null;
+				symbol.target = null;
+			}
+		}
 
 		replaceWithDrawing( code, source, () => chart.drawSVG( code ) );
 	} );

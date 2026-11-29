@@ -16,8 +16,8 @@ use WP_Post;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Loads the Markdown editor (CodeMirror 6) on post.php and post-new.php
- * (docs/architecture.md 7.1): core's textarea without TinyMCE and
+ * Loads the Markdown editor (CodeMirror 6) on post.php and post-new.php:
+ * core's textarea without TinyMCE and
  * Quicktags, the editor script with its translations, styles and
  * configuration.
  */
@@ -38,8 +38,7 @@ final class Editor_Screen {
 	const GROUP = 'githuber_markdown';
 
 	/**
-	 * Values of `editor_editor_theme` that map to the dark theme
-	 * (docs/architecture.md 8.3).
+	 * Values of `editor_editor_theme` that map to the dark theme.
 	 *
 	 * @var string[]
 	 */
@@ -179,7 +178,7 @@ final class Editor_Screen {
 	}
 
 	/**
-	 * The editor configuration (docs/architecture.md 7.1). The tool flags
+	 * The editor configuration. The tool flags
 	 * follow the REST API's own checks, capability included; nothing secret
 	 * is in it.
 	 *
@@ -212,7 +211,7 @@ final class Editor_Screen {
 	}
 
 	/**
-	 * `editor_editor_theme` as `light` or `dark` (docs/architecture.md 8.3).
+	 * `editor_editor_theme` as `light` or `dark`.
 	 *
 	 * @param mixed $value Stored value.
 	 * @return string

@@ -1,5 +1,5 @@
 /**
- * The dashboard's feature cards (docs/architecture.md P6, D2). Titles and
+ * The dashboard's feature cards. Titles and
  * descriptions come from the server's field texts of `key`.
  */
 import { __ } from '@wordpress/i18n';

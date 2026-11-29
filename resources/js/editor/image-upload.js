@@ -1,5 +1,5 @@
 /**
- * Paste and drop of images (docs/architecture.md 7.7).
+ * Paste and drop of images.
  */
 
 /**

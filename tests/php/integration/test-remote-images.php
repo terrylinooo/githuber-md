@@ -10,7 +10,7 @@ use Githuber\Post\Remote_Images;
 use Githuber\Settings;
 
 /**
- * Covers docs/architecture.md 9.6 and P4b item 2. Every request goes
+ * Covers the copying of remote images. Every request goes
  * through pre_http_request; remote hosts are public IP literals, so
  * wp_http_validate_url() needs no DNS lookup and nothing leaves the
  * machine.
@@ -303,6 +303,35 @@ class Test_Remote_Images extends Githuber_Test_Case {
 		$this->assertSame( 1, preg_match( '#https?://[^"]+/post-' . $post_id . '-[0-9a-f]+\.png#', $saved->post_content, $match ) );
 		$this->local_url( $match[0] );
 		$this->assertSame( "A ![pic]({$match[0]}) here.", $saved->post_content_filtered );
+	}
+
+	/**
+	 * A user who cannot upload files cannot have the server store copies:
+	 * a contributor who sends the ticked box gets no request and no file.
+	 * The meta box is not shown to contributors, but the form field is only
+	 * a field.
+	 */
+	public function test_save_by_a_user_who_cannot_upload_copies_nothing() {
+		$remote = self::HOST . '/contributor.png';
+
+		$this->answers[ $remote ] = array( 200, $this->image( 'image.png' ) );
+
+		$profile         = Golden_File::profiles()['defaults'];
+		$profile['role'] = 'contributor';
+		$this->apply_profile( $profile );
+
+		$options                       = get_option( 'githuber_markdown' );
+		$options['fetch_remote_image'] = 'yes';
+		update_option( 'githuber_markdown', $options );
+		$this->load_markdown_hooks();
+
+		$this->assertFalse( current_user_can( 'upload_files' ) );
+
+		$this->set_request( array(), array( 'fetch_remote_image' => 'yes' ) );
+		$post_id = $this->save_markdown_post( "A ![pic]({$remote}) here." );
+
+		$this->assertSame( array(), $this->requested );
+		$this->assertStringContainsString( $remote, $this->get_raw_post( $post_id )->post_content );
 	}
 
 	/**

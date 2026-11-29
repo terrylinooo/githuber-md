@@ -18,16 +18,20 @@ final class Inline_Math {
 	/**
 	 * Entities that Parsedown wrote into the code, and what they stand for.
 	 *
+	 * `&lt;` is not among them: a decoded "<" would let the formula open an
+	 * HTML tag. The renderers read the element's text, where `&lt;` is "<"
+	 * anyway.
+	 *
 	 * @var string[]
 	 */
-	const ENTITIES = array( '&lt;', '&gt;', '&quot;', '&#039;', '&#038;', '&amp;', "\n", "\r" );
+	const ENTITIES = array( '&gt;', '&quot;', '&#039;', '&#038;', '&amp;', "\n", "\r" );
 
 	/**
 	 * Replacements for ENTITIES.
 	 *
 	 * @var string[]
 	 */
-	const CHARACTERS = array( '<', '>', '"', "'", '&', '&', ' ', ' ' );
+	const CHARACTERS = array( '>', '"', "'", '&', '&', ' ', ' ' );
 
 	/**
 	 * `<code>$$…$$</code>` → `<code class="katex-inline">…</code>`.

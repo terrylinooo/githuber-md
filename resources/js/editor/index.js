@@ -1,5 +1,5 @@
 /**
- * Markdown editor entry (docs/architecture.md 7): CodeMirror 6 in place of
+ * Markdown editor entry: CodeMirror 6 in place of
  * core's `#content` textarea, a server-rendered preview, and the meta box
  * tools. The configuration comes from `window.githuberMdEditorConfig`.
  */

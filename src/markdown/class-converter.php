@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * restores fenced code blocks around KSES.
  *
  * The steps and their order are the save contract pinned by the golden
- * files (docs/architecture.md 4.1.2).
+ * files.
  */
 final class Converter {
 

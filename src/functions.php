@@ -12,7 +12,7 @@ if ( ! function_exists( 'githuber_get_option' ) ) {
 	 * Get the value of a settings field.
 	 *
 	 * Returns the stored value, else $default; it never applies a settings
-	 * page default (docs/architecture.md F3).
+	 * page default.
 	 *
 	 * @param string $option  Settings field name.
 	 * @param string $section The option group the field belongs to.

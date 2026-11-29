@@ -71,8 +71,7 @@ final class Plugin {
 	}
 
 	/**
-	 * `rest_api_init`: the plugin's REST routes (docs/architecture.md 5.3,
-	 * 5.5, 7.7). They are always registered; a route whose feature is off
+	 * `rest_api_init`: the plugin's REST routes. They are always registered; a route whose feature is off
 	 * answers 403 after its permission check (Round 11).
 	 */
 	public function register_rest_routes() {

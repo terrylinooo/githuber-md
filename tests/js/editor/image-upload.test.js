@@ -1,5 +1,5 @@
 /**
- * Image paste and drop (docs/architecture.md 7.7).
+ * Image paste and drop.
  */
 import { describe, expect, it, vi } from 'vitest';
 

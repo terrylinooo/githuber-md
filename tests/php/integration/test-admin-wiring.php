@@ -372,6 +372,46 @@ class Test_Admin_Wiring extends Githuber_Test_Case {
 	}
 
 	/**
+	 * The restore_ampersands filter never changes the URL the browser sees: an `&amp;`
+	 * followed by what would then read as a character reference (`#58;`,
+	 * `colon;`, `Tab;`) stays encoded. Otherwise display could turn a
+	 * relative URL into one with a scheme that nothing checked.
+	 *
+	 * KSES already refuses these values for users without unfiltered_html,
+	 * so this is a second line of defence. The scheme `probe:` stands for
+	 * any scheme a link should not have.
+	 *
+	 * @testWith ["&amp;#112;robe&amp;#58;value"]
+	 *           ["&amp;#x70;robe&amp;#x3a;value"]
+	 *           ["probe&amp;colon;value"]
+	 *           ["pro&amp;Tab;be&amp;#58;value"]
+	 *
+	 * @param string $href The href as stored.
+	 */
+	public function test_restore_ampersands_keeps_the_url( $href ) {
+		$this->store_options( array( 'githuber_preferences' => array( 'restore_ampersands' => 'yes' ) ) );
+
+		remove_all_filters( 'the_content' );
+		$this->boot_plugin( false );
+
+		$stored = '<a href="' . $href . '">x</a>';
+
+		$this->assertSame( $this->href_of( $stored ), $this->href_of( apply_filters( 'the_content', $stored ) ) );
+	}
+
+	/**
+	 * The decoded href of the first link, as a browser reads it.
+	 *
+	 * @param string $html HTML.
+	 * @return string|null
+	 */
+	private function href_of( $html ) {
+		$tags = new WP_HTML_Tag_Processor( $html );
+
+		return $tags->next_tag( 'A' ) ? $tags->get_attribute( 'href' ) : null;
+	}
+
+	/**
 	 * Store option groups.
 	 *
 	 * @param array $options Option groups.

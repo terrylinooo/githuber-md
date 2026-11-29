@@ -1,5 +1,5 @@
 /**
- * Scroll sync between the editor and the preview (docs/architecture.md 7.6).
+ * Scroll sync between the editor and the preview.
  */
 import { syntaxTree } from '@codemirror/language';
 

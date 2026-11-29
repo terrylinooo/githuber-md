@@ -97,30 +97,13 @@ Githuber MD 讓你用 Markdown 撰寫 WordPress 的文章和頁面。它把傳�
 
 2.0.0 版把整個外掛重新寫過。升級不會變更你的文章。1.x 使用者會注意到的差異：
 
-| 項目 | 變更內容 |
-| --- | --- |
-| 系統需求 | WordPress 6.7 和 PHP 7.4 以上。在較舊的版本上，外掛只會顯示一則提示，不做其他事；已發佈的文章照常顯示。 |
-| 文章 | 升級不會變更已儲存的文章。Markdown 仍然存在 `post_content_filtered`，HTML 存在 `post_content`，和以前一樣。 |
-| 編輯器 | 以 CodeMirror 6 取代 Editor.md，提供工具列、鍵盤快速鍵、編輯／分割／預覽模式、全螢幕、圖片貼上與拖放，以及媒體視窗。沒有可以切回舊版的設定（`editor_engine` 選項只在開發期間存在過）。以 HTML 撰寫的文章會顯示「轉換成 Markdown」提示。 |
-| 移除的編輯器工具 | 拼字檢查字典（改用瀏覽器內建的拼字檢查）、關鍵字建議工具、Editor.md 主題（編輯器現在只有淺色或深色）、工具列主題、「HTML decode」選項，以及日期／時間、HTML 實體、參考連結和 emoji 選擇器按鈕。Ctrl/Cmd-K 現在是「連結」。 |
-| 預覽 | 由伺服器以和儲存時相同的程式碼產生，所以和儲存後的文章一模一樣。`[toc]` 會照字面顯示，和網站上一樣。從未顯示過的嵌入內容，在文章被瀏覽過之前會顯示成連結。預覽不會寫入任何資料，也不會向其他網站發出請求。 |
-| 不再使用 CDN | 所有函式庫都和外掛打包在一起。`cdnjs`／`jsDelivr` 選項已經移除，已儲存的值會被忽略。不論在編輯器還是前台，都不會從其他網站載入任何東西。 |
-| 載入方式 | 前台只有一支小小的指令碼；函式庫只在需要的頁面載入。在模組啟用前儲存的文章，現在不必重新儲存就能用上它。彙整頁面會轉譯每篇文章的區塊。套件大小約為 1.x 的一半。 |
-| 程式碼高亮 | Prism 1.30 和 highlight.js 11（class 名稱改變；部分 highlight.js 主題更名）。兩者都開啟時只會執行 Prism，設定頁面也會這樣儲存。複製按鈕放在 `<pre>` 外面，所以程式碼區塊左側會稍微窄一點。 |
-| 數學式 | KaTeX 0.19；MathJax 3 由外掛提供（沒有右鍵選單）。 |
-| 圖表 | Mermaid 12（新的預設外觀，節點較寬）。開啟 Prism 時 Mermaid 不會再壞掉。有錯誤的圖表會保留原始文字而不是顯示錯誤圖片，也不會影響其他圖表。flowchart.js 和循序圖已更新。 |
-| Emoji | `:shortcode:` 會轉成放在 `span.githuber-md-emoji` 裡的 Unicode 字元（針對 `.post .emoji` 寫的自訂 CSS 必須修改），而且只在文章內容中轉換。沒有對應 Unicode emoji 的名稱（例如 `:octocat:`）會保留為文字。 |
-| 目錄 | 支援區塊佈景主題，會列出文章的標題，id 從 `toc-0` 開始；傳統佈景主題上的 id 不變。目錄連結一律指向標題最終的 id。小工具仍然只在單篇文章顯示。 |
-| 在新分頁開啟連結 | 支援區塊佈景主題，並加上 `rel="noopener"`。 |
-| 設定 | 新增頂層的「Githuber MD」選單：一個「控制台」，每項功能各有一張卡片（開啟或關閉、看它影響哪些地方、打開它的設定），以及分成多個分頁的「設定」頁面。舊的「設定」>「WP Githuber MD」網址會開啟控制台。變更會在你按下「儲存」時，透過 REST 路由 githuber-md/v1/settings 存下；只會寫入你變更過的選項，所以從未儲存過的選項意義不變。已儲存的選項會原樣讀取；已移除的選項會在其所屬群組儲存時刪除。未設定的選項會顯示它實際的行為。文章類型清單只列出有管理畫面的類型。「關於」分頁變短了。 |
-| 工具和權限 | 單篇文章開關、HTML 轉 Markdown 和圖片貼上都改用 REST API（`githuber-md/v1`），並依權限（`edit_post`、`publish_posts`、`upload_files`）判斷，而不是依角色名稱。HTML 轉 Markdown 不會再刪掉雙引號。圖片貼上接受 PNG、JPEG、GIF 和 WebP，會檢查檔案的實際內容和上傳大小限制，上傳到 Imgur、sm.ms 和 Chevereto 時改用 WordPress HTTP API 並驗證憑證。 |
-| 把文章切換到視覺化編輯器 | 從視覺化編輯器儲存後，現在會取代 Markdown 原始內容（較早的修訂版本仍保有它）。開啟「預設使用視覺化編輯器」時，已經是 Markdown 的文章仍會以 Markdown 編輯器開啟，還不是 Markdown 的文章則以 HTML 儲存。 |
-| 遠端圖片下載 | 使用 WordPress HTTP API，拒絕私人和本機位址（包括作為重新導向目標時），只接受 PNG、JPEG、GIF 和 WebP，下載失敗時不更動網址。 |
-| 已移除 | 留言 Markdown 的程式碼（從來沒有正常運作過）、除錯模式、XML-RPC 程式碼（從來沒有執行過），以及所有 admin-ajax 端點。 |
-| 管理後台 | 外掛不再在每個管理畫面加入樣式表。修訂版本畫面會把 Markdown 欄位標示為「Markdown 內容」。 |
-| 翻譯 | 繁體中文（zh_TW）和簡體中文（zh_CN）涵蓋所有字串，包括編輯器。 |
-| 開發者 | 全域函式 `githuber_get_current_post_id()`、`githuber_get_current_post_type()`、`githuber_current_user_can()` 和 `githuber_load_view()` 已棄用：它們仍然存在，會記錄棄用通知，並將在之後的主要版本移除。`githuber_get_option()` 保留。新的 filter：`githuber_md_supported_post_types`、`githuber_md_content_selector`、`githuber_md_preview_max_bytes`、`githuber_md_html_max_bytes`；拼錯的 `githuber_md_suppot_post_types` 仍然有效。 |
-| 解除安裝 | 開啟「清除所有設定」時，解除安裝也會移除 MathJax 的文章 meta。在多站網路上只會清理執行解除安裝的那個網站。 |
+* **系統需求：**WordPress 6.7 和 PHP 7.4 以上。
+* **編輯器：**CodeMirror 6 取代 Editor.md。拼字檢查字典、關鍵字建議工具和 Editor.md 佈景主題已移除。
+* **不再使用 CDN：**所有函式庫都隨外掛提供，不會從其他網站載入任何東西。
+* **設定：**新的 Githuber MD 選單，有「控制台」和「設定」兩個頁面。你已儲存的選項會保留。
+* **安全性：**內容過濾更嚴格。用 Markdown 寫的連結只保留 WordPress 允許的 URL 協定；作者不能發佈未過濾 HTML 的文章，一律會過濾。
+
+完整的變更清單請看[變更記錄](https://wordpress.org/plugins/wp-githuber-md/#developers)。
 
 ## 常見問題
 
@@ -146,37 +129,10 @@ make setup     # build images, start containers, install dependencies and WordPr
 |---|---|
 | `make assets` | 用 Vite 把前端建置到 `build/`（`make assets.watch` 會在檔案變更時重新建置） |
 | `make lint` | WordPress 程式碼標準（PHPCS 搭配 WPCS 和 PHPCompatibilityWP，針對 PHP 7.4+）和 ESLint（`@wordpress/eslint-plugin`） |
-| `make lint.php74` | 在 `php:7.4-cli` 中對發行 zip 裡的每個 PHP 檔案執行 `php -l` |
 | `make test.php` | PHPUnit：golden 快照和整合測試 |
-| `make compat.install` / `make test.php.matrix` | 在 PHP 7.4 上執行 PHPUnit：分別對 WordPress 7.1 測試函式庫（不略過任何測試）和最低版本 WordPress 6.7（`tests/compat/`；`make test.php74 COMPAT_WP=wp67` 只跑其中一組） |
 | `make test.js` | Vitest 單元測試（會先建置） |
 | `make test.e2e` | Playwright 端對端測試：所有測試在區塊佈景主題上跑一次，再把前台測試在傳統測試佈景主題 `tests/e2e/fixtures/themes/githuber-classic` 上跑一次 |
-| `make test.e2e.min` | 同一組測試在 WordPress 6.7 上執行，使用用完即丟的 Compose 專案 |
-| `make i18n` / `make i18n.check` | 重新產生 POT 和編輯器的 JSON 翻譯檔／檢查它們是否為最新 |
 | `make dist` | 建置 `dist/wp-githuber-md-<version>.zip`（發行流程使用同一支指令碼）並檢查內容 |
-| `make test.dist` | 在用完即丟的 Compose 專案中，把該 zip 安裝到全新的 WordPress 上，並執行 `@dist` 冒煙測試 |
-| `make test.multisite` | 在用完即丟的多站網路（`http://localhost`，連接埠 80）上全網路安裝該 zip，並執行 `@multisite` 冒煙測試 |
-| `make wp.profile PROFILE=defaults` | 套用 `tests/golden/profiles.php` 中的設定組合 |
-| `make readme.screenshots` | 從執行中的網站重新拍攝 `assets/images/readme/` 裡的 README 圖片（`tests/e2e/readme.spec.js`） |
-
-**程式碼結構。** PHP 位於 `src/`，使用 `Githuber` 命名空間和 WordPress 風格的檔名（`Githuber\Post\Save_Handler` 對應 `src/post/class-save-handler.php`；見 `src/class-autoloader.php`）：`markdown/` 把 Markdown 轉成 HTML，`post/` 放儲存、編輯和修訂版本的 hook，`rest/` 是 REST API，`uploads/` 是圖片上傳後端，`admin/` 是 wp-admin 的串接、設定頁面和 meta box，`frontend/` 是前台輸出，`views/` 是範本。`admin/class-admin-page.php` 提供「控制台」和「設定」應用程式（`resources/js/admin`，使用 WordPress 內建的 React，Tailwind 範圍限定在 `#githuber-md-admin`），`rest/class-settings-controller.php` 負責儲存它的選項。`src/deprecated.php` 保留四個 1.x 全域函式作為已棄用的相容層。`docs/architecture.md` 是設計文件。
-
-**前端。** `resources/js` 是原始碼：`frontend/index.js` 是外掛唯一放到頁面上的指令碼（只有幾 KB 的 script module）；它讀取設定，找出頁面需要什麼，再按需匯入功能區塊（`features/*.js`：Prism 或 highlight.js、複製按鈕、連結目標、KaTeX、MathJax 3、Mermaid、flowchart、循序圖、emoji、目錄）。`editor/` 是 CodeMirror 6 編輯器，`admin/` 是「控制台」和「設定」應用程式（元件移植自 Airygen SEO）。不使用 jQuery。所有函式庫都來自 `node_modules`，由 Vite 打包到 `build/`（不在 Git 中；由 `make dist` 和發行流程建置）。`build/entries.php` 告訴 PHP 帶雜湊值的入口檔案。不會從其他主機載入任何檔案。
-
-**Golden 快照。** `tests/golden/fixtures/*.md` 會在 `tests/golden/profiles.php` 的每個設定組合下儲存；寫進資料庫的內容、編輯器拿回的內容和訪客看到的內容，都會和 `tests/golden/expected/` 比對。它們是既有文章的相容性契約。只有在刻意變更輸出時，才用 `make test.golden.update` 更新，並檢查 diff。
-
-**更新快照。** 每種快照都有自己的重寫方式；只在刻意變更輸出時執行，並在保留之前檢查 diff。
-
-| 快照 | 位置 | 重寫方式 |
-|---|---|---|
-| Golden 儲存、顯示和資源輸出 | `tests/golden/expected/` | `make test.golden.update`（刪除該資料夾，再以 `GOLDEN_UPDATE=1` 重新執行 `--group golden`） |
-| 各設定組合的前台行內 CSS（`md-style`） | `tests/php/fixtures/md-style/*.css` | `docker compose run --rm php env GOLDEN_UPDATE=1 vendor/bin/phpunit --filter Test_Frontend_Style`（`make test.golden.update` 不會動到這些） |
-| 錄製的 HTTP 回應（oEmbed） | `tests/php/fixtures/http/` | 手動重新抓取網址並取代檔案。PHPUnit 測試永遠不連網：任何沒有錄製回應的 HTTP 請求都會讓測試失敗。 |
-| E2E 截圖（每個功能區塊和佈景主題各一張，加上整篇文章） | `tests/e2e/__screenshots__/` | `make test.e2e.update`（兩種佈景主題） |
-
-**探測指令碼。** `tests/php/fixtures/probes/` 放的是測試會在新的 PHP 程序中執行的指令碼，處理在 PHPUnit 裡做不到的事：系統需求提示是在載入外掛主檔案時決定的（`admin-notices.php`，由 `test-requirements.php` 使用），而 `uninstall.php` 需要常數 `WP_UNINSTALL_PLUGIN`，這個常數一旦定義就會在整個執行期間保持定義（`uninstall.php`，由 `test-uninstall.php` 使用）。它們讀取 PHPUnit 的測試資料庫，寫入的任何東西都會復原，並把結果印成最後一行 `GITHUBER_PROBE <JSON>`。要除錯時，在測試資料庫存在期間手動執行，例如 `docker compose run --rm php php tests/php/fixtures/probes/admin-notices.php '{}' control`。
-
-**翻譯。** `languages/` 放 POT、`zh_TW` 和 `zh_CN` 翻譯目錄，以及編輯器的 JSON 檔案。修改字串之後：執行 `make i18n`、翻譯新的條目、編譯 `.mo` 檔（`msgfmt`）、再執行一次 `make i18n`；`tests/js/translations.test.js` 會檢查每個條目都已翻譯。
 
 ## 授權
 

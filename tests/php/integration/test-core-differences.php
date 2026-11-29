@@ -6,7 +6,7 @@
  */
 
 /**
- * Golden_File::core_difference() (docs/architecture.md P5 item 7, round 22)
+ * Golden_File::core_difference()
  * skips only the listed cases, only before WordPress 7.0, and never on the
  * main matrix.
  */

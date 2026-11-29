@@ -1,5 +1,5 @@
 /**
- * The Dashboard and Settings pages (docs/architecture.md P6): toggles saved
+ * The Dashboard and Settings pages: toggles saved
  * with Save, kept after a reload and stored as expected; the highlighter
  * exclusion; child fields that follow their feature; the unsaved-changes
  * guard; the old address; no access for an author; and the app's styles

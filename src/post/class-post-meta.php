@@ -154,8 +154,7 @@ final class Post_Meta {
 	}
 
 	/**
-	 * Whether a post is edited and saved as Markdown (docs/architecture.md
-	 * 5.6, decision A2): the post type supports Markdown and the post does
+	 * Whether a post is edited and saved as Markdown: the post type supports Markdown and the post does
 	 * not prefer the rich editor. For a revision, its parent decides. For
 	 * $post_id = 0 (a post created in one call) only the post type and
 	 * richeditor_by_default count.

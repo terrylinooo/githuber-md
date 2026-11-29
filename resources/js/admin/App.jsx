@@ -1,6 +1,5 @@
 /**
- * The admin app: Dashboard and Settings in one state (docs/architecture.md
- * P6). Values load with the page (inline configuration) and are saved
+ * The admin app: Dashboard and Settings in one state. Values load with the page (inline configuration) and are saved
  * through `githuber-md/v1/settings`, sending only the changed keys.
  */
 import {

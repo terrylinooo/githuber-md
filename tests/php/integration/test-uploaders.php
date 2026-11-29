@@ -13,7 +13,7 @@ use Githuber\Uploads\Smms_Uploader;
 use Githuber\Uploads\Uploader_Factory;
 
 /**
- * Covers docs/architecture.md 7.7 and the P3a acceptance (images, HTTP guard),
+ * Covers the upload backends (images, HTTP guard),
  * Round 11 (413 and 415, upload_size_limit).
  */
 class Test_Uploaders extends Githuber_Test_Case {

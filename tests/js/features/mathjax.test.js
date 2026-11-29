@@ -9,6 +9,7 @@ const mj = vi.hoisted( () => ( {
 	convert: vi.fn(),
 	adaptor: { append: vi.fn(), head: vi.fn( ( doc ) => doc.head ) },
 	sheet: null,
+	safeHandler: null,
 } ) );
 
 vi.mock( 'mathjax-full/js/mathjax.js', () => ( {
@@ -36,7 +37,12 @@ vi.mock( 'mathjax-full/js/adaptors/browserAdaptor.js', () => ( {
 	browserAdaptor: () => mj.adaptor,
 } ) );
 vi.mock( 'mathjax-full/js/handlers/html.js', () => ( {
-	RegisterHTMLHandler: vi.fn(),
+	RegisterHTMLHandler: vi.fn( () => 'html-handler' ),
+} ) );
+vi.mock( 'mathjax-full/js/ui/safe/SafeHandler.js', () => ( {
+	SafeHandler: ( handler ) => {
+		mj.safeHandler = handler;
+	},
 } ) );
 
 const { render, TEXVC_MACROS } =
@@ -105,6 +111,10 @@ describe( 'mathjax', () => {
 			natnums: '{\\mathbb{N}}',
 		} );
 		expect( Object.keys( TEXVC_MACROS ) ).toHaveLength( 30 );
+	} );
+
+	it( "wraps the HTML handler in MathJax's Safe extension", () => {
+		expect( mj.safeHandler ).toBe( 'html-handler' );
 	} );
 
 	it( 'marks math MathJax cannot convert and renders the rest', async () => {

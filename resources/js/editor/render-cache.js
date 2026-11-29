@@ -1,5 +1,5 @@
 /**
- * Render cache of the preview pane (docs/architecture.md 7.6): drawn math
+ * Render cache of the preview pane: drawn math
  * and diagram nodes are kept across previews, keyed by language and source
  * text, so typing in a paragraph does not redraw a Mermaid diagram.
  */

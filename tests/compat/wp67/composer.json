@@ -1,6 +1,6 @@
 {
     "name": "terrylinooo/githuber-md-compat-tests-wp67",
-    "description": "Tests-only dependencies of the minimum-version PHPUnit run: PHP 7.4 and WordPress 6.7, the minimum (docs/architecture.md P5 item 7). Installed into tests/compat/wp67/vendor, which docker-compose.yml mounts as vendor/ for the php74 service only.",
+    "description": "Tests-only dependencies of the minimum-version PHPUnit run: PHP 7.4 and WordPress 6.7, the minimum. Installed into tests/compat/wp67/vendor, which docker-compose.yml mounts as vendor/ for the php74 service only.",
     "license": "GPL-3.0-or-later",
     "require": {
         "php": ">=7.4",

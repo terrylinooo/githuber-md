@@ -1,5 +1,5 @@
 /**
- * Multisite smoke test (docs/architecture.md P5 item 8). Runs only through
+ * Multisite smoke test. Runs only through
  * `make test.multisite`: a throwaway subdirectory network at
  * http://localhost (port 80, since multisite refuses a port), the release zip
  * activated network-wide, a second site at /two/.

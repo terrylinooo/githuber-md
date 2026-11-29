@@ -1,6 +1,6 @@
 /**
- * The plugin's own catalogues with the site language set to zh_TW
- * (docs/architecture.md P4b item 9): a toolbar label of the editor (the
+ * The plugin's own catalogues with the site language set to zh_TW:
+ * a toolbar label of the editor (the
  * JavaScript translations) and a settings field (the PHP catalogue).
  *
  * bin/e2e-fixtures.php makes zh_TW an installed language (an empty core

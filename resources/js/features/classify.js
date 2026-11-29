@@ -1,6 +1,6 @@
 /**
  * Decides which element goes to which feature. Pure and synchronous: one
- * pass over the root, no DOM changes (docs/architecture.md 6.3).
+ * pass over the root, no DOM changes.
  */
 import { languageOf, renderedFeatureOf } from './languages.js';
 

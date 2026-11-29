@@ -1,5 +1,5 @@
 /**
- * The admin app's data and state rules (docs/architecture.md P6, D2–D4).
+ * The admin app's data and state rules.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

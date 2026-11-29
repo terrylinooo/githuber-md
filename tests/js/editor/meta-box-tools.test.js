@@ -1,6 +1,5 @@
 /**
- * The HTML to Markdown and per-post switch meta boxes
- * (docs/architecture.md 5.5).
+ * The HTML to Markdown and per-post switch meta boxes.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -97,30 +97,13 @@ Githuber MD menüsünde her özellik için bir kart bulunan bir "Dashboard" vard
 
 2.0.0 sürümü, eklentinin baştan sona yeniden yazılmış halidir. Yükseltme yazıları değiştirmez. 1.x kullanıcılarının fark edecekleri:
 
-| Alan | Neler değişti |
-| --- | --- |
-| Gereksinimler | WordPress 6.7 ve PHP 7.4 veya üzeri. Daha eski sürümlerde eklenti bir bildirim gösterir ve başka hiçbir şey yapmaz; yayımlanmış yazılar görüntülenmeye devam eder. |
-| Yazılar | Kayıtlı yazılar yükseltmeyle değişmez. Markdown eskisi gibi `post_content_filtered` alanında, HTML ise `post_content` alanında saklanır. |
-| Düzenleyici | Editor.md'nin yerini CodeMirror 6 alır: araç çubuğu, klavye kısayolları, düzenleme / bölünmüş / önizleme modları, tam ekran, görsel yapıştırma ve sürükleyip bırakma ve ortam penceresi. Eski düzenleyiciye dönmek için bir ayar yoktur (`editor_engine` seçeneği yalnızca geliştirme sırasında vardı). HTML ile yazılmış bir yazıda "Convert to Markdown" bildirimi görünür. |
-| Kaldırılan düzenleyici araçları | Yazım denetimi sözlükleri (tarayıcının kendi yazım denetimi kullanılır), anahtar kelime öneri aracı, Editor.md temaları (düzenleyici artık açık veya koyu), araç çubuğu teması, "HTML decode" seçeneği ve tarih/saat, HTML varlıkları, referans bağlantısı ve emoji seçici düğmeleri. Ctrl/Cmd-K artık bağlantı ekler. |
-| Önizleme | Sunucuda, kaydetme ile aynı kodla oluşturulur; bu yüzden kaydedilmiş yazıyla birebir aynıdır. `[toc]`, sitede olduğu gibi düz metin olarak gösterilir. Hiç görüntülenmemiş bir gömülü içerik, yazı görüntülenene kadar bağlantı olarak gösterilir. Önizleme hiçbir şey yazmaz ve başka bir siteye istek göndermez. |
-| CDN yok | Tüm kütüphaneler eklentiyle birlikte paketlenir. `cdnjs` / `jsDelivr` seçenekleri kaldırıldı ve kayıtlı değerler yok sayılır. Ne düzenleyicide ne de ön yüzde başka bir siteden herhangi bir şey yüklenir. |
-| Yükleme | Ön yüzde tek bir küçük betik; kütüphaneler yalnızca onlara ihtiyaç duyan sayfalarda yüklenir. Bir modül etkinleştirilmeden önce kaydedilen yazılar artık yeniden kaydedilmeden o modülden yararlanır. Arşiv sayfaları her yazının bloklarını işler. Paket, 1.x boyutunun yaklaşık yarısıdır. |
-| Vurgulama | Prism 1.30 ve highlight.js 11 (yeni sınıf adları; birkaç highlight.js temasının adı değişti). İkisi birden açıksa yalnızca Prism çalışır ve ayarlar sayfası da ayarı bu şekilde kaydeder. Kopyalama düğmesi `<pre>` öğesinin dışında durur; bu yüzden kod blokları solda biraz daha dardır. |
-| Matematik | KaTeX 0.19; eklentiyle gelen MathJax 3 (sağ tık menüsü yok). |
-| Diyagramlar | Mermaid 12 (yeni varsayılan görünüm, daha geniş düğümler). Mermaid, Prism açıkken artık bozulmaz. Hatalı bir diyagram, hata görseli yerine kaynak metnini korur ve diğer diyagramları durdurmaz. flowchart.js ve sıralama diyagramları güncellendi. |
-| Emoji | `:shortcode:`, yalnızca yazı içeriğinde, `span.githuber-md-emoji` içinde bir Unicode karaktere dönüşür (`.post .emoji` için özel CSS'nin değiştirilmesi gerekir). Unicode karşılığı olmayan adlar (örneğin `:octocat:`) metin olarak kalır. |
-| İçindekiler tablosu | Blok temalarda çalışır; orada makalenin başlıklarını `toc-0` ile başlayan id'lerle listeler. Klasik temalarda id'ler değişmedi. İçindekiler bağlantıları her zaman başlığın son id'sine işaret eder. Bileşen yine yalnızca tekil yazılarda görünür. |
-| Bağlantıları yeni sekmede açma | Blok temalarda çalışır ve `rel="noopener"` ekler. |
-| Ayarlar | Yeni bir üst düzey Githuber MD menüsü: her özellik için bir kart bulunan bir "Dashboard" (özelliği açıp kapatma, neyi etkilediğini görme, ayarlarını açma) ve sekmeli bir "Settings" sayfası. Eski Ayarlar > WP Githuber MD adresi panoyu açar. Değişiklikler Kaydet'e tıkladığınızda githuber-md/v1/settings REST rotası üzerinden kaydedilir; yalnızca değiştirdiğiniz seçenekler yazılır, böylece hiç kaydetmediğiniz seçenekler anlamlarını korur. Kayıtlı seçenekler değiştirilmeden okunur; kaldırılan seçenekler, ait oldukları grup kaydedildiğinde silinir. Ayarlanmamış seçenekler gerçekte ne yaptıklarını gösterir. Yazı türü listesi yalnızca yönetim ekranı olan türleri gösterir. "About" sekmesi kısaltıldı. |
-| Araçlar ve izinler | Yazı başına anahtar, HTML'den Markdown'a dönüştürme ve görsel yapıştırma REST API'yi (`githuber-md/v1`) kullanır ve rol adları yerine yetkilere (`edit_post`, `publish_posts`, `upload_files`) uyar. HTML'den Markdown'a dönüştürme artık çift tırnakları silmez. Görsel yapıştırma PNG, JPEG, GIF ve WebP kabul eder, dosyanın gerçek içeriğini ve yükleme boyutu sınırını denetler; Imgur, sm.ms ve Chevereto yüklemelerini sertifika doğrulamasıyla WordPress HTTP API üzerinden gönderir. |
-| Bir yazıyı görsel düzenleyiciye geçirme | Yazıyı görsel düzenleyiciden kaydetmek artık Markdown kaynağının yerini alır (eski revizyonlar onu saklar). "rich editor by default" açıkken, zaten Markdown olan yazılar Markdown düzenleyicide açılmaya devam eder; henüz Markdown olmayan yazılar ise HTML olarak kaydedilir. |
-| Uzak görsel indirme | WordPress HTTP API'yi kullanır, özel ve yerel adresleri reddeder (yönlendirme hedefi olarak da), yalnızca PNG, JPEG, GIF ve WebP kabul eder ve indirme başarısız olursa URL'ye dokunmaz. |
-| Kaldırılanlar | Yorumlar için Markdown kodu (hiç çalışmadı), hata ayıklama modu, XML-RPC kodu (hiç çalıştırılmadı) ve tüm admin-ajax uç noktaları. |
-| Yönetim paneli | Eklenti artık her yönetim ekranına bir stil dosyası eklemiyor. Revizyonlar ekranı Markdown alanını "Markdown content" olarak etiketler. |
-| Çeviriler | Geleneksel Çince (zh_TW) ve Basitleştirilmiş Çince (zh_CN), düzenleyici dahil tüm metinleri kapsar. |
-| Geliştiriciler | `githuber_get_current_post_id()`, `githuber_get_current_post_type()`, `githuber_current_user_can()` ve `githuber_load_view()` global fonksiyonları kullanımdan kaldırıldı (deprecated): hâlâ mevcutlar ve bir kullanımdan kaldırma bildirimi kaydederler; ilerideki bir ana sürümde kaldırılacaklar. `githuber_get_option()` kalıyor. Yeni filtreler: `githuber_md_supported_post_types`, `githuber_md_content_selector`, `githuber_md_preview_max_bytes`, `githuber_md_html_max_bytes`; yazım hatalı `githuber_md_suppot_post_types` hâlâ çalışır. |
-| Kaldırma | "Clear all Settings" açıkken eklentiyi kaldırmak MathJax yazı meta verilerini de siler. Çoklu sitede yalnızca işlemin çalıştığı siteyi temizler. |
+* **Gereksinimler:** WordPress 6.7 ve PHP 7.4 veya üstü.
+* **Düzenleyici:** CodeMirror 6, Editor.md’nin yerini alır. Yazım denetimi sözlükleri, anahtar kelime öneri aracı ve Editor.md temaları kaldırıldı.
+* **CDN yok:** Tüm kütüphaneler eklentiyle birlikte gelir. Başka bir siteden hiçbir şey yüklenmez.
+* **Ayarlar:** "Dashboard" ve "Settings" sayfalarını içeren yeni bir Githuber MD menüsü. Kayıtlı seçenekleriniz korunur.
+* **Güvenlik:** İçerik daha sıkı süzülür. Markdown ile yazılan bir bağlantı yalnızca WordPress’in izin verdiği URL şemalarını korur; yazarı süzülmemiş HTML yayımlayamayan bir yazı ise her zaman süzülür.
+
+Değişikliklerin tam listesi [değişiklik günlüğünde](https://wordpress.org/plugins/wp-githuber-md/#developers).
 
 ## SSS
 
@@ -146,71 +129,10 @@ make setup     # build images, start containers, install dependencies and WordPr
 |---|---|
 | `make assets` | Ön yüzü Vite ile `build/` dizinine derler (`make assets.watch` değişikliklerde yeniden derler) |
 | `make lint` | WordPress Coding Standards (PHP 7.4+ için WPCS ve PHPCompatibilityWP ile PHPCS) ve ESLint (`@wordpress/eslint-plugin`) |
-| `make lint.php74` | Sürüm zip dosyasındaki her PHP dosyası için `php:7.4-cli` içinde `php -l` |
 | `make test.php` | PHPUnit: golden anlık görüntüler ve entegrasyon testleri |
-| `make compat.install` / `make test.php.matrix` | PHP 7.4 üzerinde PHPUnit: WordPress 7.1 test kütüphanelerine karşı (atlama yok) ve en düşük sürüm olan WordPress 6.7'ye karşı (`tests/compat/`; `make test.php74 COMPAT_WP=wp67` tek bir kolu çalıştırır) |
 | `make test.js` | Vitest birim testleri (önce derleme yapar) |
 | `make test.e2e` | Playwright uçtan uca testleri: her şey blok temada, ardından ön yüz testleri klasik test teması `tests/e2e/fixtures/themes/githuber-classic` üzerinde |
-| `make test.e2e.min` | Aynı test takımı, geçici bir Compose projesinde WordPress 6.7 üzerinde |
-| `make i18n` / `make i18n.check` | POT dosyasını ve düzenleyicinin JSON çevirilerini yeniden oluşturur / güncel olduklarını denetler |
 | `make dist` | `dist/wp-githuber-md-<version>.zip` dosyasını oluşturur (sürüm iş akışı da aynı betiği kullanır) ve içeriğini denetler |
-| `make test.dist` | Bu zip'i geçici bir Compose projesinde temiz bir WordPress'e kurar ve `@dist` duman testini çalıştırır |
-| `make test.multisite` | Zip'i `http://localhost` (port 80) adresindeki geçici bir çoklu siteye ağ genelinde kurar ve `@multisite` duman testini çalıştırır |
-| `make wp.profile PROFILE=defaults` | `tests/golden/profiles.php` içinden bir ayar profili uygular |
-| `make readme.screenshots` | `assets/images/readme/` içindeki README görsellerini çalışan siteden yeniden çeker (`tests/e2e/readme.spec.js`) |
-
-**Kod düzeni.** PHP kodu `src/` altında, `Githuber` ad alanında ve WordPress tarzı dosya
-adlarıyla bulunur (`Githuber\Post\Save_Handler`, `src/post/class-save-handler.php` dosyasıdır;
-bkz. `src/class-autoloader.php`): `markdown/` Markdown'ı HTML'ye dönüştürür, `post/` kaydetme,
-düzenleme ve revizyon kancalarını, `rest/` REST API'yi, `uploads/` görsel yükleme arka uçlarını,
-`admin/` wp-admin bağlantılarını, ayarlar sayfasını ve meta kutularını, `frontend/` ön yüz
-çıktısını, `views/` şablonları içerir. `admin/class-admin-page.php`, Dashboard ve Settings
-uygulamasını sunar (`resources/js/admin`, WordPress'in React'i, `#githuber-md-admin` ile
-sınırlandırılmış Tailwind) ve `rest/class-settings-controller.php` bu uygulamanın seçeneklerini
-kaydeder. `src/deprecated.php`, 1.x'ten kalan dört global fonksiyonu kullanımdan kaldırılmış
-ara katmanlar olarak tutar. `docs/architecture.md` tasarımı anlatır.
-
-**Ön yüz.** Kaynak `resources/js` dizinindedir: `frontend/index.js`, eklentinin bir sayfaya
-koyduğu tek betiktir (birkaç kilobaytlık bir betik modülü); yapılandırmasını okur, sayfanın neye
-ihtiyacı olduğunu bulur ve özellik parçalarını (`features/*.js`: Prism veya highlight.js,
-kopyalama düğmeleri, bağlantı hedefi, KaTeX, MathJax 3, Mermaid, flowchart, sıralama
-diyagramları, emoji, içindekiler tablosu) gerektiğinde içe aktarır. `editor/` CodeMirror 6
-düzenleyicisi, `admin/` ise Dashboard ve Settings uygulamasıdır (bileşenleri Airygen SEO'dan
-aktarıldı). jQuery yok. Her kütüphane `node_modules` içinden gelir ve Vite tarafından `build/`
-dizinine paketlenir (Git'te yoktur; `make dist` ve sürüm iş akışı onu derler).
-`build/entries.php`, hash'li giriş dosyalarını PHP'ye bildirir. Hiçbir dosya başka bir
-sunucudan yüklenmez.
-
-**Golden anlık görüntüler.** `tests/golden/fixtures/*.md` dosyaları `tests/golden/profiles.php`
-içindeki her profille kaydedilir; veritabanına yazılanlar, düzenleyiciye geri dönenler ve
-ziyaretçilerin gördükleri `tests/golden/expected/` ile karşılaştırılır. Bunlar mevcut yazılar
-için uyumluluk sözleşmesidir. Bunları yalnızca çıktıdaki bir değişiklik kasıtlıysa
-`make test.golden.update` ile güncelleyin ve diff'i inceleyin.
-
-**Anlık görüntüleri güncelleme.** Her anlık görüntü türünün kendi yeniden yazma yolu vardır;
-bunu yalnızca kasıtlı bir çıktı değişikliği için çalıştırın ve saklamadan önce diff'i inceleyin.
-
-| Anlık görüntü | Konum | Nasıl yeniden yazılır |
-|---|---|---|
-| Golden kaydetme, görüntüleme ve varlık çıktısı | `tests/golden/expected/` | `make test.golden.update` (klasörü siler, ardından `--group golden` grubunu `GOLDEN_UPDATE=1` ile yeniden çalıştırır) |
-| Profil başına satır içi ön yüz CSS'i (`md-style`) | `tests/php/fixtures/md-style/*.css` | `docker compose run --rm php env GOLDEN_UPDATE=1 vendor/bin/phpunit --filter Test_Frontend_Style` (`make test.golden.update` bunlara dokunmaz) |
-| Kaydedilmiş HTTP yanıtları (oEmbed) | `tests/php/fixtures/http/` | URL'yi elle yeniden indirin ve dosyayı değiştirin. PHPUnit test takımı asla internete çıkmaz: kaydedilmiş yanıtı olmayan her HTTP isteği testi başarısız kılar. |
-| E2E ekran görüntüleri (her özellik bloğu ve tema için bir tane, artı yazının tamamı) | `tests/e2e/__screenshots__/` | `make test.e2e.update` (iki tema için de) |
-
-**Sonda betikleri.** `tests/php/fixtures/probes/`, testlerin PHPUnit içinde gerçekleşemeyen
-durumlar için yeni bir PHP sürecinde çalıştırdığı betikleri içerir: gereksinim bildirimlerine,
-eklentinin ana dosyası dahil edilirken karar verilir (`admin-notices.php`,
-`test-requirements.php` tarafından kullanılır) ve `uninstall.php`, çalıştırmanın geri kalanı
-boyunca tanımlı kalacak olan `WP_UNINSTALL_PLUGIN` sabitine ihtiyaç duyar (`uninstall.php`,
-`test-uninstall.php` tarafından kullanılır). Bu betikler PHPUnit test veritabanını okur,
-yazdıkları her şeyi geri alır ve sonuçlarını son satırda `GITHUBER_PROBE <JSON>` olarak yazdırır.
-Birinde hata ayıklamak için, test veritabanı mevcutken onu elle çalıştırın; örneğin
-`docker compose run --rm php php tests/php/fixtures/probes/admin-notices.php '{}' control`.
-
-**Çeviriler.** `languages/` dizini POT dosyasını, `zh_TW` ve `zh_CN` kataloglarını ve
-düzenleyicinin JSON dosyalarını içerir. Metinleri değiştirdikten sonra: `make i18n`, yeni
-girdileri çevirin, `.mo` dosyalarını derleyin (`msgfmt`), ardından yeniden `make i18n`;
-`tests/js/translations.test.js` her girdinin çevrildiğini denetler.
 
 ## Lisans
 

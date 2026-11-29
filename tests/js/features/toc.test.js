@@ -1,6 +1,6 @@
 /**
  * The TOC port produces exactly what jQuery-TOC 0.0.6 produced in 1.x: the
- * same heading ids, links and list markup (docs/architecture.md 6.6).
+ * same heading ids, links and list markup.
  *
  * The library runs from tests/js/fixtures/jquery.toc-0.0.6.min.js, a copy of
  * the 1.x file, with WordPress's jQuery, called as the 1.x footer script

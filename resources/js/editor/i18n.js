@@ -3,7 +3,7 @@
  * return the text as it is when the script is missing (unit tests).
  *
  * Calls keep the text domain, `__( 'Text', 'wp-githuber-md' )`, so
- * `wp i18n make-pot` finds them (docs/architecture.md 7.8).
+ * `wp i18n make-pot` finds them.
  */
 
 /**

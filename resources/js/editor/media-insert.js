@@ -1,5 +1,5 @@
 /**
- * Inserting from the media modal (docs/architecture.md 7.7): the HTML the
+ * Inserting from the media modal: the HTML the
  * modal produces becomes Markdown, or stays HTML when the author picked
  * "HTML" in the "Code type" field. Contract: tests/js/fixtures/media-insert-cases.js.
  */

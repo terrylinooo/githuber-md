@@ -13,8 +13,8 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every route works on one post: the caller must be able to edit that post
- * (docs/architecture.md 5.3). Core's `wp_rest` nonce authenticates the
+ * Every route works on one post: the caller must be able to edit that post.
+ * Core's `wp_rest` nonce authenticates the
  * cookie; no route has a nonce of its own.
  */
 trait Post_Permission {

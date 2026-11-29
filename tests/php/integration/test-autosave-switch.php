@@ -6,8 +6,7 @@
  */
 
 /**
- * Pins the two rules that turn the `autosave` script off in wp-admin
- * (docs/architecture.md 5.4, decision C6: unchanged in every phase).
+ * Pins the two rules that turn the `autosave` script off in wp-admin.
  *
  * Rule 1, disable_autosave: `disable_autosave = yes` deregisters the script
  * on wp_print_scripts in every admin request.

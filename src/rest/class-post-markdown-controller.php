@@ -17,7 +17,7 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * `POST githuber-md/v1/posts/<post_id>/markdown` (docs/architecture.md 5.5):
+ * `POST githuber-md/v1/posts/<post_id>/markdown`:
  * stores the per-post value `yes` or `no`.
  */
 final class Post_Markdown_Controller {

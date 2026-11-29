@@ -56,7 +56,7 @@ export async function drawEach( blocks, draw ) {
 
 /**
  * Empty the element and draw into it; when drawing fails, put the source
- * back, so a broken block keeps its text (docs/architecture.md 6.3).
+ * back, so a broken block keeps its text.
  *
  * @param {HTMLElement} code   Code element.
  * @param {string}      source Diagram source.

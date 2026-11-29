@@ -13,7 +13,7 @@ use Githuber\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The per-request decision tree of 1.x (docs/architecture.md F2, 5.5),
+ * The per-request decision tree of 1.x,
  * moved as it is.
  *
  * The decision is taken from the request (`post`, `post_ID`, `post_type`).

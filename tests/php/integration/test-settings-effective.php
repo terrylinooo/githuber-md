@@ -8,7 +8,7 @@
 use Githuber\Settings;
 
 /**
- * Settings::effective() (docs/architecture.md P6, D3): the stored value, or
+ * Settings::effective(): the stored value, or
  * the value the code acts on for an unset key, which the admin app shows.
  * The table is derived from the readers of each key and pinned here, also
  * by reading the plugin's source for the `'no' !==` readers.

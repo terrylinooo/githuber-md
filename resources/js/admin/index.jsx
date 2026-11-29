@@ -1,5 +1,5 @@
 /**
- * Admin app entry (docs/architecture.md P6): Dashboard and Settings of
+ * Admin app entry: Dashboard and Settings of
  * Githuber MD, rendered into `#githuber-md-admin` with React from WordPress.
  */
 import '../../css/admin.css';

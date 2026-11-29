@@ -12,7 +12,7 @@ use WP_HTML_Tag_Processor;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The "Fetch Remote Image" save option (docs/architecture.md 9.6): every
+ * The "Fetch Remote Image" save option: every
  * `<img src>` on another host is downloaded, checked and saved in the
  * uploads folder of the current month as `post-<id>-<uniqid>.<ext>`, the
  * 1.x name, without an attachment; the HTML then points at the copy.

@@ -1,5 +1,5 @@
 /**
- * The plugin's settings in E2E specs (docs/architecture.md P6): the admin
+ * The plugin's settings in E2E specs: the admin
  * pages' addresses, and reading or changing options through the settings
  * REST route as the admin app does.
  */

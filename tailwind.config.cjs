@@ -1,5 +1,5 @@
 /**
- * Tailwind for the admin app only (docs/architecture.md P6, D6): no
+ * Tailwind for the admin app only: no
  * preflight (no global reset), every utility scoped to #githuber-md-admin,
  * and only the admin sources scanned. Loaded by vite.config.js for the
  * `admin` build; the other builds do not run PostCSS plugins.

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * githuber_extensions, githuber_preferences).
  *
  * A key that was never saved returns the caller's default, '' when omitted;
- * no settings-page default is applied (docs/architecture.md F3). Each caller
+ * no settings-page default is applied. Each caller
  * keeps the comparison it always had, so is_yes() and is_not_no() mean
  * different things for an unset key.
  */
@@ -71,7 +71,7 @@ final class Settings {
 	const ON_UNLESS_NO = array( 'support_html_figure', 'markdown_editor_switcher', 'allow_shortcode', 'is_image_paste_media_library' );
 
 	/**
-	 * The value a key acts with (docs/architecture.md P6, D3): the stored
+	 * The value a key acts with: the stored
 	 * value when there is one; otherwise what the code does for an unset
 	 * key. Unlike the schema default, which is only the settings page's
 	 * suggestion (F3).
@@ -149,7 +149,7 @@ final class Settings {
 	const GROUPS = array( 'githuber_markdown', 'githuber_modules', 'githuber_extensions', 'githuber_preferences' );
 
 	/**
-	 * Every kept key (docs/architecture.md 8.2), by group: type, default on
+	 * Every kept key, by group: type, default on
 	 * the settings page and, for choices, the allowed values. Removed keys
 	 * are not here, so the settings page's sanitiser drops them.
 	 *

@@ -1,5 +1,5 @@
 /**
- * The settings page's tabs and sections (docs/architecture.md P6, D2).
+ * The settings page's tabs and sections.
  * Every schema key appears in exactly one section (tests/js/admin).
  */
 import { __ } from '@wordpress/i18n';

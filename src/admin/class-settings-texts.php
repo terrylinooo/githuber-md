@@ -12,8 +12,8 @@ use Githuber\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Labels, descriptions and option labels of every settings field
- * (docs/architecture.md P6, D3). They stay in PHP, translated by the PHP
+ * Labels, descriptions and option labels of every settings field.
+ * They stay in PHP, translated by the PHP
  * catalogues, and reach the admin app through its inline configuration.
  * The layout array moved here from the 2.0 settings page unchanged; the app
  * lays the fields out on its own tabs.

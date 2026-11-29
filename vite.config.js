@@ -2,7 +2,7 @@
  * Vite build of the front-end loader and its feature chunks.
  *
  * Output goes to build/ with hashed file names; build/entries.php tells PHP
- * which file is the entry (docs/architecture.md 4.3). Every library is
+ * which file is the entry. Every library is
  * bundled from node_modules: the plugin loads nothing from another host.
  */
 import { createRequire } from 'node:module';
@@ -35,7 +35,7 @@ const ENTRIES = { [ TARGET ]: ALL_ENTRIES[ TARGET ] };
 const HIGHLIGHT_ALIASES = 'virtual:githuber-md/highlight-aliases';
 
 /**
- * The admin app (docs/architecture.md P6, D1): React and the other WordPress
+ * The admin app: React and the other WordPress
  * packages come from the page's globals through the shims in
  * resources/js/admin/wp/; JSX uses the classic factory imported from the
  * element shim; Tailwind runs through PostCSS for this build only.

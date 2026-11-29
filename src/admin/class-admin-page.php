@@ -14,7 +14,7 @@ use Githuber\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The top-level "Githuber MD" menu (docs/architecture.md P6, D2) with two
+ * The top-level "Githuber MD" menu with two
  * pages, Dashboard and Settings, both rendered by one React app (the `admin`
  * build) into `#githuber-md-admin`. Settings are read and saved through
  * `githuber-md/v1/settings` (Settings_Controller); the four option groups

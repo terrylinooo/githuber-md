@@ -6,7 +6,7 @@
  */
 
 /**
- * Pins Githuber\Frontend\Assets (docs/architecture.md 4.3, 6.1): the loader
+ * Pins Githuber\Frontend\Assets: the loader
  * is enqueued only when a front-end feature is on and the build exists; its
  * configuration lists exactly the enabled features; without a build nothing
  * is enqueued and administrators see a notice.

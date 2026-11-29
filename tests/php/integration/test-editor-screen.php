@@ -8,7 +8,7 @@
 use Githuber\Admin\Editor_Screen;
 
 /**
- * Covers docs/architecture.md 7.1 and the P3b acceptance: what the edit screen
+ * Covers what the edit screen
  * loads with `editor_engine = cm6`, the configuration and its escaping.
  */
 class Test_Editor_Screen extends Githuber_Test_Case {
@@ -189,7 +189,7 @@ class Test_Editor_Screen extends Githuber_Test_Case {
 	}
 
 	/**
-	 * The configuration of docs/architecture.md 7.1.
+	 * The configuration the editor receives.
 	 */
 	public function test_configuration() {
 		$post_id = $this->open_edit_screen(
@@ -296,7 +296,7 @@ class Test_Editor_Screen extends Githuber_Test_Case {
 	}
 
 	/**
-	 * Theme mapping of docs/architecture.md 8.3.
+	 * Theme mapping.
 	 */
 	public function test_theme_mapping() {
 		foreach ( array( 'dark', 'monokai', 'dracula', 'zenburn', 'tomorrow-night-eighties', '3024-night' ) as $value ) {

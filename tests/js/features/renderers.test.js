@@ -111,6 +111,32 @@ describe( 'flowchart', () => {
 		} );
 	} );
 
+	it( 'keeps ordinary links of nodes and drops other schemes and click functions', async () => {
+		const [ code ] = blocks(
+			'<pre><code class="language-flow">st=&gt;start: S</code></pre>'
+		);
+		const symbols = {
+			web: { link: 'https://example.com/a', target: '_blank' },
+			relative: { link: '/page?x=1:2', function: null },
+			other: { link: 'probe:value', target: '_blank' },
+			spaced: { link: ' pro\tbe:value' },
+			callback: { link: null, function: 'alert' },
+		};
+
+		lib.flowchart.parse.mockReturnValue( { symbols, drawSVG: vi.fn() } );
+
+		await flowchart.render( [ code ] );
+
+		expect( symbols.web ).toMatchObject( {
+			link: 'https://example.com/a',
+			target: '_blank',
+		} );
+		expect( symbols.relative.link ).toBe( '/page?x=1:2' );
+		expect( symbols.other ).toMatchObject( { link: null, target: null } );
+		expect( symbols.spaced.link ).toBeNull();
+		expect( symbols.callback.function ).toBeNull();
+	} );
+
 	it( 'marks a block the library cannot parse and draws the next', async () => {
 		const codes = blocks(
 			'<pre><code class="language-flowchart">nonsense</code></pre><pre><code class="language-flow">st=&gt;start: S</code></pre>'
