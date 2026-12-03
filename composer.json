@@ -33,6 +33,29 @@
         },
         "sort-packages": true
     },
+    "extra": {
+        "strauss": {
+            "target_directory": "vendor-prefixed",
+            "namespace_prefix": "Githuber\\Vendor\\",
+            "classmap_prefix": "Githuber_",
+            "constant_prefix": "",
+            "packages": [
+                "erusev/parsedown",
+                "erusev/parsedown-extra",
+                "league/html-to-markdown"
+            ],
+            "override_autoload": {
+                "erusev/parsedown": {
+                    "classmap": ["Parsedown.php"]
+                },
+                "erusev/parsedown-extra": {
+                    "classmap": ["ParsedownExtra.php"]
+                }
+            },
+            "include_modified_date": false,
+            "parallel": false
+        }
+    },
     "scripts": {
         "lint": "phpcs",
         "lint:fix": "phpcbf",

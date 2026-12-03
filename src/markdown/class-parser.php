@@ -8,14 +8,14 @@
 namespace Githuber\Markdown;
 
 use Githuber\Settings;
-use Parsedown;
+use Githuber_Parsedown;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Parsedown with the plugin's extensions. Used when Markdown Extra is off.
  */
-class Parser extends Parsedown {
+class Parser extends Githuber_Parsedown {
 
 	use Parser_Extensions;
 

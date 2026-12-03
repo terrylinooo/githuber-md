@@ -8,7 +8,7 @@
 namespace Githuber\Rest;
 
 use Githuber\Settings;
-use League\HTMLToMarkdown\HtmlConverter;
+use Githuber\Vendor\League\HTMLToMarkdown\HtmlConverter;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;

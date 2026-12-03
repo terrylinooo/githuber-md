@@ -479,7 +479,7 @@ class Test_Rest_Routes extends Githuber_Test_Case {
 			new Githuber\Settings(),
 			static function () use ( $count ) {
 				++$count->value;
-				return new League\HTMLToMarkdown\HtmlConverter();
+				return new Githuber\Vendor\League\HTMLToMarkdown\HtmlConverter();
 			}
 		);
 

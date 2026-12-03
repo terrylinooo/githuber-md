@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f4e094904288a90589d3569d9956fb2",
+    "content-hash": "523a7b6de1bd4206cce2a6f2ffec7ccd",
     "packages": [
         {
             "name": "erusev/parsedown",

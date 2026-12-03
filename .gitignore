@@ -22,3 +22,4 @@
 
 # Release zip and its staging copy (make dist)
 /dist/
+/vendor-prefixed/
