@@ -105,7 +105,10 @@ export async function openPost( page, postId ) {
 export async function submitPost( page ) {
 	// While an autosave runs (on a new post one starts when the title loses
 	// focus), post.js marks the submit buttons `.disabled` and ignores
-	// clicks on them, so the form would never be sent.
+	// clicks on them, so the form would never be sent. Stop new autosaves
+	// first, as submitting the form does itself: one could otherwise start
+	// between the check below and the click. Then wait out a running one.
+	await page.evaluate( () => window.wp?.autosave?.server.suspend() );
 	await expect( page.locator( '#publish' ) ).not.toHaveClass(
 		/(^|\s)disabled(\s|$)/
 	);
