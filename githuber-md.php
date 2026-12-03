@@ -3,7 +3,7 @@
  * Plugin Name:       WP Githuber MD
  * Plugin URI:        https://github.com/terrylinooo/githuber-md
  * Description:       An all-in-one Markdown plugin for your WordPress sites.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Terry Lin
@@ -27,7 +27,7 @@ define( 'GITHUBER_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GITHUBER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GITHUBER_PLUGIN_PATH', __FILE__ );
 define( 'GITHUBER_PLUGIN_LANGUAGE_PACK', dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-define( 'GITHUBER_PLUGIN_VERSION', '2.0.0' );
+define( 'GITHUBER_PLUGIN_VERSION', '2.0.1' );
 define( 'GITHUBER_PLUGIN_TEXT_DOMAIN', 'wp-githuber-md' );
 
 require_once GITHUBER_PLUGIN_DIR . 'src/class-autoloader.php';

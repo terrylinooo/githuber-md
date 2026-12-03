@@ -1,6 +1,6 @@
 {
 	"name": "wp-githuber-md",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"private": true,
 	"description": "Front-end build and development tooling for WP Githuber MD.",
 	"license": "GPL-3.0-or-later",

@@ -3,7 +3,7 @@ Contributors: terrylin
 Tags: markdown, markdown editor, katex, mermaid, syntax highlighting
 Requires at least: 6.7
 Tested up to: 7.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.html
@@ -105,6 +105,10 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
 == Changelog ==
+
+= 2.0.1 =
+
+* Fix: Saving or previewing a post failed when another plugin, such as WP Rollback, loaded a different version of Parsedown. The libraries bundled with the plugin now carry names of their own, so other plugins' copies no longer affect it.
 
 = 2.0.0 =
 
@@ -366,6 +370,10 @@ A rewrite of the whole plugin. What a 1.x user will notice:
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+
+Fixes a fatal error on save or preview when another plugin bundles a different version of Parsedown.
 
 = 2.0.0 =
 
