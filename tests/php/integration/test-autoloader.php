@@ -38,6 +38,19 @@ class Test_Autoloader extends Githuber_Test_Case {
 	}
 
 	/**
+	 * The prefixed Parsedown classes load from vendor-prefixed/, where
+	 * Strauss wrote them (issue #409).
+	 */
+	public function test_loads_the_prefixed_parsedown() {
+		foreach ( Githuber\Autoloader::VENDOR_CLASSES as $class => $file ) {
+			$this->assertTrue( class_exists( $class ), $class );
+
+			$reflection = new ReflectionClass( $class );
+			$this->assertSame( GITHUBER_PLUGIN_DIR . 'vendor-prefixed/' . $file, $reflection->getFileName() );
+		}
+	}
+
+	/**
 	 * Names outside the plugin's namespace are left to other loaders.
 	 */
 	public function test_ignores_other_namespaces() {

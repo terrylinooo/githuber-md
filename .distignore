@@ -32,10 +32,12 @@ docs
 assets/images/readme
 
 # Packaging output and local tooling.
-# vendor/ is not copied: bin/build-dist.php installs the runtime packages
-# into the staging copy with `composer install --no-dev`.
+# vendor/ and vendor-prefixed/ are not copied: bin/build-dist.php installs
+# the runtime packages into the staging copy with `composer install
+# --no-dev` and prefixes them there with Strauss.
 dist
 vendor
+vendor-prefixed
 build/.entries-*.json
 *.map
 .claude

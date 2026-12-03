@@ -46,7 +46,7 @@ $githuber_paths = array_map(
 );
 
 // Must be there: files, and directories (a prefix with at least one file).
-$githuber_required = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src/', 'build/entries.php', 'build/js/', 'languages/', 'assets/images/icon.svg', 'vendor/autoload.php', 'vendor/composer/', 'vendor/erusev/parsedown/', 'vendor/erusev/parsedown-extra/', 'vendor/league/html-to-markdown/' );
+$githuber_required = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src/', 'build/entries.php', 'build/js/', 'languages/', 'assets/images/icon.svg', 'vendor-prefixed/autoload.php', 'vendor-prefixed/composer/', 'vendor-prefixed/erusev/parsedown/Parsedown.php', 'vendor-prefixed/erusev/parsedown-extra/ParsedownExtra.php', 'vendor-prefixed/league/html-to-markdown/' );
 
 foreach ( $githuber_required as $githuber_want ) {
 	$githuber_found = false;
@@ -64,7 +64,7 @@ foreach ( $githuber_required as $githuber_want ) {
 // Only these may sit at the top of the plugin directory, so a new
 // development file in the repository root fails here until .distignore
 // lists it.
-$githuber_top_allowed = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src', 'build', 'languages', 'assets', 'vendor' );
+$githuber_top_allowed = array( 'githuber-md.php', 'uninstall.php', 'README.txt', 'LICENSE', 'src', 'build', 'languages', 'assets', 'vendor-prefixed' );
 
 foreach ( $githuber_paths as $githuber_path ) {
 	if ( '' !== $githuber_path && ! in_array( strtok( $githuber_path, '/' ), $githuber_top_allowed, true ) ) {
@@ -100,7 +100,7 @@ foreach ( $githuber_paths as $githuber_path ) {
 	}
 
 	// A package ships only its PHP code and licence (bin/build-dist.php).
-	if ( 'vendor' === $githuber_parts[0] && isset( $githuber_parts[3] ) && in_array( $githuber_parts[1], array( 'erusev', 'league' ), true ) ) {
+	if ( 'vendor-prefixed' === $githuber_parts[0] && isset( $githuber_parts[3] ) && in_array( $githuber_parts[1], array( 'erusev', 'league' ), true ) ) {
 		$githuber_file = end( $githuber_parts );
 		$githuber_dirs = array_map( 'strtolower', array_slice( $githuber_parts, 3, -1 ) );
 
@@ -109,12 +109,37 @@ foreach ( $githuber_paths as $githuber_path ) {
 		}
 	}
 
-	if ( 'vendor' === $githuber_parts[0] && isset( $githuber_parts[1] ) ) {
+	if ( 'vendor-prefixed' === $githuber_parts[0] && isset( $githuber_parts[1] ) ) {
 		if ( ! in_array( $githuber_parts[1], $githuber_vendor_allowed, true ) ) {
 			$githuber_errors[] = "Vendor package not allowed: {$githuber_path}";
 		} elseif ( in_array( $githuber_parts[1], array( 'erusev', 'league' ), true ) && isset( $githuber_parts[2] ) && ! in_array( $githuber_parts[1] . '/' . $githuber_parts[2], $githuber_package_allowed, true ) ) {
 			$githuber_errors[] = "Vendor package not allowed: {$githuber_path}";
 		}
+	}
+}
+
+// Every class of the bundled packages carries the plugin's prefix (Strauss),
+// so none can clash with another plugin's copy of the same library: a
+// namespace under Githuber\Vendor\, a global class starting Githuber_, and
+// no reference left to an unprefixed League\ name.
+foreach ( $githuber_names as $githuber_name ) {
+	if ( ! preg_match( '#^wp-githuber-md/vendor-prefixed/(?:erusev|league)/.+\.php$#', $githuber_name ) ) {
+		continue;
+	}
+
+	$githuber_code = (string) $githuber_archive->getFromName( $githuber_name );
+	$githuber_path = substr( $githuber_name, strlen( 'wp-githuber-md/' ) );
+
+	if ( preg_match( '/^namespace\s+([^;\s]+)/m', $githuber_code, $githuber_match ) ) {
+		if ( 0 !== strpos( $githuber_match[1], 'Githuber\\Vendor\\' ) ) {
+			$githuber_errors[] = "Unprefixed namespace {$githuber_match[1]}: {$githuber_path}";
+		}
+	} elseif ( preg_match( '/^(?:abstract\s+|final\s+)?(?:class|interface|trait)\s+(?!Githuber_)(\w+)/m', $githuber_code, $githuber_match ) ) {
+		$githuber_errors[] = "Unprefixed class {$githuber_match[1]}: {$githuber_path}";
+	}
+
+	if ( preg_match( '/(?<!Vendor\\\\)\bLeague\\\\HTMLToMarkdown/', $githuber_code ) ) {
+		$githuber_errors[] = "Unprefixed League\\HTMLToMarkdown reference: {$githuber_path}";
 	}
 }
 

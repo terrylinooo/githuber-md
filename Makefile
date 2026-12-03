@@ -52,8 +52,9 @@ logs: ## Follow WordPress and database logs.
 	$(COMPOSE) logs -f db wordpress
 
 .PHONY: install
-install: ## Install Composer and npm dependencies.
+install: ## Install Composer and npm dependencies, and write vendor-prefixed/ (Strauss).
 	$(PHP) composer install --no-interaction
+	$(PHP) strauss --silent
 	$(NODE) npm ci --no-fund --no-audit
 
 .PHONY: assets
@@ -100,7 +101,7 @@ wp: ## Run WP-CLI, e.g. make wp ARGS="plugin list".
 .PHONY: i18n
 i18n: ## Rebuild languages/wp-githuber-md.pot (PHP and resources/js) and the editor's JSON translations.
 # make-pot runs as your user, so the files it writes stay yours.
-	$(COMPOSE) run --rm -q --user $(UID):$(GID) -e HOME=/tmp cli wp i18n make-pot $(PLUGIN_DIR) $(PLUGIN_DIR)/languages/wp-githuber-md.pot --slug=wp-githuber-md --domain=wp-githuber-md --exclude=vendor,node_modules,build,dist,assets,tests,docs,docker,test-results,playwright-report,bin,scratchpad --skip-audit
+	$(COMPOSE) run --rm -q --user $(UID):$(GID) -e HOME=/tmp cli wp i18n make-pot $(PLUGIN_DIR) $(PLUGIN_DIR)/languages/wp-githuber-md.pot --slug=wp-githuber-md --domain=wp-githuber-md --exclude=vendor,vendor-prefixed,node_modules,build,dist,assets,tests,docs,docker,test-results,playwright-report,bin,scratchpad --skip-audit
 	$(NODE) node bin/build-js-translations.mjs
 
 .PHONY: i18n.check

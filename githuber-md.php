@@ -43,7 +43,7 @@ $githuber_requirements = new Githuber\Requirements();
 $githuber_requirements->register_notices( new Githuber\Settings() );
 
 if ( $githuber_requirements->is_met() ) {
-	require_once GITHUBER_PLUGIN_DIR . 'vendor/autoload.php';
+	require_once GITHUBER_PLUGIN_DIR . 'vendor-prefixed/autoload.php';
 
 	$githuber_plugin = new Githuber\Plugin();
 	$githuber_plugin->boot();

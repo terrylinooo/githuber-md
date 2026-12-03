@@ -10,6 +10,7 @@
 	<file>bin</file>
 
 	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>tests/golden/expected/*</exclude-pattern>
 

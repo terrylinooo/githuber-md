@@ -12,9 +12,23 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Loads `Githuber\Words_With_Underscores` classes from WPCS file names:
  * `Githuber\Post\Save_Handler` is `src/post/class-save-handler.php`, a trait
- * is `trait-*.php`, an interface `interface-*.php`.
+ * is `trait-*.php`, an interface `interface-*.php`. Also loads the two
+ * prefixed Parsedown classes (see VENDOR_CLASSES).
  */
 final class Autoloader {
+
+	/**
+	 * Parsedown and ParsedownExtra as Strauss renames them, and their files
+	 * in vendor-prefixed/. The autoloader Strauss writes there loads the
+	 * other packages, but not these two: their PSR-0 rules do not fit the
+	 * new names.
+	 *
+	 * @var array<string, string>
+	 */
+	const VENDOR_CLASSES = array(
+		'Githuber_Parsedown'      => 'erusev/parsedown/Parsedown.php',
+		'Githuber_ParsedownExtra' => 'erusev/parsedown-extra/ParsedownExtra.php',
+	);
 
 	/**
 	 * Register the loader.
@@ -29,6 +43,11 @@ final class Autoloader {
 	 * @param string $class_name Fully qualified class name.
 	 */
 	public static function load( $class_name ) {
+		if ( isset( self::VENDOR_CLASSES[ $class_name ] ) ) {
+			require dirname( __DIR__ ) . '/vendor-prefixed/' . self::VENDOR_CLASSES[ $class_name ];
+			return;
+		}
+
 		if ( 0 !== strpos( $class_name, __NAMESPACE__ . '\\' ) ) {
 			return;
 		}

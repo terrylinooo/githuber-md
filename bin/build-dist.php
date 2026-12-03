@@ -5,7 +5,8 @@
  * Copies the plugin into dist/wp-githuber-md/ without what .distignore
  * lists, installs the runtime Composer packages there (`composer install
  * --no-dev`, never in the working tree, so the dev vendor/ stays as it is),
- * and writes dist/wp-githuber-md-<version>.zip with the single top-level
+ * prefixes them into vendor-prefixed/ with Strauss, and writes
+ * dist/wp-githuber-md-<version>.zip with the single top-level
  * directory wp-githuber-md/. `make dist` runs it in the tools container after
  * `make assets`; the release workflow calls `make dist` too.
  *
@@ -53,19 +54,24 @@ githuber_dist_remove_dotfiles( $githuber_stage . '/vendor' );
 githuber_dist_remove( $githuber_stage . '/vendor/bin' );
 
 // Of each package only its PHP code and its licence ship: no tests, docs,
-// command-line tools or tool configuration. This runs before the
-// autoloader is written, so its class map lists only files that ship.
+// command-line tools or tool configuration. This runs before Strauss, so
+// it copies and maps only files that ship.
 foreach ( glob( $githuber_stage . '/vendor/*/*', GLOB_ONLYDIR ) as $githuber_package ) {
 	githuber_dist_prune_package( $githuber_package );
 }
 
-passthru( 'composer dump-autoload --no-dev --optimize --no-interaction --working-dir=' . escapeshellarg( $githuber_stage ), $githuber_status );
+// Strauss copies the packages into vendor-prefixed/ under the plugin's own
+// names (composer.json, extra.strauss) and writes their autoloader there.
+// Only vendor-prefixed/ ships: with vendor/ gone, no class of the zip can
+// clash with another plugin's copy of the same library.
+passthru( 'cd ' . escapeshellarg( $githuber_stage ) . ' && strauss --silent', $githuber_status );
 
 if ( 0 !== $githuber_status ) {
-	fwrite( STDERR, "composer dump-autoload failed.\n" );
+	fwrite( STDERR, "strauss failed.\n" );
 	exit( 1 );
 }
 
+githuber_dist_remove( $githuber_stage . '/vendor' );
 unlink( $githuber_stage . '/composer.json' );
 unlink( $githuber_stage . '/composer.lock' );
 
