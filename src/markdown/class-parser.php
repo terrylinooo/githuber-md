@@ -28,15 +28,13 @@ class Parser extends Githuber_Parsedown {
 	const FENCED_BACKTICK = 'GITHUBERFENCEDBACKTICKe1f0d4';
 
 	/**
-	 * A fenced code block as this plugin finds it around KSES: three or more
-	 * backticks or tildes (never a mix, which Parsedown does not take for a
-	 * fence either), an optional language, and a fence of the same length
-	 * again. A longer fence can hold a shorter one, as in a Markdown
-	 * example that shows a code block.
+	 * A fenced code block as this plugin finds it around KSES: three
+	 * backticks or three tildes (never a mix, which Parsedown does not take
+	 * for a fence either), an optional language, and the same fence again.
 	 *
 	 * @var string
 	 */
-	const FENCE_PATTERN = "/^(\t*(?:`{3,}|~{3,}))([^`~\n]+)?\n([\s\S]*?)\n(\\1)(?![`~])/m";
+	const FENCE_PATTERN = "/^(\t*(?:`{3}|~{3}))([^`\n]+)?\n([\s\S]*?)\n(\\1)/m";
 
 	/**
 	 * Plugin settings.

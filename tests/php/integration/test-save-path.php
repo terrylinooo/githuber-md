@@ -90,6 +90,35 @@ class Test_Save_Path extends Githuber_Test_Case {
 	}
 
 	/**
+	 * A fence closed by a longer one, which Parsedown accepts: its inside is
+	 * still escaped before KSES, so an author without unfiltered_html keeps
+	 * the markup of the code sample as text.
+	 */
+	public function test_longer_closing_fence_keeps_code_from_kses() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+
+		$post_id = $this->save_markdown_post( "```html\n<script>alert(1)</script>\n````\n\nAfter." );
+
+		$this->assertSame( "<pre><code class=\"language-html\">&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>\n<p>After.</p>", $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
+	 * Markdown stored before this version opens unchanged: a long fence's
+	 * inside was stored as written, so a literal entity in it stays one.
+	 */
+	public function test_stored_long_fence_opens_unchanged() {
+		$post_id = $this->save_markdown_post( 'x' );
+		$stored  = "````markdown\n&lt;b&gt; is how you write <b>\n````";
+
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_content_filtered' => $stored ), array( 'ID' => $post_id ) );
+		clean_post_cache( $post_id );
+		$this->simulate_new_request();
+
+		$this->assertSame( $stored, apply_filters( 'edit_post_content', '', $post_id ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+	}
+
+	/**
 	 * The save hands Save_Handler::convert() the remote image decision of
 	 * filter_post_data(): images are copied only with the option on and the
 	 * box ticked, and the copy replaces the URL in the HTML and in the
