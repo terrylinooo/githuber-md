@@ -66,6 +66,85 @@ class Parser_Extra extends Githuber_ParsedownExtra {
 	}
 
 	/**
+	 * Guard the DOM reshuffle ParsedownExtra does on a raw HTML block.
+	 *
+	 * ParsedownExtra 0.8.1 assumes loadHTML() produced <html><body>… and
+	 * dereferences firstChild->firstChild->firstChild without checking. A
+	 * block whose markup is a bare <head>, a stray closing tag or a
+	 * self-closing element leaves that chain null, and PHP 8 turns the
+	 * replaceChild() call into a TypeError: saving or previewing such a post
+	 * returns a 500. The block is handed back untouched when the structure
+	 * is not there; the rest of the parse is unchanged.
+	 *
+	 * @param string $element_markup Raw HTML block.
+	 * @return string
+	 */
+	protected function processTag( $element_markup ) {
+		$original = $element_markup;
+
+		libxml_use_internal_errors( true );
+
+		$document = new \DOMDocument();
+
+		// phpcs:ignore PHPCompatibility.Extensions.RemovedExtensions.mbstringRemoved -- Not removed; kept for parity with ParsedownExtra.
+		$element_markup = mb_convert_encoding( $element_markup, 'HTML-ENTITIES', 'UTF-8' );
+
+		$document->loadHTML( $element_markup );
+
+		if ( $document->doctype ) {
+			$document->removeChild( $document->doctype );
+		}
+
+		$root  = $document->firstChild;
+		$inner = ( $root && $root->firstChild ) ? $root->firstChild->firstChild : null;
+
+		// The chain ParsedownExtra relies on is incomplete: leave the block as it came in.
+		if ( ! $root || ! $inner ) {
+			libxml_clear_errors();
+			return $original;
+		}
+
+		$document->replaceChild( $inner, $root );
+
+		if ( ! $document->documentElement ) {
+			libxml_clear_errors();
+			return $original;
+		}
+
+		$element_text = '';
+
+		if ( '1' === $document->documentElement->getAttribute( 'markdown' ) ) {
+			foreach ( $document->documentElement->childNodes as $node ) {
+				$element_text .= $document->saveHTML( $node );
+			}
+
+			$document->documentElement->removeAttribute( 'markdown' );
+
+			$element_text = "\n" . $this->text( $element_text ) . "\n";
+		} else {
+			foreach ( $document->documentElement->childNodes as $node ) {
+				$node_markup = $document->saveHTML( $node );
+
+				if ( $node instanceof \DOMElement && ! in_array( $node->nodeName, $this->textLevelElements, true ) ) {
+					$element_text .= $this->processTag( $node_markup );
+				} else {
+					$element_text .= $node_markup;
+				}
+			}
+		}
+
+		// Because we don't want markup to get encoded.
+		$document->documentElement->nodeValue = 'placeholder\x1A';
+
+		$markup = $document->saveHTML( $document->documentElement );
+		$markup = str_replace( 'placeholder\x1A', $element_text, $markup );
+
+		libxml_clear_errors();
+
+		return $markup;
+	}
+
+	/**
 	 * Regex callback for inline code preservation.
 	 *
 	 * Keyboard style: text wrapped in "{" and "}" becomes a key and loses its
