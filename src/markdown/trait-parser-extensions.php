@@ -205,7 +205,7 @@ trait Parser_Extensions {
 		// in them must not end the attribute. The caption is HTML, as raw
 		// HTML in Markdown is.
 		$attr_href  = esc_attr( $link['element']['attributes']['href'] );
-		$attr_text  = esc_attr( $link['element']['text'] );
+		$attr_text  = esc_attr( $link['element']['handler']['argument'] );
 		$attr_title = $link['element']['attributes']['title'];
 
 		$markup = '<figure>';
@@ -218,16 +218,11 @@ trait Parser_Extensions {
 
 		$markup .= '</figure>';
 
+		// Parsedown 1.8 renders 'markup' only for an inline without an
+		// 'element', so the figure is the element's raw HTML.
 		$inline = array(
 			'extent'  => $link['extent'] + 1,
-			'markup'  => $markup,
-			'element' => array(
-				'name'       => 'img',
-				'attributes' => array(
-					'src' => $attr_href,
-					'alt' => $attr_text,
-				),
-			),
+			'element' => array( 'rawHtml' => $markup ),
 		);
 
 		return $inline;

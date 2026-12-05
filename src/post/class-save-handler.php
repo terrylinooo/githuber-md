@@ -127,6 +127,21 @@ final class Save_Handler {
 			return $content;
 		}
 
+		return $this->core_content_save_pre( $original );
+	}
+
+	/**
+	 * `content_save_pre` without this plugin's preserve_code_blocks().
+	 *
+	 * That step escapes the inside of Markdown fences. On HTML it has no
+	 * fences to find, only lines that happen to start with three backticks,
+	 * such as the end of a code block that shows a fence: it escaped the
+	 * markup between two of them, and the post showed it as text.
+	 *
+	 * @param string $content Slashed content.
+	 * @return string Slashed content as core alone filters it.
+	 */
+	private function core_content_save_pre( $content ) {
 		$preserve = array( $this, 'preserve_code_blocks' );
 		$hooked   = has_filter( 'content_save_pre', $preserve );
 
@@ -135,7 +150,7 @@ final class Save_Handler {
 		}
 
 		try {
-			return apply_filters( 'content_save_pre', $original ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+			return apply_filters( 'content_save_pre', $content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 		} finally {
 			if ( false !== $hooked ) {
 				add_filter( 'content_save_pre', $preserve, $hooked );
@@ -288,7 +303,7 @@ final class Save_Handler {
 		}
 
 		// Core's filter, run again on the HTML so KSES checks what is stored.
-		$post_data['post_content'] = apply_filters( 'content_save_pre', $post_data['post_content'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+		$post_data['post_content'] = $this->core_content_save_pre( $post_data['post_content'] );
 
 		// The Markdown of a post is what its author wrote, and the author may
 		// not be the one who saves now. When core did not filter (the user
@@ -298,7 +313,7 @@ final class Save_Handler {
 			$post_data['post_content'] = wp_filter_post_kses( $post_data['post_content'] );
 		}
 
-		// That filter ran preserve_code_blocks() on HTML; it says nothing about the next save.
+		// This save is done with the flags; they say nothing about the next one.
 		$this->code_blocks_preserved   = false;
 		$this->content_before_preserve = null;
 

@@ -38,9 +38,9 @@ Code block containing a shortcode:
 Code block with backticks inside:
 
 ````markdown
-```js
+&#x60;&#x60;&#x60;js
 nested();
-```
+&#x60;&#x60;&#x60;
 ````
 
 Tab-indented fence:

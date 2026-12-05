@@ -129,11 +129,10 @@ class Test_Preview extends Githuber_Test_Case {
 	}
 
 	/**
-	 * Issue #209: the `_!_!_` marker that content_save_pre leaves in the
-	 * generated HTML is resolved as on save (test-save-path.php pins the
-	 * save side).
+	 * ``` lines in a raw HTML block come out as on save
+	 * (test-save-path.php pins the save side).
 	 */
-	public function test_issue_209_marker_is_resolved_as_on_save() {
+	public function test_fence_lines_in_html_as_on_save() {
 		$this->apply_profile( Golden_File::profiles()['defaults'] );
 		$markdown = "<div>\n```\n&#169;\n```\n</div>";
 
@@ -142,7 +141,7 @@ class Test_Preview extends Githuber_Test_Case {
 		$this->load_markdown_hooks();
 		$saved = $this->get_raw_post( $this->save_markdown_post( $markdown ) )->post_content;
 
-		$this->assertSame( "<div>\n```\n&amp;#169;\n```\n</div>", $saved );
+		$this->assertSame( "<div>\n```\n&#169;\n```\n</div>", $saved );
 		$this->assertSame( $saved, $result['stored'] );
 	}
 
