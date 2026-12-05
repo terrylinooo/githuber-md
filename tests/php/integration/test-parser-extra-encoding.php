@@ -1,13 +1,8 @@
 <?php
 /**
- * Deprecations the bundled parsers raised on newer PHP.
- *
- * - PHP 8.2 deprecated mb_convert_encoding( …, 'HTML-ENTITIES', … ), which
- *   Parser_Extra::processTag() (copied from ParsedownExtra 0.8.1) ran on
- *   every raw HTML block with Markdown Extra on (#416).
- * - PHP 8.4 deprecated the implicitly nullable `array $Block = null` of
- *   Parsedown 1.7.4 and ParsedownExtra 0.8.1, reported each time the files
- *   load; bin/patch-vendor.php makes it `?array` after Strauss.
+ * PHP 8.2 deprecated mb_convert_encoding( …, 'HTML-ENTITIES', … ), which
+ * Parser_Extra::processTag() (copied from ParsedownExtra 0.8.1) ran on every
+ * raw HTML block with Markdown Extra on (#416).
  *
  * @package Githuber\Tests
  */
@@ -16,9 +11,9 @@ use Githuber\Markdown\Parser_Extra;
 use Githuber\Settings;
 
 /**
- * Covers both deprecations.
+ * Covers the encoding of raw HTML blocks.
  */
-class Test_Php_Deprecations extends Githuber_Test_Case {
+class Test_Parser_Extra_Encoding extends Githuber_Test_Case {
 
 	/**
 	 * Deprecations raised by the plugin's parser, "message in file".
@@ -105,31 +100,5 @@ class Test_Php_Deprecations extends Githuber_Test_Case {
 		$html = $this->parse( "<div>a\xC3\x28b\xFFc</div>" );
 
 		$this->assertSame( '<div>a(bc</div>', $html );
-	}
-
-	/**
-	 * The bundled parsers declare no implicitly nullable parameter.
-	 *
-	 * @dataProvider data_bundled_parsers
-	 *
-	 * @param string $file Path under vendor-prefixed/.
-	 */
-	public function test_bundled_parser_has_no_implicit_nullable( $file ) {
-		$code = file_get_contents( GITHUBER_PLUGIN_DIR . 'vendor-prefixed/' . $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-
-		$this->assertNotFalse( $code );
-		$this->assertDoesNotMatchRegularExpression( '/[(,]\s*[A-Za-z_\\\\]+\s+\$\w+\s*=\s*null\b/i', $code, 'Run bin/patch-vendor.php after Strauss (make install).' );
-	}
-
-	/**
-	 * Data: the bundled parser files.
-	 *
-	 * @return array<string, string[]>
-	 */
-	public function data_bundled_parsers() {
-		return array(
-			'Parsedown'      => array( 'erusev/parsedown/Parsedown.php' ),
-			'ParsedownExtra' => array( 'erusev/parsedown-extra/ParsedownExtra.php' ),
-		);
 	}
 }
