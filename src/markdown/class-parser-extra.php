@@ -86,7 +86,6 @@ class Parser_Extra extends Githuber_ParsedownExtra {
 
 		$document = new \DOMDocument();
 
-		// phpcs:ignore PHPCompatibility.Extensions.RemovedExtensions.mbstringRemoved -- Not removed; kept for parity with ParsedownExtra.
 		$element_markup = mb_convert_encoding( $element_markup, 'HTML-ENTITIES', 'UTF-8' );
 
 		$document->loadHTML( $element_markup );
