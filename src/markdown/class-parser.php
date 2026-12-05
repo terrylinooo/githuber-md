@@ -53,8 +53,8 @@ class Parser extends Githuber_Parsedown {
 
 		// An unsaved option means on: only 'no' turns the figure syntax off.
 		if ( $settings->is_not_no( 'support_html_figure', 'githuber_extensions' ) ) {
-			$this->InlineTypes['%'] = array( 'Figure' );
-			$this->inlineMarkerList = '!%"*_&[:<>`~\\';
+			$this->InlineTypes['%']  = array( 'Figure' );
+			$this->inlineMarkerList .= '%';
 		}
 
 		if ( 'no' === $settings->get( 'allow_shortcode', 'githuber_preferences' ) ) {

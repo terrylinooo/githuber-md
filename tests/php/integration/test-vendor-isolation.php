@@ -33,15 +33,15 @@ class Test_Vendor_Isolation extends Githuber_Test_Case {
 	}
 
 	/**
-	 * The parsers extend the prefixed Parsedown 1.7.4 and ParsedownExtra
-	 * 0.8.1, not the classes of the same original names.
+	 * The parsers extend the prefixed Parsedown 1.8.0 and ParsedownExtra
+	 * 0.9.0, not the classes of the same original names.
 	 */
 	public function test_parsers_extend_the_bundled_parsedown() {
 		$this->assertSame( 'Githuber_Parsedown', get_parent_class( Parser::class ) );
 		$this->assertSame( 'Githuber_ParsedownExtra', get_parent_class( Parser_Extra::class ) );
 		$this->assertSame( 'Githuber_Parsedown', get_parent_class( 'Githuber_ParsedownExtra' ) );
-		$this->assertSame( '1.7.4', Githuber_Parsedown::version );
-		$this->assertSame( '0.8.1', Githuber_ParsedownExtra::version );
+		$this->assertSame( '1.8.0', Githuber_Parsedown::version );
+		$this->assertSame( '0.9.0', Githuber_ParsedownExtra::version );
 		$this->assertSame( '1.8.0', Parsedown::version );
 	}
 
