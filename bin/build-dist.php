@@ -71,6 +71,14 @@ if ( 0 !== $githuber_status ) {
 	exit( 1 );
 }
 
+// The bundled packages' PHP 8.4 deprecations (bin/patch-vendor.php).
+passthru( 'php ' . escapeshellarg( __DIR__ . '/patch-vendor.php' ) . ' ' . escapeshellarg( $githuber_stage ), $githuber_status );
+
+if ( 0 !== $githuber_status ) {
+	fwrite( STDERR, "patch-vendor failed.\n" );
+	exit( 1 );
+}
+
 githuber_dist_remove( $githuber_stage . '/vendor' );
 unlink( $githuber_stage . '/composer.json' );
 unlink( $githuber_stage . '/composer.lock' );

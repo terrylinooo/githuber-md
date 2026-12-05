@@ -86,7 +86,18 @@ class Parser_Extra extends Githuber_ParsedownExtra {
 
 		$document = new \DOMDocument();
 
-		$element_markup = mb_convert_encoding( $element_markup, 'HTML-ENTITIES', 'UTF-8' );
+		// loadHTML() reads bytes as ISO-8859-1: hand it every non-ASCII
+		// character as a numeric entity. This is what ParsedownExtra's
+		// mb_convert_encoding( …, 'HTML-ENTITIES', … ) did, without its PHP 8.2
+		// deprecation; ASCII, and with it every tag and entity, is left alone.
+		// Bytes that are not valid UTF-8 are dropped, as they were there,
+		// rather than turned into "?".
+		$substitute = mb_substitute_character();
+		mb_substitute_character( 'none' );
+		$element_markup = mb_scrub( $element_markup, 'UTF-8' );
+		mb_substitute_character( $substitute );
+
+		$element_markup = mb_encode_numericentity( $element_markup, array( 0x80, 0x10FFFF, 0, 0x1FFFFF ), 'UTF-8' );
 
 		$document->loadHTML( $element_markup );
 

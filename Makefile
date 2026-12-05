@@ -52,9 +52,10 @@ logs: ## Follow WordPress and database logs.
 	$(COMPOSE) logs -f db wordpress
 
 .PHONY: install
-install: ## Install Composer and npm dependencies, and write vendor-prefixed/ (Strauss).
+install: ## Install Composer and npm dependencies, and write vendor-prefixed/ (Strauss, then bin/patch-vendor.php).
 	$(PHP) composer install --no-interaction
 	$(PHP) strauss --silent
+	$(PHP) php bin/patch-vendor.php
 	$(NODE) npm ci --no-fund --no-audit
 
 .PHONY: assets
