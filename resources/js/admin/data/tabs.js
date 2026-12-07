@@ -30,6 +30,7 @@ export function settingsTabs() {
 						[ md, 'disable_revision' ],
 						[ md, 'disable_autosave' ],
 						[ pref, 'richeditor_by_default' ],
+						[ md, 'convert_rest_saves' ],
 					],
 				},
 				{

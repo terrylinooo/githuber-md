@@ -63,6 +63,15 @@ final class Markdown_Hooks {
 	}
 
 	/**
+	 * The edit handler, for code that hands out the Markdown of a post.
+	 *
+	 * @return Edit_Handler
+	 */
+	public function edit_handler() {
+		return $this->edit_handler;
+	}
+
+	/**
 	 * Add the hooks.
 	 */
 	public function register() {

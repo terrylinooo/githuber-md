@@ -16,6 +16,7 @@ use Githuber\Rest\Html_To_Markdown_Controller;
 use Githuber\Rest\Image_Controller;
 use Githuber\Rest\Post_Markdown_Controller;
 use Githuber\Rest\Preview_Controller;
+use Githuber\Rest\Rest_Saves;
 use Githuber\Rest\Settings_Controller;
 
 defined( 'ABSPATH' ) || exit;
@@ -67,6 +68,7 @@ final class Plugin {
 		}
 
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
+		add_action( 'rest_api_init', array( $this, 'register_rest_saves' ) );
 		add_action( 'wp_loaded', array( $this, 'init' ) );
 	}
 
@@ -80,6 +82,18 @@ final class Plugin {
 		( new Html_To_Markdown_Controller( $this->settings ) )->register_routes();
 		( new Image_Controller( $this->settings ) )->register_routes();
 		( new Settings_Controller( $this->settings ) )->register_routes();
+	}
+
+	/**
+	 * `rest_api_init`: with `convert_rest_saves` on, posts saved through
+	 * the REST API are converted (issue #415). Only for a request that is
+	 * a REST request: rest_api_init also runs when wp-admin or a page
+	 * preloads a route, and those saves are not REST saves.
+	 */
+	public function register_rest_saves() {
+		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+			( new Rest_Saves( $this->settings ) )->register();
+		}
 	}
 
 	/**

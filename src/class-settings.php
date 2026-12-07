@@ -86,7 +86,7 @@ final class Settings {
 		$stored = $this->get( $key, $group, null );
 
 		if ( 'post_types' === $field['type'] ) {
-			// An empty list means post and page (Admin::supported_post_types()).
+			// An empty list means post and page (Post_Meta::supported_post_types()).
 			return is_array( $stored ) && array() !== $stored ? $stored : array(
 				'post' => 'post',
 				'page' => 'page',
@@ -199,6 +199,7 @@ final class Settings {
 				),
 				'disable_revision'               => $toggle( 'no' ),
 				'disable_autosave'               => $toggle( 'yes' ),
+				'convert_rest_saves'             => $toggle( 'no' ),
 				'editor_spell_check'             => $toggle( 'no' ),
 				'editor_match_highlighter'       => $toggle( 'no' ),
 				'html_to_markdown'               => $toggle( 'yes' ),

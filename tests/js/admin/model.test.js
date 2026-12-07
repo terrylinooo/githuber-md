@@ -65,7 +65,7 @@ describe( 'settings tabs', () => {
 			( [ group, keys ] ) => keys.map( ( key ) => `${ group }.${ key }` )
 		);
 
-		expect( schema ).toHaveLength( 49 );
+		expect( schema ).toHaveLength( 50 );
 		expect( new Set( shown ).size ).toBe( shown.length );
 		expect( [ ...shown ].sort() ).toEqual( [ ...schema ].sort() );
 	} );

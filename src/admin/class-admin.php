@@ -203,7 +203,7 @@ final class Admin {
 	private function register_markdown() {
 		add_filter( 'option_jetpack_active_modules', array( $this, 'disable_jetpack_markdown' ) );
 
-		foreach ( $this->supported_post_types() as $post_type ) {
+		foreach ( Post_Meta::supported_post_types( $this->settings ) as $post_type ) {
 			add_post_type_support( $post_type, Post_Meta::POST_TYPE_SUPPORT );
 		}
 
@@ -253,45 +253,6 @@ final class Admin {
 		if ( $this->settings->is_yes( 'fetch_remote_image', 'githuber_markdown' ) ) {
 			add_action( 'admin_init', array( $this, 'register_remote_image' ) );
 		}
-	}
-
-	/**
-	 * Post types edited in Markdown: the enabled list (empty means post and
-	 * page) through the two filters, plus revisions.
-	 *
-	 * @return string[]
-	 */
-	private function supported_post_types() {
-		$post_types = $this->settings->get( 'enable_markdown_for_post_types', 'githuber_markdown' );
-
-		if ( empty( $post_types ) ) {
-			$post_types = array( 'post', 'page' );
-		}
-
-		$post_types = array_values( (array) $post_types );
-
-		/**
-		 * Filters the post types edited in Markdown.
-		 *
-		 * @since 2.0.0
-		 *
-		 * @param string[] $post_types Post type names.
-		 */
-		$post_types = apply_filters( 'githuber_md_supported_post_types', $post_types );
-
-		/**
-		 * Filters the post types edited in Markdown. The misspelt name is
-		 * kept for existing code; githuber_md_supported_post_types runs first.
-		 *
-		 * @since 1.6.0
-		 *
-		 * @param string[] $post_types Post type names.
-		 */
-		$post_types = apply_filters( 'githuber_md_suppot_post_types', $post_types );
-
-		$post_types[] = 'revision';
-
-		return $post_types;
 	}
 
 	/**

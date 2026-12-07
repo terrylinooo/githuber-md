@@ -299,7 +299,8 @@ class Test_Storage extends Githuber_Test_Case {
 	 *
 	 * The plugin converts only in admin requests. REST, XML-RPC (which ends
 	 * in wp_insert_post()), WP-CLI and cron store the text unconverted. This
-	 * is intentional: the XML-RPC code removed in P1 never ran.
+	 * is intentional: the XML-RPC code removed in P1 never ran. REST saves
+	 * are converted only with `convert_rest_saves` on (test-rest-saves.php).
 	 */
 	public function test_non_admin_saves_are_not_converted() {
 		// Undo set_up(), then boot the plugin as a front-end or REST request.

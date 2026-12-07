@@ -56,6 +56,13 @@ final class Save_Handler {
 	);
 
 	/**
+	 * Posts whose save in this request sends no content (keep_stored()).
+	 *
+	 * @var array<int, true>
+	 */
+	private $kept = array();
+
+	/**
 	 * Posts whose stale Markdown flag goes on wp_insert_post (decision A1).
 	 *
 	 * @var array<int, true>
@@ -159,6 +166,18 @@ final class Save_Handler {
 	}
 
 	/**
+	 * The next save of a post sends no content, so the content
+	 * wp_update_post() fills in is the stored HTML, not Markdown: the post
+	 * is stored as it is instead of converted. A REST update that only
+	 * changes the title or the status is such a save.
+	 *
+	 * @param int $post_id Post ID.
+	 */
+	public function keep_stored( int $post_id ) {
+		$this->kept[ $post_id ] = true;
+	}
+
+	/**
 	 * `wp_insert_post_data`: convert the Markdown and store both versions.
 	 *
 	 * A post that is not edited as Markdown (Post_Meta::is_markdown_active(),
@@ -171,8 +190,13 @@ final class Save_Handler {
 	public function filter_post_data( $post_data, $postarr ) {
 		$post_id   = isset( $postarr['ID'] ) ? $postarr['ID'] : false;
 		$supported = post_type_supports( $post_data['post_type'], Post_Meta::POST_TYPE_SUPPORT );
+		$kept      = $post_id && isset( $this->kept[ $post_id ] ) && 'revision' !== $post_data['post_type'];
 
-		if ( ! $supported || ! $this->is_markdown_active( $post_data, $postarr ) ) {
+		if ( $kept ) {
+			unset( $this->kept[ $post_id ] );
+		}
+
+		if ( $kept || ! $supported || ! $this->is_markdown_active( $post_data, $postarr ) ) {
 			// It may have been a Markdown post before.
 			if ( ! $supported && Post_Meta::has_markdown( $post_id ) && ! empty( $post_data['post_content_filtered'] ) ) {
 				$post_data['post_content_filtered'] = '';
@@ -197,18 +221,21 @@ final class Save_Handler {
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
 		}
 
-		// Flag the post on wp_insert_post.
+		$features = $this->detector->detect( wp_unslash( $post_data['post_content'] ) );
+
+		// Flag the post on wp_insert_post. A post that has no ID yet gets
+		// its feature meta there too.
 		if ( $post_id ) {
 			$this->monitoring['post'][ $post_id ] = true;
+			Post_Meta::store_features( $post_id, $features );
 		} else {
-			$this->monitoring['content'] = wp_unslash( $post_data['post_content'] );
+			$this->monitoring['content']  = wp_unslash( $post_data['post_content'] );
+			$this->monitoring['features'] = $features;
 		}
 
 		if ( 'revision' === $postarr['post_type'] && Post_Meta::has_markdown( $postarr['post_parent'] ) ) {
 			$this->monitoring['parent'][ $postarr['post_parent'] ] = true;
 		}
-
-		Post_Meta::store_features( $post_id, $this->detector->detect( wp_unslash( $post_data['post_content'] ) ) );
 
 		$post_data['post_content'] = Converter::fix_issue_209( $post_data['post_content'] );
 
@@ -258,8 +285,9 @@ final class Save_Handler {
 
 		// A post that had no ID yet: compare the content that was just saved.
 		if ( isset( $this->monitoring['content'] ) && get_post_field( 'post_content', $post_id ) === $this->monitoring['content'] ) {
-			unset( $this->monitoring['content'] );
 			Post_Meta::mark_as_markdown( $post_id );
+			Post_Meta::store_features( $post_id, $this->monitoring['features'] );
+			unset( $this->monitoring['content'], $this->monitoring['features'] );
 		}
 
 		if ( isset( $this->monitoring['post'][ $post_id ] ) ) {

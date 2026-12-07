@@ -98,6 +98,14 @@ final class Settings_Texts {
 						),
 						$this->field(
 							$markdown,
+							'convert_rest_saves',
+							array(
+								'label' => __( 'Convert REST API Saves', 'wp-githuber-md' ),
+								'desc'  => __( 'Convert the Markdown of posts saved through the REST API (apps, scripts, static site tools), as if saved from the editor. Reading a post in the edit context returns its Markdown. Leave off if something sends HTML to the REST API.', 'wp-githuber-md' ),
+							)
+						),
+						$this->field(
+							$markdown,
 							'editor_spell_check',
 							array(
 								'label' => __( 'Spell Check', 'wp-githuber-md' ),
