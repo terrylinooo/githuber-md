@@ -51,19 +51,71 @@ class Test_Save_Path extends Githuber_Test_Case {
 	}
 
 	/**
-	 * Issue #209 marker inside the generated HTML.
-	 *
-	 * A raw HTML block that contains a ``` fence passes through Parsedown
-	 * unchanged. content_save_pre then runs on the HTML and preserves that
-	 * "code block", turning `&#` into the `_!_!_` marker; the last step of
-	 * the save turns the marker into `&amp;#`. The result is what 1.x stores.
+	 * A raw HTML block that contains ``` lines passes through Parsedown
+	 * unchanged, and its HTML stays HTML: content_save_pre runs on the
+	 * generated HTML without preserve_code_blocks(), so no "code block" is
+	 * escaped there and no issue #209 marker is left. Until 2.0.1 the
+	 * entity came out as `&amp;#169;`, shown as text instead of "©".
 	 */
-	public function test_issue_209_marker_in_html_is_resolved() {
+	public function test_fence_lines_in_html_stay_html() {
 		$post_id = $this->save_markdown_post( "<div>\n```\n&#169;\n```\n</div>" );
 		$html    = $this->get_raw_post( $post_id )->post_content;
 
 		$this->assertStringNotContainsString( '_!_!_', $html );
-		$this->assertSame( "<div>\n```\n&amp;#169;\n```\n</div>", $html );
+		$this->assertSame( "<div>\n```\n&#169;\n```\n</div>", $html );
+	}
+
+	/**
+	 * A longer fence holds a shorter one: the inner fence is code, the text
+	 * between two such blocks is a paragraph, and the editor gets the
+	 * Markdown back as written, so saving it again stores the same. Until
+	 * 2.0.1 the HTML lines that start with ``` were taken for a fence on the
+	 * second pass of content_save_pre, and the paragraph was stored escaped.
+	 */
+	public function test_nested_fence_round_trips() {
+		$markdown = "````markdown\n```js\nnested(\"<b>\");\n```\n````\n\nAfter.\n\n````md\n```\nlast\n```\n````";
+
+		$post_id = $this->save_markdown_post( $markdown );
+		$html    = $this->get_raw_post( $post_id )->post_content;
+
+		$this->assertSame( "<pre><code class=\"language-markdown\">```js\nnested(\"&lt;b&gt;\");\n```</code></pre>\n<p>After.</p>\n<pre><code class=\"language-md\">```\nlast\n```</code></pre>", $html );
+
+		$this->simulate_new_request();
+		$edit = apply_filters( 'edit_post_content', $html, $post_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+		$this->assertSame( $markdown, $edit );
+
+		$this->simulate_new_request();
+		$this->save_markdown_post( $edit, $post_id );
+		$this->assertSame( $html, $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
+	 * A fence closed by a longer one, which Parsedown accepts: its inside is
+	 * still escaped before KSES, so an author without unfiltered_html keeps
+	 * the markup of the code sample as text.
+	 */
+	public function test_longer_closing_fence_keeps_code_from_kses() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+
+		$post_id = $this->save_markdown_post( "```html\n<script>alert(1)</script>\n````\n\nAfter." );
+
+		$this->assertSame( "<pre><code class=\"language-html\">&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>\n<p>After.</p>", $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
+	 * Markdown stored before this version opens unchanged: a long fence's
+	 * inside was stored as written, so a literal entity in it stays one.
+	 */
+	public function test_stored_long_fence_opens_unchanged() {
+		$post_id = $this->save_markdown_post( 'x' );
+		$stored  = "````markdown\n&lt;b&gt; is how you write <b>\n````";
+
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_content_filtered' => $stored ), array( 'ID' => $post_id ) );
+		clean_post_cache( $post_id );
+		$this->simulate_new_request();
+
+		$this->assertSame( $stored, apply_filters( 'edit_post_content', '', $post_id ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 	}
 
 	/**

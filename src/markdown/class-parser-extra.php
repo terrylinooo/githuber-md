@@ -56,8 +56,8 @@ class Parser_Extra extends Githuber_ParsedownExtra {
 
 		// An unsaved option means on: only 'no' turns the figure syntax off.
 		if ( $settings->is_not_no( 'support_html_figure', 'githuber_extensions' ) ) {
-			$this->InlineTypes['%'] = array( 'Figure' );
-			$this->inlineMarkerList = '!%"*_&[:<>`~\\';
+			$this->InlineTypes['%']  = array( 'Figure' );
+			$this->inlineMarkerList .= '%';
 		}
 
 		if ( 'no' === $settings->get( 'allow_shortcode', 'githuber_preferences' ) ) {
@@ -68,7 +68,7 @@ class Parser_Extra extends Githuber_ParsedownExtra {
 	/**
 	 * Guard the DOM reshuffle ParsedownExtra does on a raw HTML block.
 	 *
-	 * ParsedownExtra 0.8.1 assumes loadHTML() produced <html><body>… and
+	 * ParsedownExtra (0.8.1 and 0.9.0) assumes loadHTML() produced <html><body>… and
 	 * dereferences firstChild->firstChild->firstChild without checking. A
 	 * block whose markup is a bare <head>, a stray closing tag or a
 	 * self-closing element leaves that chain null, and PHP 8 turns the
