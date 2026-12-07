@@ -486,6 +486,117 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	}
 
 	/**
+	 * Posts a plugin may insert while core's REST save is under way: their
+	 * type, and the priority of its rest_pre_insert filter. PHP_INT_MAX,
+	 * added after the plugin's, runs after the mark is made.
+	 *
+	 * @return array<string, array{0: string, 1: int}>
+	 */
+	public function companion_posts() {
+		return array(
+			'edited as Markdown, before the mark'    => array( 'post', 20 ),
+			'edited as Markdown, after the mark'     => array( 'post', PHP_INT_MAX ),
+			'not edited as Markdown, after the mark' => array( 'githuber_audit', PHP_INT_MAX ),
+		);
+	}
+
+	/**
+	 * The mark belongs to the REST write it was made for. A post a plugin
+	 * inserts from a later rest_pre_insert filter shares the new-post ID 0
+	 * but not the content: it is stored as sent, and the REST post is still
+	 * converted.
+	 *
+	 * @dataProvider companion_posts
+	 *
+	 * @param string $post_type Type of the plugin's post.
+	 * @param int    $priority  Priority of the plugin's filter.
+	 */
+	public function test_mark_belongs_to_the_rest_write( $post_type, $priority ) {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+		register_post_type( 'githuber_audit' );
+
+		$companion = '<p>Audit *x*</p>';
+		$insert    = function ( $prepared_post ) use ( $post_type, $companion ) {
+			wp_insert_post(
+				wp_slash(
+					array(
+						'post_type'    => $post_type,
+						'post_title'   => 'Audit',
+						'post_content' => $companion,
+						'post_status'  => 'publish',
+					)
+				)
+			);
+			return $prepared_post;
+		};
+		add_filter( 'rest_pre_insert_post', $insert, $priority );
+
+		$post_id = $this->rest_create( self::MARKDOWN );
+
+		$this->assertSame( self::HTML, $this->get_raw_post( $post_id )->post_content );
+
+		$audit = get_posts(
+			array(
+				'post_type'   => $post_type,
+				'title'       => 'Audit',
+				'post_status' => 'any',
+			)
+		);
+		$this->assertCount( 1, $audit );
+
+		$raw = $this->get_raw_post( $audit[0]->ID );
+		$this->assertSame( $companion, $raw->post_content );
+		$this->assertSame( '', $raw->post_content_filtered );
+	}
+
+	/**
+	 * Restoring a revision in a request with the REST save path restores
+	 * both fields, as core copies them. The admin's restore, which saves the
+	 * Markdown to be converted again, is not on this path: that save would
+	 * not be converted, and the Markdown would replace the HTML.
+	 */
+	public function test_revision_restore_restores_both_fields() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$post_id = $this->rest_create( 'Version **one**.' );
+		$this->rest( 'POST', "/posts/{$post_id}", array( 'content' => 'Version **two**.' ) );
+		$this->rest( 'POST', "/posts/{$post_id}", array( 'content' => 'Version **three**.' ) );
+
+		$revision = null;
+		foreach ( wp_get_post_revisions( $post_id ) as $candidate ) {
+			if ( 'Version **two**.' === $candidate->post_content_filtered ) {
+				$revision = $candidate;
+			}
+		}
+		$this->assertNotNull( $revision );
+
+		wp_restore_post_revision( $revision->ID );
+
+		$raw = $this->get_raw_post( $post_id );
+		$this->assertSame( '<p>Version <strong>two</strong>.</p>', $raw->post_content );
+		$this->assertSame( 'Version **two**.', $raw->post_content_filtered );
+	}
+
+	/**
+	 * The Markdown `0` is read back as `0`, not as its HTML: PHP takes the
+	 * string for empty.
+	 */
+	public function test_markdown_zero_round_trips() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$post_id = $this->rest_create( '0' );
+		$raw     = $this->get_raw_post( $post_id );
+		$this->assertSame( '<p>0</p>', $raw->post_content );
+		$this->assertSame( '0', $raw->post_content_filtered );
+
+		$read = $this->rest( 'GET', "/posts/{$post_id}", array( 'context' => 'edit' ) )->get_data();
+		$this->assertSame( '0', $read['content']['raw'] );
+	}
+
+	/**
 	 * The Markdown the editor gets for a post.
 	 *
 	 * @param int $post_id Post ID.

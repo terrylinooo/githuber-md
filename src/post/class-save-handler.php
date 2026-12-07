@@ -64,10 +64,10 @@ final class Save_Handler {
 	private $marked_only = false;
 
 	/**
-	 * Posts whose next save carries content to convert, by ID; 0 for a post
-	 * that has no ID yet.
+	 * Posts whose next save carries content to convert, by ID (0 for a post
+	 * that has no ID yet): the content that save writes.
 	 *
-	 * @var array<int, true>
+	 * @var array<int, string>
 	 */
 	private $marked = array();
 
@@ -197,12 +197,18 @@ final class Save_Handler {
 	}
 
 	/**
-	 * The next save of a post carries content to convert.
+	 * The next save of a post with this content is converted.
 	 *
-	 * @param int $post_id Post ID, 0 for a post that has no ID yet.
+	 * The content binds the mark to that save: another save of the same ID
+	 * in between, or of another new post (all new posts share ID 0), such as
+	 * one a plugin makes from the same filter, writes other content and
+	 * leaves the mark alone.
+	 *
+	 * @param int    $post_id Post ID, 0 for a post that has no ID yet.
+	 * @param string $content Unslashed content the save writes.
 	 */
-	public function mark_for_conversion( int $post_id ) {
-		$this->marked[ $post_id ] = true;
+	public function mark_for_conversion( int $post_id, string $content ) {
+		$this->marked[ $post_id ] = $content;
 	}
 
 	/**
@@ -214,15 +220,19 @@ final class Save_Handler {
 
 	/**
 	 * With convert_marked_only(): whether this save is the marked one, and
-	 * if so use up its mark. An autosave revision carries the content sent
-	 * for its parent, so the parent's mark counts for it. Other revisions
-	 * are not converted and are not restricted.
+	 * if so use up its mark. It is when its post type is edited as Markdown
+	 * and it writes the marked content. An autosave revision carries the
+	 * content sent for its parent, so the parent's mark counts for it.
+	 * Other revisions are not converted and are not restricted.
 	 *
 	 * @param array     $post_data Slashed post data about to be stored.
+	 * @param array     $postarr   Slashed data passed to wp_insert_post(), not
+	 *                             yet sanitized: the content as sent.
 	 * @param int|false $post_id   ID of the post saved, false for a new one.
+	 * @param bool      $supported Whether the post type is edited as Markdown.
 	 * @return bool
 	 */
-	private function take_mark( $post_data, $post_id ) {
+	private function take_mark( $post_data, $postarr, $post_id, $supported ) {
 		$mark = (int) $post_id;
 
 		if ( 'revision' === $post_data['post_type'] ) {
@@ -233,7 +243,9 @@ final class Save_Handler {
 			$mark = (int) $post_data['post_parent'];
 		}
 
-		if ( ! isset( $this->marked[ $mark ] ) ) {
+		$content = isset( $postarr['post_content'] ) ? wp_unslash( (string) $postarr['post_content'] ) : null;
+
+		if ( ! $supported || ! isset( $this->marked[ $mark ] ) || $this->marked[ $mark ] !== $content ) {
 			return false;
 		}
 
@@ -258,17 +270,20 @@ final class Save_Handler {
 	 * A post that is not edited as Markdown (Post_Meta::is_markdown_active(),
 	 * decision A2) is stored as sent.
 	 *
-	 * @param array $post_data Slashed post data about to be stored.
-	 * @param array $postarr   Slashed data passed to wp_insert_post().
+	 * @param array      $post_data           Slashed post data about to be stored.
+	 * @param array      $postarr             Slashed data passed to wp_insert_post(), sanitized.
+	 * @param array|null $unsanitized_postarr The same before sanitize_post(); compared with
+	 *                                        a REST mark (registered with three arguments
+	 *                                        by Markdown_Hooks::register_save_path() only).
 	 * @return array
 	 */
-	public function filter_post_data( $post_data, $postarr ) {
+	public function filter_post_data( $post_data, $postarr, $unsanitized_postarr = null ) {
 		$post_id   = isset( $postarr['ID'] ) ? $postarr['ID'] : false;
 		$supported = post_type_supports( $post_data['post_type'], Post_Meta::POST_TYPE_SUPPORT );
 
 		// No new content: the post is stored as it is, Markdown source and
 		// flag included.
-		if ( $this->marked_only && ! $this->take_mark( $post_data, $post_id ) ) {
+		if ( $this->marked_only && ! $this->take_mark( $post_data, null === $unsanitized_postarr ? $postarr : $unsanitized_postarr, $post_id, $supported ) ) {
 			$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
 			return $post_data;
 		}

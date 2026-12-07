@@ -93,7 +93,7 @@ final class Rest_Saves {
 			add_post_type_support( $post_type, Post_Meta::POST_TYPE_SUPPORT );
 
 			if ( 'revision' !== $post_type ) {
-				add_filter( "rest_pre_insert_{$post_type}", array( $this, 'mark_content_write' ) );
+				add_filter( "rest_pre_insert_{$post_type}", array( $this, 'mark_content_write' ), PHP_INT_MAX );
 				add_filter( "rest_prepare_{$post_type}", array( $this, 'markdown_as_raw_content' ), 10, 3 );
 			}
 		}
@@ -119,6 +119,9 @@ final class Rest_Saves {
 	 * (an empty string too); `{"rendered": …}` alone leaves the stored
 	 * content, so the request is not looked at.
 	 *
+	 * Registered last, so the content is what core saves after other
+	 * filters changed it.
+	 *
 	 * @param \stdClass $prepared_post Post about to be inserted.
 	 * @return \stdClass
 	 */
@@ -126,7 +129,7 @@ final class Rest_Saves {
 		if ( isset( $prepared_post->post_content ) ) {
 			$post_id = empty( $prepared_post->ID ) ? 0 : (int) $prepared_post->ID;
 
-			$this->markdown_hooks()->save_handler()->mark_for_conversion( $post_id );
+			$this->markdown_hooks()->save_handler()->mark_for_conversion( $post_id, (string) $prepared_post->post_content );
 		}
 
 		return $prepared_post;
