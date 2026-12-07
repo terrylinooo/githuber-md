@@ -29,6 +29,30 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	private $rest_saves;
 
 	/**
+	 * Keep the loaded plugin's own REST save path out: the tests register
+	 * theirs. rest_api_init runs when a test first starts the REST server,
+	 * and with the option on the plugin would add a second set of hooks.
+	 * The test case restores the hook after each test.
+	 */
+	public function set_up() {
+		parent::set_up();
+
+		global $wp_filter;
+
+		if ( empty( $wp_filter['rest_api_init'] ) ) {
+			return;
+		}
+
+		foreach ( $wp_filter['rest_api_init']->callbacks as $priority => $callbacks ) {
+			foreach ( $callbacks as $callback ) {
+				if ( is_array( $callback['function'] ) && $callback['function'][0] instanceof Githuber\Plugin && 'register_rest_saves' === $callback['function'][1] ) {
+					remove_action( 'rest_api_init', $callback['function'], $priority );
+				}
+			}
+		}
+	}
+
+	/**
 	 * Remove the hooks a test registered.
 	 */
 	public function tear_down() {
@@ -142,17 +166,41 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	}
 
 	/**
-	 * A route dispatched without a REST request (a page or wp-admin
-	 * preloading it) does not load the save path.
+	 * The plugin registers the REST save path on rest_api_init without
+	 * waiting for REST_REQUEST, which is not defined yet when another plugin
+	 * starts the REST server during init (as here, in a test). REST saves
+	 * are converted; a save or an edit read outside the REST routes in the
+	 * same request is left alone: no edit filter, no conversion.
 	 */
-	public function test_plugin_loads_it_only_for_rest_requests() {
+	public function test_plugin_registers_before_rest_request_is_known() {
 		$this->use_option( 'yes' );
-
 		$this->assertFalse( defined( 'REST_REQUEST' ) && REST_REQUEST );
 
-		( new Githuber\Plugin() )->register_rest_saves();
+		$plugin = new Githuber\Plugin();
+		$plugin->register_rest_saves();
+		$plugin->register_rest_saves();
 
-		$this->assertSame( array(), $this->plugin_callbacks( 'wp_insert_post_data' ) );
+		$this->assertSame( array( 'filter_post_data@10' ), $this->plugin_callbacks( 'wp_insert_post_data' ) );
+		$this->assertSame( array(), $this->plugin_callbacks( 'edit_post_content' ) );
+
+		$rest_id = $this->rest_create( self::MARKDOWN );
+		$this->assertSame( self::HTML, $this->get_raw_post( $rest_id )->post_content );
+
+		$direct_id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_title'   => 'Direct',
+					'post_content' => self::MARKDOWN,
+					'post_status'  => 'publish',
+				)
+			)
+		);
+		$raw       = $this->get_raw_post( $direct_id );
+		$this->assertSame( self::MARKDOWN, $raw->post_content );
+		$this->assertSame( '', $raw->post_content_filtered );
+
+		$this->assertSame( self::HTML, get_post_field( 'post_content', $rest_id, 'raw' ) );
+		$this->assertStringNotContainsString( '**bold**', get_post_field( 'post_content', $rest_id, 'edit' ) );
 	}
 
 	/**
@@ -346,6 +394,95 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 		$this->assertSame( '<p>Rich</p>', $raw->post_content );
 		$this->assertSame( '', $raw->post_content_filtered );
 		$this->assertSame( '', get_post_meta( $post_id, Post_Meta::MARKDOWN, true ) );
+	}
+
+	/**
+	 * A media description is not Markdown: its fenced text is stored as
+	 * sent, not escaped for a conversion that never comes.
+	 */
+	public function test_media_description_is_stored_as_sent() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$description   = "Intro\n\n```\n<b>x</b> & y\n```";
+		$attachment_id = self::factory()->attachment->create_object( 'x.jpg', 0, array( 'post_mime_type' => 'image/jpeg' ) );
+
+		$response = $this->rest( 'POST', "/media/{$attachment_id}", array( 'description' => $description ) );
+		$this->assertSame( 200, $response->get_status() );
+
+		$this->assertSame( $description, get_post_field( 'post_content', $attachment_id, 'raw' ) );
+	}
+
+	/**
+	 * Create a Markdown post and an autosave of it with content.
+	 *
+	 * @param string $markdown The autosave's Markdown.
+	 * @return array{0: int, 1: int, 2: array} Post ID, autosave ID, response data.
+	 */
+	private function create_autosave( $markdown ) {
+		$post_id  = $this->rest_create( self::MARKDOWN );
+		$response = $this->rest( 'POST', "/posts/{$post_id}/autosaves", array( 'content' => $markdown ) );
+		$this->assertSame( 200, $response->get_status() );
+
+		$autosave_id = $response->get_data()['id'];
+		$this->assertSame( 'revision', get_post_type( $autosave_id ) );
+
+		return array( $post_id, $autosave_id, $response->get_data() );
+	}
+
+	/**
+	 * An autosave with content is converted, and read back as Markdown, in
+	 * the response and in the edit context.
+	 *
+	 * In its own process: the autosave route defines DOING_AUTOSAVE, and
+	 * no later test in this process would get a revision.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_autosave_reads_back_as_markdown() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$markdown = 'Auto **draft**.';
+
+		list( $post_id, $autosave_id, $created ) = $this->create_autosave( $markdown );
+
+		$raw = $this->get_raw_post( $autosave_id );
+		$this->assertSame( '<p>Auto <strong>draft</strong>.</p>', $raw->post_content );
+		$this->assertSame( $markdown, $raw->post_content_filtered );
+		$this->assertSame( $markdown, $created['content']['raw'] );
+
+		$read = $this->rest( 'GET', "/posts/{$post_id}/autosaves/{$autosave_id}", array( 'context' => 'edit' ) )->get_data();
+		$this->assertSame( $markdown, $read['content']['raw'] );
+
+		// The post itself is not touched by its autosave.
+		$this->assertSame( self::HTML, $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
+	 * An autosave that sends only a title keeps the autosave's Markdown:
+	 * core fills in the autosave's HTML, which is not Markdown.
+	 *
+	 * In its own process: the autosave route defines DOING_AUTOSAVE, and
+	 * no later test in this process would get a revision.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_autosave_without_content_keeps_its_markdown() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		list( $post_id, $autosave_id ) = $this->create_autosave( 'Auto **draft**.' );
+		$before                        = $this->get_raw_post( $autosave_id );
+
+		$this->rest( 'POST', "/posts/{$post_id}/autosaves", array( 'title' => 'Only the title' ) );
+		$this->assertSame( 'Only the title', get_post_field( 'post_title', $autosave_id ) );
+
+		$after = $this->get_raw_post( $autosave_id );
+		$this->assertSame( $before->post_content, $after->post_content );
+		$this->assertSame( $before->post_content_filtered, $after->post_content_filtered );
 	}
 
 	/**

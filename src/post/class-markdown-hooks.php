@@ -85,6 +85,20 @@ final class Markdown_Hooks {
 	}
 
 	/**
+	 * The save and revision hooks without the edit ones, for a path that
+	 * hands out the Markdown itself (Rest_Saves). Code outside that path
+	 * that reads a post for editing gets the stored content, and saving it
+	 * back is not converted. unregister() removes these too.
+	 */
+	public function register_save_path() {
+		add_action( 'wp_insert_post', array( $this->save_handler, 'mark_saved_post' ) );
+		add_filter( 'wp_insert_post_data', array( $this->save_handler, 'filter_post_data' ), 10, 2 );
+		add_action( 'wp_restore_post_revision', array( $this->revisions, 'restore' ), 10, 2 );
+		add_filter( '_wp_post_revision_fields', array( $this->revisions, 'revision_fields' ) );
+		add_filter( 'content_save_pre', array( $this->save_handler, 'preserve_code_blocks' ), 1 );
+	}
+
+	/**
 	 * For a request whose post is not edited as Markdown, in place of
 	 * register(): only the clearing of stale Markdown (decision A1), and only
 	 * when that post has the Markdown flag and the per-post value `no`.

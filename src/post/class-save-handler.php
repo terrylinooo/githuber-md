@@ -114,6 +114,13 @@ final class Save_Handler {
 	 * @return string Post content with code blocks escaped.
 	 */
 	public function preserve_code_blocks( $text ) {
+		// With convert_marked_only(), only a marked save is converted, and
+		// with no mark waiting this save is not it: its content (a media
+		// description, the stored HTML of a trashed post) is left alone.
+		if ( $this->marked_only && ! $this->marked ) {
+			return $text;
+		}
+
 		$this->code_blocks_preserved   = true;
 		$this->content_before_preserve = $text;
 
@@ -206,6 +213,46 @@ final class Save_Handler {
 	}
 
 	/**
+	 * With convert_marked_only(): whether this save is the marked one, and
+	 * if so use up its mark. An autosave revision carries the content sent
+	 * for its parent, so the parent's mark counts for it. Other revisions
+	 * are not converted and are not restricted.
+	 *
+	 * @param array     $post_data Slashed post data about to be stored.
+	 * @param int|false $post_id   ID of the post saved, false for a new one.
+	 * @return bool
+	 */
+	private function take_mark( $post_data, $post_id ) {
+		$mark = (int) $post_id;
+
+		if ( 'revision' === $post_data['post_type'] ) {
+			if ( ! $this->is_autosave( $post_data ) ) {
+				return true;
+			}
+
+			$mark = (int) $post_data['post_parent'];
+		}
+
+		if ( ! isset( $this->marked[ $mark ] ) ) {
+			return false;
+		}
+
+		unset( $this->marked[ $mark ] );
+
+		return true;
+	}
+
+	/**
+	 * Whether post data is an autosave revision, by its name.
+	 *
+	 * @param array $post_data Post data.
+	 * @return bool
+	 */
+	private function is_autosave( $post_data ) {
+		return 0 === strpos( $post_data['post_name'], $post_data['post_parent'] . '-autosave' );
+	}
+
+	/**
 	 * `wp_insert_post_data`: convert the Markdown and store both versions.
 	 *
 	 * A post that is not edited as Markdown (Post_Meta::is_markdown_active(),
@@ -219,17 +266,11 @@ final class Save_Handler {
 		$post_id   = isset( $postarr['ID'] ) ? $postarr['ID'] : false;
 		$supported = post_type_supports( $post_data['post_type'], Post_Meta::POST_TYPE_SUPPORT );
 
-		if ( $this->marked_only && 'revision' !== $post_data['post_type'] ) {
-			$mark = (int) $post_id;
-
-			// No new content: the post is stored as it is, Markdown source
-			// and flag included.
-			if ( ! isset( $this->marked[ $mark ] ) ) {
-				$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
-				return $post_data;
-			}
-
-			unset( $this->marked[ $mark ] );
+		// No new content: the post is stored as it is, Markdown source and
+		// flag included.
+		if ( $this->marked_only && ! $this->take_mark( $post_data, $post_id ) ) {
+			$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
+			return $post_data;
 		}
 
 		if ( ! $supported || ! $this->is_markdown_active( $post_data, $postarr ) ) {
@@ -252,7 +293,7 @@ final class Save_Handler {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verified the quick edit nonce.
 		if ( 'revision' !== $post_data['post_type'] && ! isset( $_POST['_inline_edit'] ) ) {
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
-		} elseif ( 0 === strpos( $post_data['post_name'], $post_data['post_parent'] . '-autosave' ) ) {
+		} elseif ( $this->is_autosave( $post_data ) ) {
 			// An autosave revision, used for previews.
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
 		}

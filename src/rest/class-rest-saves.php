@@ -26,12 +26,14 @@ defined( 'ABSPATH' ) || exit;
  *
  * - The save hooks of the editor (Markdown_Hooks), with the same per-post
  *   decision: a post that is not edited as Markdown is stored as sent.
- * - Only the save that writes the request's `content` is converted. Every
- *   other save in the request (trashing a post, a title-only update,
- *   another plugin's wp_update_post()) keeps the stored post: core hands
- *   it the stored HTML, which is not Markdown.
- * - `content.raw` in the `edit` context is the Markdown, as the editor
- *   gets it, so a client that reads a post and sends it back sends
+ * - Only the save that writes the request's `content` is converted, and
+ *   only its code blocks are escaped for KSES. Every other save in the
+ *   request (trashing a post, a title-only update or autosave, another
+ *   plugin's wp_update_post(), a media description) keeps what it was
+ *   given: for a post, core hands it the stored HTML, which is not
+ *   Markdown.
+ * - `content.raw` in the `edit` context, of a post or of its autosave, is
+ *   the Markdown, as the editor gets it, so a client that reads a post and sends it back sends
  *   Markdown.
  */
 final class Rest_Saves {
@@ -73,8 +75,12 @@ final class Rest_Saves {
 	}
 
 	/**
-	 * Add the hooks when the option is on. Called for a REST request
-	 * outside wp-admin; in wp-admin the admin registers the save path.
+	 * Add the hooks when the option is on, outside wp-admin (where the admin
+	 * registers the save path). Called on rest_api_init, which may run
+	 * before the request is known to be a REST request (another plugin can
+	 * start the REST server during init). That is safe: only a save marked
+	 * by mark_content_write() is converted, and the edit filters are not
+	 * added, so nothing else in the request changes.
 	 *
 	 * @return bool Whether the hooks were added.
 	 */
@@ -92,8 +98,11 @@ final class Rest_Saves {
 			}
 		}
 
+		// An autosave is read back as its post is.
+		add_filter( 'rest_prepare_autosave', array( $this, 'markdown_as_raw_content' ), 10, 3 );
+
 		$this->markdown_hooks()->save_handler()->convert_marked_only();
-		$this->markdown_hooks()->register();
+		$this->markdown_hooks()->register_save_path();
 
 		// A request that failed after rest_pre_insert leaves its mark; a
 		// batch request must not carry it to the next one.

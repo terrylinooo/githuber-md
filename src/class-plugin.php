@@ -42,6 +42,13 @@ final class Plugin {
 	private $frontend;
 
 	/**
+	 * The REST save path, once rest_api_init has run.
+	 *
+	 * @var Rest_Saves|null
+	 */
+	private $rest_saves;
+
+	/**
 	 * Set up the collaborators.
 	 */
 	public function __construct() {
@@ -86,13 +93,15 @@ final class Plugin {
 
 	/**
 	 * `rest_api_init`: with `convert_rest_saves` on, posts saved through
-	 * the REST API are converted (issue #415). Only for a request that is
-	 * a REST request: rest_api_init also runs when wp-admin or a page
-	 * preloads a route, and those saves are not REST saves.
+	 * the REST API are converted (issue #415). Not gated on REST_REQUEST:
+	 * rest_api_init runs once per request, and runs before REST_REQUEST is
+	 * defined when another plugin starts the REST server during init.
+	 * Rest_Saves converts only the save a REST route writes content with.
 	 */
 	public function register_rest_saves() {
-		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
-			( new Rest_Saves( $this->settings ) )->register();
+		if ( ! $this->rest_saves ) {
+			$this->rest_saves = new Rest_Saves( $this->settings );
+			$this->rest_saves->register();
 		}
 	}
 
