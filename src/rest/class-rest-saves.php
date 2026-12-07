@@ -26,8 +26,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * - The save hooks of the editor (Markdown_Hooks), with the same per-post
  *   decision: a post that is not edited as Markdown is stored as sent.
- * - An update that sends no `content` keeps the stored post. Core fills
- *   the content in from the stored HTML, which is not Markdown.
+ * - Only the save that writes the request's `content` is converted. Every
+ *   other save in the request (trashing a post, a title-only update,
+ *   another plugin's wp_update_post()) keeps the stored post: core hands
+ *   it the stored HTML, which is not Markdown.
  * - `content.raw` in the `edit` context is the Markdown, as the editor
  *   gets it, so a client that reads a post and sends it back sends
  *   Markdown.
@@ -85,30 +87,52 @@ final class Rest_Saves {
 			add_post_type_support( $post_type, Post_Meta::POST_TYPE_SUPPORT );
 
 			if ( 'revision' !== $post_type ) {
-				add_filter( "rest_pre_insert_{$post_type}", array( $this, 'keep_stored_without_content' ), 10, 2 );
+				add_filter( "rest_pre_insert_{$post_type}", array( $this, 'mark_content_write' ) );
 				add_filter( "rest_prepare_{$post_type}", array( $this, 'markdown_as_raw_content' ), 10, 3 );
 			}
 		}
 
+		$this->markdown_hooks()->save_handler()->convert_marked_only();
 		$this->markdown_hooks()->register();
+
+		// A request that failed after rest_pre_insert leaves its mark; a
+		// batch request must not carry it to the next one.
+		add_filter( 'rest_request_after_callbacks', array( $this, 'clear_marks' ) );
 
 		return true;
 	}
 
 	/**
-	 * `rest_pre_insert_{$post_type}`: an update without `content` keeps the
-	 * stored post.
+	 * `rest_pre_insert_{$post_type}`: the save of a post that core gives the
+	 * request's content is converted.
 	 *
-	 * @param \stdClass       $prepared_post Post about to be inserted.
-	 * @param WP_REST_Request $request       Request.
+	 * Core sets post_content only for a string `content` or one with `raw`
+	 * (an empty string too); `{"rendered": …}` alone leaves the stored
+	 * content, so the request is not looked at.
+	 *
+	 * @param \stdClass $prepared_post Post about to be inserted.
 	 * @return \stdClass
 	 */
-	public function keep_stored_without_content( $prepared_post, $request ) {
-		if ( ! empty( $prepared_post->ID ) && ! isset( $request['content'] ) ) {
-			$this->markdown_hooks()->save_handler()->keep_stored( (int) $prepared_post->ID );
+	public function mark_content_write( $prepared_post ) {
+		if ( isset( $prepared_post->post_content ) ) {
+			$post_id = empty( $prepared_post->ID ) ? 0 : (int) $prepared_post->ID;
+
+			$this->markdown_hooks()->save_handler()->mark_for_conversion( $post_id );
 		}
 
 		return $prepared_post;
+	}
+
+	/**
+	 * `rest_request_after_callbacks`: forget the marks of the request.
+	 *
+	 * @param mixed $response Response.
+	 * @return mixed
+	 */
+	public function clear_marks( $response ) {
+		$this->markdown_hooks()->save_handler()->clear_marks();
+
+		return $response;
 	}
 
 	/**

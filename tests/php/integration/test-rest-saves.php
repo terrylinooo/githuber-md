@@ -39,6 +39,7 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 				remove_all_filters( "rest_pre_insert_{$post_type}" );
 				remove_all_filters( "rest_prepare_{$post_type}" );
 			}
+			remove_filter( 'rest_request_after_callbacks', array( $this->rest_saves, 'clear_marks' ) );
 			$this->rest_saves = null;
 		}
 
@@ -79,7 +80,7 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	 * @param array  $params Body or query parameters.
 	 * @return WP_REST_Response
 	 */
-	private function rest( $method, $route, array $params = array() ) {
+	public function rest( $method, $route, array $params = array() ) {
 		$request = new WP_REST_Request( $method, '/wp/v2' . $route );
 
 		if ( 'GET' === $method ) {
@@ -174,27 +175,17 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	}
 
 	/**
-	 * An update that sends no content keeps both fields. Core fills the
-	 * content in from the stored HTML; converted, that HTML would replace
-	 * the Markdown.
+	 * After a save without content, the next save with content is converted
+	 * again: the mark is per save, not per post.
 	 */
-	public function test_update_without_content_keeps_the_post() {
+	public function test_content_write_after_one_without_is_converted() {
 		$this->use_option( 'yes' );
 		$this->register_rest_saves();
 
 		$post_id = $this->rest_create( self::MARKDOWN );
-		$before  = $this->get_raw_post( $post_id );
-
-		$response = $this->rest( 'POST', "/posts/{$post_id}", array( 'title' => 'Renamed' ) );
-		$this->assertSame( 200, $response->get_status() );
-		$this->assertSame( 'Renamed', get_post_field( 'post_title', $post_id ) );
-
-		$after = $this->get_raw_post( $post_id );
-		$this->assertSame( $before->post_content, $after->post_content );
-		$this->assertSame( $before->post_content_filtered, $after->post_content_filtered );
-
-		// The next save with content is converted again.
+		$this->rest( 'POST', "/posts/{$post_id}", array( 'title' => 'Renamed' ) );
 		$this->rest( 'POST', "/posts/{$post_id}", array( 'content' => 'Changed *text*.' ) );
+
 		$this->assertSame( '<p>Changed <em>text</em>.</p>', $this->get_raw_post( $post_id )->post_content );
 		$this->assertSame( 'Changed *text*.', $this->markdown_of( $post_id ) );
 	}
@@ -243,6 +234,118 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 
 		$read = $this->rest( 'GET', "/posts/{$post_id}", array( 'context' => 'edit' ) )->get_data();
 		$this->assertSame( '<p>*Rich*</p>', $read['content']['raw'] );
+	}
+
+	/**
+	 * Saves in a REST request that do not write the request's content keep
+	 * the stored post: Markdown source, HTML and flag. Core hands them the
+	 * stored HTML; converted as Markdown, it replaced the source.
+	 *
+	 * @return array<string, array{0: callable}>
+	 */
+	public function saves_without_content() {
+		return array(
+			'trash'                        => array(
+				function ( $test, $post_id ) {
+					$response = $test->rest( 'DELETE', "/posts/{$post_id}" );
+					$test->assertSame( 200, $response->get_status() );
+					$test->assertSame( 'trash', get_post_status( $post_id ) );
+				},
+			),
+			'title only'                   => array(
+				function ( $test, $post_id ) {
+					$test->rest( 'POST', "/posts/{$post_id}", array( 'title' => 'Renamed' ) );
+					$test->assertSame( 'Renamed', get_post_field( 'post_title', $post_id ) );
+				},
+			),
+			'another plugin updates in it' => array(
+				function ( $test, $post_id ) {
+					$update = function ( $post ) {
+						wp_update_post(
+							array(
+								'ID'           => $post->ID,
+								'post_excerpt' => 'By another plugin',
+							)
+						);
+					};
+					add_action( 'rest_after_insert_post', $update );
+					$test->rest( 'POST', "/posts/{$post_id}", array( 'title' => 'Renamed' ) );
+					remove_action( 'rest_after_insert_post', $update );
+					$test->assertSame( 'By another plugin', get_post_field( 'post_excerpt', $post_id ) );
+				},
+			),
+			'content without raw'          => array(
+				function ( $test, $post_id ) {
+					$response = $test->rest( 'POST', "/posts/{$post_id}", array( 'content' => array( 'rendered' => '<p>x</p>' ) ) );
+					$test->assertSame( 200, $response->get_status() );
+				},
+			),
+			'switched to the rich editor'  => array(
+				function ( $test, $post_id ) {
+					update_post_meta( $post_id, Post_Meta::ENABLED, 'no' );
+					$test->rest( 'POST', "/posts/{$post_id}", array( 'status' => 'draft' ) );
+					$test->assertSame( 'draft', get_post_status( $post_id ) );
+				},
+			),
+		);
+	}
+
+	/**
+	 * A save without new content keeps the stored post.
+	 *
+	 * @dataProvider saves_without_content
+	 *
+	 * @param callable $save Makes the save: ( $test, $post_id ).
+	 */
+	public function test_save_without_content_keeps_the_post( $save ) {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$post_id = $this->rest_create( self::MARKDOWN );
+		$before  = $this->get_raw_post( $post_id );
+
+		$save( $this, $post_id );
+
+		$after = $this->get_raw_post( $post_id );
+		$this->assertSame( $before->post_content_filtered, $after->post_content_filtered );
+		$this->assertSame( $before->post_content, $after->post_content );
+		$this->assertSame( '1', get_post_meta( $post_id, Post_Meta::MARKDOWN, true ) );
+	}
+
+	/**
+	 * An empty `content` is content: the post is emptied, as from the
+	 * editor.
+	 */
+	public function test_empty_content_is_a_content_write() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$post_id = $this->rest_create( self::MARKDOWN );
+		$this->rest( 'POST', "/posts/{$post_id}", array( 'content' => '' ) );
+
+		$raw = $this->get_raw_post( $post_id );
+		$this->assertSame( '', $raw->post_content );
+		$this->assertSame( '', $raw->post_content_filtered );
+	}
+
+	/**
+	 * A Markdown post switched to the rich editor and saved with content
+	 * loses its stale Markdown, as when saved from the rich editor
+	 * (decision A1).
+	 */
+	public function test_switched_post_saved_with_content_drops_its_markdown() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$post_id = $this->rest_create( self::MARKDOWN );
+		update_post_meta( $post_id, Post_Meta::ENABLED, 'no' );
+
+		$this->rest( 'POST', "/posts/{$post_id}", array( 'content' => '<p>Rich</p>' ) );
+
+		$raw = $this->get_raw_post( $post_id );
+		$this->assertSame( '<p>Rich</p>', $raw->post_content );
+		$this->assertSame( '', $raw->post_content_filtered );
+		$this->assertSame( '', get_post_meta( $post_id, Post_Meta::MARKDOWN, true ) );
 	}
 
 	/**

@@ -56,11 +56,20 @@ final class Save_Handler {
 	);
 
 	/**
-	 * Posts whose save in this request sends no content (keep_stored()).
+	 * Whether only the saves marked with mark_for_conversion() are
+	 * converted (convert_marked_only()).
+	 *
+	 * @var bool
+	 */
+	private $marked_only = false;
+
+	/**
+	 * Posts whose next save carries content to convert, by ID; 0 for a post
+	 * that has no ID yet.
 	 *
 	 * @var array<int, true>
 	 */
-	private $kept = array();
+	private $marked = array();
 
 	/**
 	 * Posts whose stale Markdown flag goes on wp_insert_post (decision A1).
@@ -166,15 +175,34 @@ final class Save_Handler {
 	}
 
 	/**
-	 * The next save of a post sends no content, so the content
-	 * wp_update_post() fills in is the stored HTML, not Markdown: the post
-	 * is stored as it is instead of converted. A REST update that only
-	 * changes the title or the status is such a save.
+	 * From now on, convert only the saves marked with mark_for_conversion();
+	 * every other save of a post stores it as it is.
 	 *
-	 * @param int $post_id Post ID.
+	 * In wp-admin every save of the request is the editor's. In a REST
+	 * request most are not: trashing a post, a title-only update, or another
+	 * plugin's wp_update_post(). They hand wp_insert_post() the stored HTML,
+	 * and converting that as Markdown replaces the Markdown source.
+	 * Revisions are not restricted: they are not converted, except
+	 * autosaves, which carry content.
 	 */
-	public function keep_stored( int $post_id ) {
-		$this->kept[ $post_id ] = true;
+	public function convert_marked_only() {
+		$this->marked_only = true;
+	}
+
+	/**
+	 * The next save of a post carries content to convert.
+	 *
+	 * @param int $post_id Post ID, 0 for a post that has no ID yet.
+	 */
+	public function mark_for_conversion( int $post_id ) {
+		$this->marked[ $post_id ] = true;
+	}
+
+	/**
+	 * Forget the marks no save used, so they cannot reach a later save.
+	 */
+	public function clear_marks() {
+		$this->marked = array();
 	}
 
 	/**
@@ -190,13 +218,21 @@ final class Save_Handler {
 	public function filter_post_data( $post_data, $postarr ) {
 		$post_id   = isset( $postarr['ID'] ) ? $postarr['ID'] : false;
 		$supported = post_type_supports( $post_data['post_type'], Post_Meta::POST_TYPE_SUPPORT );
-		$kept      = $post_id && isset( $this->kept[ $post_id ] ) && 'revision' !== $post_data['post_type'];
 
-		if ( $kept ) {
-			unset( $this->kept[ $post_id ] );
+		if ( $this->marked_only && 'revision' !== $post_data['post_type'] ) {
+			$mark = (int) $post_id;
+
+			// No new content: the post is stored as it is, Markdown source
+			// and flag included.
+			if ( ! isset( $this->marked[ $mark ] ) ) {
+				$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
+				return $post_data;
+			}
+
+			unset( $this->marked[ $mark ] );
 		}
 
-		if ( $kept || ! $supported || ! $this->is_markdown_active( $post_data, $postarr ) ) {
+		if ( ! $supported || ! $this->is_markdown_active( $post_data, $postarr ) ) {
 			// It may have been a Markdown post before.
 			if ( ! $supported && Post_Meta::has_markdown( $post_id ) && ! empty( $post_data['post_content_filtered'] ) ) {
 				$post_data['post_content_filtered'] = '';
