@@ -103,6 +103,14 @@ final class Save_Handler {
 	private $content_before_preserve;
 
 	/**
+	 * Whether preserve_code_blocks() changed the content it last received,
+	 * that is, escaped fenced code in it.
+	 *
+	 * @var bool
+	 */
+	private $content_escaped = false;
+
+	/**
 	 * Set up the collaborators.
 	 *
 	 * @param Settings         $settings  Plugin settings.
@@ -130,10 +138,13 @@ final class Save_Handler {
 			return $text;
 		}
 
+		$preserved = $this->converter->preserve_code_blocks( $text );
+
 		$this->code_blocks_preserved   = true;
 		$this->content_before_preserve = $text;
+		$this->content_escaped         = $preserved !== $text;
 
-		return $this->converter->preserve_code_blocks( $text );
+		return $preserved;
 	}
 
 	/**
@@ -154,6 +165,7 @@ final class Save_Handler {
 
 		$this->content_before_preserve = null;
 		$this->code_blocks_preserved   = false;
+		$this->content_escaped         = false;
 
 		if ( null === $original ) {
 			return $content;
@@ -314,10 +326,21 @@ final class Save_Handler {
 	 * (convert_marked_only()) the description is escaped only while a REST
 	 * write is marked, such as an attachment a plugin saves during one.
 	 *
+	 * Registered at priority 1, so filters of other plugins on this hook
+	 * work on the restored description and their changes are kept. A
+	 * description that had nothing escaped (no fence) is not touched.
+	 *
 	 * @param array $data Slashed attachment data about to be stored.
 	 * @return array
 	 */
 	public function filter_attachment_data( $data ) {
+		if ( ! $this->content_escaped ) {
+			$this->code_blocks_preserved   = false;
+			$this->content_before_preserve = null;
+
+			return $data;
+		}
+
 		$data['post_content'] = $this->content_as_core_filters_it( $data['post_content'] );
 
 		return $data;
@@ -397,6 +420,7 @@ final class Save_Handler {
 		// Revisions are not converted; do not let their flag leak into the next save.
 		$this->code_blocks_preserved   = false;
 		$this->content_before_preserve = null;
+		$this->content_escaped         = false;
 
 		return $post_data;
 	}
@@ -499,6 +523,7 @@ final class Save_Handler {
 		// This save is done with the flags; they say nothing about the next one.
 		$this->code_blocks_preserved   = false;
 		$this->content_before_preserve = null;
+		$this->content_escaped         = false;
 
 		return $post_data;
 	}

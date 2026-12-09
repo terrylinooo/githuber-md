@@ -74,6 +74,52 @@ class Test_Attachment_Description extends Githuber_Test_Case {
 	}
 
 	/**
+	 * Descriptions, with and without fenced text, and the priority of
+	 * another plugin's wp_insert_attachment_data filter.
+	 *
+	 * @return array<string, array{0: string, 1: int}>
+	 */
+	public function descriptions_edited_by_another_filter() {
+		return array(
+			'plain, filter at 0'   => array( 'Just a photo.', 0 ),
+			'plain, filter at 5'   => array( 'Just a photo.', 5 ),
+			'fenced, filter at 5'  => array( self::DESCRIPTION, 5 ),
+			'plain, filter at 10'  => array( 'Just a photo.', 10 ),
+			'fenced, filter at 10' => array( self::DESCRIPTION, 10 ),
+		);
+	}
+
+	/**
+	 * Another plugin's change to the description on
+	 * wp_insert_attachment_data is kept. The description is restored at
+	 * priority 1, before other filters, and only when fenced text in it was
+	 * escaped: a plain one is not touched, even by a filter that runs first.
+	 * (A fenced one edited before priority 1 loses that edit: it has to be
+	 * restored from what content_save_pre received.)
+	 *
+	 * @dataProvider descriptions_edited_by_another_filter
+	 *
+	 * @param string $description Description sent.
+	 * @param int    $priority    Priority of the other plugin's filter.
+	 */
+	public function test_other_filters_keep_their_changes( $description, $priority ) {
+		$attachment_id = $this->attachment();
+		$this->boot_media_modal_request( $attachment_id );
+
+		$edit = function ( $data ) {
+			$data['post_content'] .= ' [edited]';
+			return $data;
+		};
+		add_filter( 'wp_insert_attachment_data', $edit, $priority );
+
+		$this->save_description( $attachment_id, $description );
+
+		remove_filter( 'wp_insert_attachment_data', $edit, $priority );
+
+		$this->assertSame( $description . ' [edited]', get_post_field( 'post_content', $attachment_id, 'raw' ) );
+	}
+
+	/**
 	 * A new attachment with a description, as an upload with one creates,
 	 * is stored as sent too.
 	 */
