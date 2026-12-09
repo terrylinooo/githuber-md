@@ -83,15 +83,9 @@ On [GitHub](https://github.com/terrylinooo/githuber-md/issues).
 3. The Dashboard.
 4. The Settings page.
 
-== Translations ==
-
-English (en_US) by [Colocal](https://colocal.com/).
-Traditional Chinese (zh_TW) by [Alex Lion](https://www.alexclassroom.com/) and Terry Lin.
-Simplified Chinese (zh_CN) by [Terry Lin](https://terryl.in/zh/).
-
 == Copyright ==
 
-WP Githuber MD, Copyright 2018-2026 TerryL.in
+WP Githuber MD, Copyright 2018-2026 [Terry Lin](https://terryl.in)
 WP Githuber MD is distributed under the terms of the GNU GPL
 
 This program is free software: you can redistribute it and/or modify
