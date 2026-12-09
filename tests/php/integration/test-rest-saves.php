@@ -487,37 +487,39 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 
 	/**
 	 * Posts a plugin may insert while core's REST save is under way: their
-	 * type, and the priority of its rest_pre_insert filter. PHP_INT_MAX,
-	 * added after the plugin's, runs after the mark is made.
+	 * type, the priority of its rest_pre_insert filter (PHP_INT_MAX, added
+	 * after the plugin's, runs after the mark is made), and their content,
+	 * which may be the very content sent.
 	 *
-	 * @return array<string, array{0: string, 1: int}>
+	 * @return array<string, array{0: string, 1: int, 2: string}>
 	 */
 	public function companion_posts() {
 		return array(
-			'edited as Markdown, before the mark'    => array( 'post', 20 ),
-			'edited as Markdown, after the mark'     => array( 'post', PHP_INT_MAX ),
-			'not edited as Markdown, after the mark' => array( 'githuber_audit', PHP_INT_MAX ),
+			'edited as Markdown, before the mark'    => array( 'post', 20, '<p>Audit *x*</p>' ),
+			'edited as Markdown, after the mark'     => array( 'post', PHP_INT_MAX, '<p>Audit *x*</p>' ),
+			'same content, after the mark'           => array( 'post', PHP_INT_MAX, self::MARKDOWN ),
+			'not edited as Markdown, after the mark' => array( 'githuber_audit', PHP_INT_MAX, '<p>Audit *x*</p>' ),
 		);
 	}
 
 	/**
 	 * The mark belongs to the REST write it was made for. A post a plugin
-	 * inserts from a later rest_pre_insert filter shares the new-post ID 0
-	 * but not the content: it is stored as sent, and the REST post is still
-	 * converted.
+	 * inserts from a rest_pre_insert filter shares the new-post ID 0, and
+	 * may share the content, but not the write's key: it is stored as sent,
+	 * and the REST post is still converted.
 	 *
 	 * @dataProvider companion_posts
 	 *
 	 * @param string $post_type Type of the plugin's post.
 	 * @param int    $priority  Priority of the plugin's filter.
+	 * @param string $companion Content of the plugin's post.
 	 */
-	public function test_mark_belongs_to_the_rest_write( $post_type, $priority ) {
+	public function test_mark_belongs_to_the_rest_write( $post_type, $priority, $companion ) {
 		$this->use_option( 'yes' );
 		$this->register_rest_saves();
 		register_post_type( 'githuber_audit' );
 
-		$companion = '<p>Audit *x*</p>';
-		$insert    = function ( $prepared_post ) use ( $post_type, $companion ) {
+		$insert = function ( $prepared_post ) use ( $post_type, $companion ) {
 			wp_insert_post(
 				wp_slash(
 					array(
@@ -548,6 +550,52 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 		$raw = $this->get_raw_post( $audit[0]->ID );
 		$this->assertSame( $companion, $raw->post_content );
 		$this->assertSame( '', $raw->post_content_filtered );
+	}
+
+	/**
+	 * A REST request a plugin dispatches while the outer write is under way
+	 * forgets only its own marks when it ends: the outer post is converted.
+	 */
+	public function test_nested_request_keeps_the_outer_mark() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$test   = $this;
+		$nested = function ( $prepared_post ) use ( $test ) {
+			$test->assertSame( 200, $test->rest( 'GET', '/posts' )->get_status() );
+			return $prepared_post;
+		};
+		add_filter( 'rest_pre_insert_post', $nested, PHP_INT_MAX );
+
+		$post_id = $this->rest_create( self::MARKDOWN );
+
+		$this->assertSame( self::HTML, $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
+	 * A write that fails after it was marked leaves no mark once its
+	 * request ends: a media description saved next is not escaped for a
+	 * conversion that will not come.
+	 */
+	public function test_failed_write_leaves_no_mark() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$refuse = function () {
+			return new WP_Error( 'refused', 'Refused.', array( 'status' => 400 ) );
+		};
+		add_filter( 'rest_pre_insert_post', $refuse, PHP_INT_MAX );
+
+		$response = $this->rest( 'POST', '/posts', array( 'content' => self::MARKDOWN ) );
+		$this->assertSame( 400, $response->get_status() );
+
+		remove_filter( 'rest_pre_insert_post', $refuse, PHP_INT_MAX );
+
+		$description   = "Intro\n\n```\n<b>x</b> & y\n```";
+		$attachment_id = self::factory()->attachment->create_object( 'x.jpg', 0, array( 'post_mime_type' => 'image/jpeg' ) );
+		$this->rest( 'POST', "/media/{$attachment_id}", array( 'description' => $description ) );
+
+		$this->assertSame( $description, get_post_field( 'post_content', $attachment_id, 'raw' ) );
 	}
 
 	/**

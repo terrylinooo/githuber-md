@@ -9,6 +9,7 @@ namespace Githuber\Rest;
 
 use Githuber\Post\Markdown_Hooks;
 use Githuber\Post\Post_Meta;
+use Githuber\Post\Save_Handler;
 use Githuber\Settings;
 use WP_Post;
 use WP_REST_Request;
@@ -93,7 +94,7 @@ final class Rest_Saves {
 			add_post_type_support( $post_type, Post_Meta::POST_TYPE_SUPPORT );
 
 			if ( 'revision' !== $post_type ) {
-				add_filter( "rest_pre_insert_{$post_type}", array( $this, 'mark_content_write' ), PHP_INT_MAX );
+				add_filter( "rest_pre_insert_{$post_type}", array( $this, 'mark_content_write' ), PHP_INT_MAX, 2 );
 				add_filter( "rest_prepare_{$post_type}", array( $this, 'markdown_as_raw_content' ), 10, 3 );
 			}
 		}
@@ -104,16 +105,17 @@ final class Rest_Saves {
 		$this->markdown_hooks()->save_handler()->convert_marked_only();
 		$this->markdown_hooks()->register_save_path();
 
-		// A request that failed after rest_pre_insert leaves its mark; a
-		// batch request must not carry it to the next one.
-		add_filter( 'rest_request_after_callbacks', array( $this, 'clear_marks' ) );
+		// A write that failed after rest_pre_insert leaves its mark; drop it
+		// when its request ends.
+		add_filter( 'rest_request_after_callbacks', array( $this, 'clear_marks' ), 10, 3 );
 
 		return true;
 	}
 
 	/**
 	 * `rest_pre_insert_{$post_type}`: the save of a post that core gives the
-	 * request's content is converted.
+	 * request's content is converted. The prepared post carries the write's
+	 * key to wp_insert_post_data (Save_Handler::mark_for_conversion()).
 	 *
 	 * Core sets post_content only for a string `content` or one with `raw`
 	 * (an empty string too); `{"rendered": …}` alone leaves the stored
@@ -122,27 +124,36 @@ final class Rest_Saves {
 	 * Registered last, so the content is what core saves after other
 	 * filters changed it.
 	 *
-	 * @param \stdClass $prepared_post Post about to be inserted.
+	 * @param \stdClass       $prepared_post Post about to be inserted.
+	 * @param WP_REST_Request $request       Request.
 	 * @return \stdClass
 	 */
-	public function mark_content_write( $prepared_post ) {
+	public function mark_content_write( $prepared_post, $request ) {
 		if ( isset( $prepared_post->post_content ) ) {
 			$post_id = empty( $prepared_post->ID ) ? 0 : (int) $prepared_post->ID;
 
-			$this->markdown_hooks()->save_handler()->mark_for_conversion( $post_id, (string) $prepared_post->post_content );
+			$prepared_post->{Save_Handler::WRITE_KEY} = $this->markdown_hooks()->save_handler()->mark_for_conversion(
+				$post_id,
+				(string) $prepared_post->post_content,
+				spl_object_hash( $request )
+			);
 		}
 
 		return $prepared_post;
 	}
 
 	/**
-	 * `rest_request_after_callbacks`: forget the marks of the request.
+	 * `rest_request_after_callbacks`: forget the marks of this request. A
+	 * nested request (one a plugin dispatches while the outer write is
+	 * under way) forgets only its own.
 	 *
-	 * @param mixed $response Response.
+	 * @param mixed           $response Response.
+	 * @param array           $handler  Route handler.
+	 * @param WP_REST_Request $request  Request.
 	 * @return mixed
 	 */
-	public function clear_marks( $response ) {
-		$this->markdown_hooks()->save_handler()->clear_marks();
+	public function clear_marks( $response, $handler, $request ) {
+		$this->markdown_hooks()->save_handler()->clear_marks( spl_object_hash( $request ) );
 
 		return $response;
 	}

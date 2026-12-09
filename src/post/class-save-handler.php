@@ -24,6 +24,14 @@ defined( 'ABSPATH' ) || exit;
 final class Save_Handler {
 
 	/**
+	 * The key of a marked write (mark_for_conversion()) in the data it
+	 * hands wp_insert_post().
+	 *
+	 * @var string
+	 */
+	const WRITE_KEY = 'githuber_md_write';
+
+	/**
 	 * Plugin settings.
 	 *
 	 * @var Settings
@@ -64,10 +72,11 @@ final class Save_Handler {
 	private $marked_only = false;
 
 	/**
-	 * Posts whose next save carries content to convert, by ID (0 for a post
-	 * that has no ID yet): the content that save writes.
+	 * Writes to convert, by the key mark_for_conversion() gave them: the
+	 * post (0 for one that has no ID yet), the content written, and who
+	 * made the mark (clear_marks()).
 	 *
-	 * @var array<int, string>
+	 * @var array<string, array{post: int, content: string, owner: string}>
 	 */
 	private $marked = array();
 
@@ -197,59 +206,87 @@ final class Save_Handler {
 	}
 
 	/**
-	 * The next save of a post with this content is converted.
+	 * A write to convert. Returns its key, which the write carries to
+	 * wp_insert_post_data under WRITE_KEY: only the save with that key is
+	 * converted. A post another plugin saves meanwhile does not carry it,
+	 * even with the same ID (all new posts have 0) and the same content.
 	 *
-	 * The content binds the mark to that save: another save of the same ID
-	 * in between, or of another new post (all new posts share ID 0), such as
-	 * one a plugin makes from the same filter, writes other content and
-	 * leaves the mark alone.
+	 * Core drops the key on one path: an autosave stored as a revision
+	 * keeps only the revision fields. That save matches its parent and its
+	 * content instead (take_mark()).
 	 *
 	 * @param int    $post_id Post ID, 0 for a post that has no ID yet.
 	 * @param string $content Unslashed content the save writes.
+	 * @param string $owner   Who made the mark, for clear_marks().
+	 * @return string The write's key.
 	 */
-	public function mark_for_conversion( int $post_id, string $content ) {
-		$this->marked[ $post_id ] = $content;
+	public function mark_for_conversion( int $post_id, string $content, string $owner ): string {
+		$key = wp_generate_uuid4();
+
+		$this->marked[ $key ] = array(
+			'post'    => $post_id,
+			'content' => $content,
+			'owner'   => $owner,
+		);
+
+		return $key;
 	}
 
 	/**
-	 * Forget the marks no save used, so they cannot reach a later save.
-	 */
-	public function clear_marks() {
-		$this->marked = array();
-	}
-
-	/**
-	 * With convert_marked_only(): whether this save is the marked one, and
-	 * if so use up its mark. It is when its post type is edited as Markdown
-	 * and it writes the marked content. An autosave revision carries the
-	 * content sent for its parent, so the parent's mark counts for it.
-	 * Other revisions are not converted and are not restricted.
+	 * Forget the marks one owner made that no save used (a write that
+	 * failed), so they cannot reach a later save. Marks of other owners,
+	 * such as the request a nested one runs in, stay.
 	 *
-	 * @param array     $post_data Slashed post data about to be stored.
-	 * @param array     $postarr   Slashed data passed to wp_insert_post(), not
-	 *                             yet sanitized: the content as sent.
-	 * @param int|false $post_id   ID of the post saved, false for a new one.
-	 * @param bool      $supported Whether the post type is edited as Markdown.
+	 * @param string $owner Who made the marks.
+	 */
+	public function clear_marks( string $owner ) {
+		foreach ( $this->marked as $key => $mark ) {
+			if ( $owner === $mark['owner'] ) {
+				unset( $this->marked[ $key ] );
+			}
+		}
+	}
+
+	/**
+	 * With convert_marked_only(): whether this save is a marked write, and
+	 * if so use up its mark. Its post type must be edited as Markdown, and
+	 * it must carry the write's key; an autosave revision, which loses the
+	 * key, must be of the marked post and write the marked content. Other
+	 * revisions are not converted and are not restricted.
+	 *
+	 * @param array $post_data Slashed post data about to be stored.
+	 * @param array $postarr   Slashed data passed to wp_insert_post(), not
+	 *                         yet sanitized.
+	 * @param bool  $supported Whether the post type is edited as Markdown.
 	 * @return bool
 	 */
-	private function take_mark( $post_data, $postarr, $post_id, $supported ) {
-		$mark = (int) $post_id;
-
-		if ( 'revision' === $post_data['post_type'] ) {
-			if ( ! $this->is_autosave( $post_data ) ) {
-				return true;
-			}
-
-			$mark = (int) $post_data['post_parent'];
-		}
-
-		$content = isset( $postarr['post_content'] ) ? wp_unslash( (string) $postarr['post_content'] ) : null;
-
-		if ( ! $supported || ! isset( $this->marked[ $mark ] ) || $this->marked[ $mark ] !== $content ) {
+	private function take_mark( $post_data, $postarr, $supported ) {
+		if ( ! $supported ) {
 			return false;
 		}
 
-		unset( $this->marked[ $mark ] );
+		$key = null;
+
+		if ( 'revision' !== $post_data['post_type'] ) {
+			$key = isset( $postarr[ self::WRITE_KEY ] ) ? (string) $postarr[ self::WRITE_KEY ] : null;
+		} elseif ( ! $this->is_autosave( $post_data ) ) {
+			return true;
+		} else {
+			$content = isset( $postarr['post_content'] ) ? wp_unslash( (string) $postarr['post_content'] ) : null;
+
+			foreach ( $this->marked as $candidate => $mark ) {
+				if ( (int) $post_data['post_parent'] === $mark['post'] && $content === $mark['content'] ) {
+					$key = $candidate;
+					break;
+				}
+			}
+		}
+
+		if ( null === $key || ! isset( $this->marked[ $key ] ) ) {
+			return false;
+		}
+
+		unset( $this->marked[ $key ] );
 
 		return true;
 	}
@@ -283,7 +320,7 @@ final class Save_Handler {
 
 		// No new content: the post is stored as it is, Markdown source and
 		// flag included.
-		if ( $this->marked_only && ! $this->take_mark( $post_data, null === $unsanitized_postarr ? $postarr : $unsanitized_postarr, $post_id, $supported ) ) {
+		if ( $this->marked_only && ! $this->take_mark( $post_data, null === $unsanitized_postarr ? $postarr : $unsanitized_postarr, $supported ) ) {
 			$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
 			return $post_data;
 		}
