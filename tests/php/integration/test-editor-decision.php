@@ -159,11 +159,11 @@ class Test_Editor_Decision extends Githuber_Test_Case {
 	public function test_save_hooks_load_together() {
 		$this->boot_for( 'no', array() );
 
-		foreach ( array( 'content_save_pre', 'wp_insert_post_data', 'wp_insert_post', 'edit_post_content', 'edit_post_content_filtered', 'wp_restore_post_revision', '_wp_post_revision_fields' ) as $hook_name ) {
+		foreach ( array( 'wp_insert_post_data', 'wp_insert_attachment_data', 'wp_insert_post', 'edit_post_content', 'edit_post_content_filtered', 'wp_restore_post_revision', '_wp_post_revision_fields' ) as $hook_name ) {
 			$this->assertCount( 1, $this->plugin_callbacks( $hook_name ), $hook_name );
 		}
 
-		$this->assertSame( array( 'preserve_code_blocks@1' ), $this->plugin_callbacks( 'content_save_pre' ) );
+		$this->assertSame( array( 'preserve_code_blocks@1', 'record_filtered_content@' . PHP_INT_MAX ), $this->plugin_callbacks( 'content_save_pre' ) );
 	}
 
 	/**

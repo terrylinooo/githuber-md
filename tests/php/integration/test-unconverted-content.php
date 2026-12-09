@@ -167,4 +167,44 @@ class Test_Unconverted_Content extends Githuber_Test_Case {
 
 		$this->assertSame( $content . ' [before]', $this->get_raw_post( $post_id )->post_content );
 	}
+
+	/**
+	 * A post saved and rejected while a post that is not converted is
+	 * saved, from a `wp_insert_post_empty_content` filter: its entry is
+	 * left above the outer save's and is not taken for it. The outer post
+	 * stores its own content, not the rejected one's.
+	 */
+	public function test_rejected_nested_save_leaves_the_content_alone() {
+		$post_id = self::factory()->post->create( array( 'post_type' => 'githuber_note' ) );
+		$content = "Intro\n\n```\n<i>y</i>\n```";
+
+		$nested = function ( $maybe_empty, $postarr ) {
+			if ( 'Rejected' === $postarr['post_title'] ) {
+				return true;
+			}
+			if ( 'githuber_note' === $postarr['post_type'] ) {
+				$rejected = array(
+					'post_title'   => 'Rejected',
+					'post_type'    => 'githuber_note',
+					'post_content' => "Other post\n\n```\n<b>secret</b>\n```",
+				);
+				$this->assertSame( 0, wp_insert_post( wp_slash( $rejected ) ) );
+			}
+			return $maybe_empty;
+		};
+		add_filter( 'wp_insert_post_empty_content', $nested, 10, 2 );
+
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post_id,
+					'post_content' => $content,
+				)
+			)
+		);
+
+		remove_filter( 'wp_insert_post_empty_content', $nested, 10 );
+
+		$this->assertSame( $content, $this->get_raw_post( $post_id )->post_content );
+	}
 }

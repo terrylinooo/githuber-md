@@ -77,12 +77,13 @@ final class Markdown_Hooks {
 	public function register() {
 		add_action( 'wp_insert_post', array( $this->save_handler, 'mark_saved_post' ) );
 		add_filter( 'wp_insert_post_data', array( $this->save_handler, 'filter_post_data' ), 10, 2 );
-		add_filter( 'wp_insert_attachment_data', array( $this->save_handler, 'filter_attachment_data' ), 1 );
+		add_filter( 'wp_insert_attachment_data', array( $this->save_handler, 'filter_attachment_data' ), PHP_INT_MIN, 2 );
 		add_filter( 'edit_post_content', array( $this->edit_handler, 'edit_post_content' ), 10, 2 );
 		add_filter( 'edit_post_content_filtered', array( $this->edit_handler, 'edit_post_content_filtered' ), 10, 2 );
 		add_action( 'wp_restore_post_revision', array( $this->revisions, 'restore' ), 10, 2 );
 		add_filter( '_wp_post_revision_fields', array( $this->revisions, 'revision_fields' ) );
 		add_filter( 'content_save_pre', array( $this->save_handler, 'preserve_code_blocks' ), 1 );
+		add_filter( 'content_save_pre', array( $this->save_handler, 'record_filtered_content' ), PHP_INT_MAX );
 	}
 
 	/**
@@ -97,9 +98,10 @@ final class Markdown_Hooks {
 	public function register_save_path() {
 		add_action( 'wp_insert_post', array( $this->save_handler, 'mark_saved_post' ) );
 		add_filter( 'wp_insert_post_data', array( $this->save_handler, 'filter_post_data' ), 10, 3 );
-		add_filter( 'wp_insert_attachment_data', array( $this->save_handler, 'filter_attachment_data' ), 1 );
+		add_filter( 'wp_insert_attachment_data', array( $this->save_handler, 'filter_attachment_data' ), PHP_INT_MIN, 2 );
 		add_filter( '_wp_post_revision_fields', array( $this->revisions, 'revision_fields' ) );
 		add_filter( 'content_save_pre', array( $this->save_handler, 'preserve_code_blocks' ), 1 );
+		add_filter( 'content_save_pre', array( $this->save_handler, 'record_filtered_content' ), PHP_INT_MAX );
 	}
 
 	/**
@@ -125,12 +127,13 @@ final class Markdown_Hooks {
 	public function unregister() {
 		remove_action( 'wp_insert_post', array( $this->save_handler, 'mark_saved_post' ) );
 		remove_filter( 'wp_insert_post_data', array( $this->save_handler, 'filter_post_data' ), 10 );
-		remove_filter( 'wp_insert_attachment_data', array( $this->save_handler, 'filter_attachment_data' ), 1 );
+		remove_filter( 'wp_insert_attachment_data', array( $this->save_handler, 'filter_attachment_data' ), PHP_INT_MIN );
 		remove_filter( 'edit_post_content', array( $this->edit_handler, 'edit_post_content' ), 10 );
 		remove_filter( 'edit_post_content_filtered', array( $this->edit_handler, 'edit_post_content_filtered' ), 10 );
 		remove_action( 'wp_restore_post_revision', array( $this->revisions, 'restore' ), 10 );
 		remove_filter( '_wp_post_revision_fields', array( $this->revisions, 'revision_fields' ) );
 		remove_filter( 'content_save_pre', array( $this->save_handler, 'preserve_code_blocks' ), 1 );
+		remove_filter( 'content_save_pre', array( $this->save_handler, 'record_filtered_content' ), PHP_INT_MAX );
 	}
 
 	/**

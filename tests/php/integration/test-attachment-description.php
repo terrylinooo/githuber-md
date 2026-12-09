@@ -43,7 +43,7 @@ class Test_Attachment_Description extends Githuber_Test_Case {
 		$this->boot_plugin( true );
 
 		// The request reaches the save hooks: this is the path of the issue.
-		$this->assertSame( array( 'preserve_code_blocks@1' ), $this->plugin_callbacks( 'content_save_pre' ) );
+		$this->assertSame( array( 'preserve_code_blocks@1', 'record_filtered_content@' . PHP_INT_MAX ), $this->plugin_callbacks( 'content_save_pre' ) );
 	}
 
 	/**
@@ -84,6 +84,7 @@ class Test_Attachment_Description extends Githuber_Test_Case {
 			'plain, filter at 0'   => array( 'Just a photo.', 0 ),
 			'plain, filter at 5'   => array( 'Just a photo.', 5 ),
 			'fenced, filter at 5'  => array( self::DESCRIPTION, 5 ),
+			'fenced, filter at 0'  => array( self::DESCRIPTION, 0 ),
 			'plain, filter at 10'  => array( 'Just a photo.', 10 ),
 			'fenced, filter at 10' => array( self::DESCRIPTION, 10 ),
 		);
@@ -92,10 +93,8 @@ class Test_Attachment_Description extends Githuber_Test_Case {
 	/**
 	 * Another plugin's change to the description on
 	 * wp_insert_attachment_data is kept. The description is restored at
-	 * priority 1, before other filters, and only when fenced text in it was
-	 * escaped: a plain one is not touched, even by a filter that runs first.
-	 * (A fenced one edited before priority 1 loses that edit: it has to be
-	 * restored from what content_save_pre received.)
+	 * priority PHP_INT_MIN, before other filters, and only when fenced text
+	 * in it was escaped: a plain one is not touched.
 	 *
 	 * @dataProvider descriptions_edited_by_another_filter
 	 *
@@ -233,5 +232,63 @@ class Test_Attachment_Description extends Githuber_Test_Case {
 		remove_filter( 'content_save_pre', $after, 20 );
 
 		$this->assertSame( self::DESCRIPTION . ' [before] [after]', get_post_field( 'post_content', $attachment_id, 'raw' ) );
+	}
+
+	/**
+	 * Descriptions with and without fenced text.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public function descriptions() {
+		return array(
+			'plain'  => array( 'Just a photo.' ),
+			'fenced' => array( self::DESCRIPTION ),
+		);
+	}
+
+	/**
+	 * A post saved and rejected while the attachment is saved: a
+	 * `wp_insert_post_empty_content` filter saves it, after the
+	 * attachment's `content_save_pre`, and rejects it after its own. Its
+	 * entry is left above the attachment's, and the attachment used to take
+	 * it: the other post's fenced text replaced the description.
+	 *
+	 * @dataProvider descriptions
+	 *
+	 * @param string $description Description sent.
+	 */
+	public function test_rejected_nested_save_leaves_the_description_alone( $description ) {
+		$attachment_id = $this->attachment();
+		$this->boot_media_modal_request( $attachment_id );
+
+		$nested = function ( $maybe_empty, $postarr ) {
+			if ( 'Rejected' === $postarr['post_title'] ) {
+				return true;
+			}
+			if ( 'attachment' === $postarr['post_type'] ) {
+				$this->assertSame( 0, wp_insert_post( wp_slash( self::rejected_post() ) ) );
+			}
+			return $maybe_empty;
+		};
+		add_filter( 'wp_insert_post_empty_content', $nested, 10, 2 );
+
+		$this->save_description( $attachment_id, $description );
+
+		remove_filter( 'wp_insert_post_empty_content', $nested, 10 );
+
+		$this->assertSame( $description, get_post_field( 'post_content', $attachment_id, 'raw' ) );
+	}
+
+	/**
+	 * The post a nested save tries to store and is refused.
+	 *
+	 * @return array
+	 */
+	private static function rejected_post() {
+		return array(
+			'post_title'   => 'Rejected',
+			'post_type'    => 'post',
+			'post_content' => "Other post\n\n```\n<b>secret</b>\n```",
+		);
 	}
 }
