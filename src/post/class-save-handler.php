@@ -302,6 +302,28 @@ final class Save_Handler {
 	}
 
 	/**
+	 * `wp_insert_attachment_data`: an attachment's description is stored as
+	 * sent (issue #420).
+	 *
+	 * Attachments are never Markdown, but their description goes through
+	 * `content_save_pre` like post content, so preserve_code_blocks()
+	 * escaped any fenced text in it. They skip `wp_insert_post_data`, where
+	 * filter_post_data() undoes that for content that is not converted; this
+	 * does the same for them. The media modal saves through admin-ajax, a
+	 * request that loads the save hooks. On the REST path
+	 * (convert_marked_only()) the description is escaped only while a REST
+	 * write is marked, such as an attachment a plugin saves during one.
+	 *
+	 * @param array $data Slashed attachment data about to be stored.
+	 * @return array
+	 */
+	public function filter_attachment_data( $data ) {
+		$data['post_content'] = $this->content_as_core_filters_it( $data['post_content'] );
+
+		return $data;
+	}
+
+	/**
 	 * `wp_insert_post_data`: convert the Markdown and store both versions.
 	 *
 	 * A post that is not edited as Markdown (Post_Meta::is_markdown_active(),

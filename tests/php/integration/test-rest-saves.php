@@ -604,6 +604,38 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	}
 
 	/**
+	 * An attachment saved while a REST write is marked keeps its description
+	 * as sent (issue #420). Its fenced text is escaped for the pending
+	 * conversion, and attachments skip wp_insert_post_data, so the escaping
+	 * is undone on wp_insert_attachment_data. The REST post is converted.
+	 */
+	public function test_attachment_saved_during_a_rest_write_keeps_its_description() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$description   = "Intro\n\n```\n<b>x</b> & y\n```";
+		$attachment_id = self::factory()->attachment->create_object( 'x.jpg', 0, array( 'post_mime_type' => 'image/jpeg' ) );
+
+		$save_attachment = function ( $prepared_post ) use ( $attachment_id, $description ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $attachment_id,
+						'post_content' => $description,
+					)
+				)
+			);
+			return $prepared_post;
+		};
+		add_filter( 'rest_pre_insert_post', $save_attachment, PHP_INT_MAX );
+
+		$post_id = $this->rest_create( self::MARKDOWN );
+
+		$this->assertSame( $description, get_post_field( 'post_content', $attachment_id, 'raw' ) );
+		$this->assertSame( self::HTML, $this->get_raw_post( $post_id )->post_content );
+	}
+
+	/**
 	 * A write that fails after it was marked leaves no mark once its
 	 * request ends: a media description saved next is not escaped for a
 	 * conversion that will not come.
