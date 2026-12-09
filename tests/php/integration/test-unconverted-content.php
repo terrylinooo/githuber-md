@@ -1,0 +1,109 @@
+<?php
+/**
+ * Content that is not converted keeps earlier filters' edits (issue #422).
+ *
+ * @package Githuber\Tests
+ */
+
+use Githuber\Post\Post_Meta;
+
+/**
+ * With the save hooks loaded, a post that is not converted is stored as
+ * core stores it: Save_Handler::filter_post_data() puts back what
+ * `content_save_pre` received when the plugin's step escaped fenced code
+ * in it. It used to do so for every such post, at priority 10 on
+ * `wp_insert_post_data`, and a change another plugin made on that hook
+ * before it was lost.
+ */
+class Test_Unconverted_Content extends Githuber_Test_Case {
+
+	/**
+	 * Log in and load the posting hooks with the default settings.
+	 */
+	public function set_up() {
+		parent::set_up();
+
+		$this->apply_profile( Golden_File::profiles()['defaults'] );
+		$this->load_markdown_hooks();
+		register_post_type( 'githuber_note' );
+	}
+
+	/**
+	 * Posts that are not converted, and the priority of another plugin's
+	 * `wp_insert_post_data` filter that runs before the plugin's.
+	 *
+	 * @return array<string, array{0: string, 1: string, 2: int}>
+	 */
+	public function unconverted_posts() {
+		return array(
+			'type not edited as Markdown, filter at 5' => array( 'githuber_note', '', 5 ),
+			'type not edited as Markdown, filter at 0' => array( 'githuber_note', '', 0 ),
+			'post switched to the rich editor'         => array( 'post', 'no', 5 ),
+		);
+	}
+
+	/**
+	 * Another plugin's edit to the content is kept.
+	 *
+	 * @dataProvider unconverted_posts
+	 *
+	 * @param string $post_type Post type.
+	 * @param string $per_post  Per-post Markdown value, '' for none.
+	 * @param int    $priority  Priority of the other plugin's filter.
+	 */
+	public function test_earlier_filter_keeps_its_edit( $post_type, $per_post, $priority ) {
+		$post_id = self::factory()->post->create( array( 'post_type' => $post_type ) );
+		if ( '' !== $per_post ) {
+			update_post_meta( $post_id, Post_Meta::ENABLED, $per_post );
+		}
+
+		$edit = function ( $data ) {
+			$data['post_content'] .= ' [edited]';
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $edit, $priority );
+
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post_id,
+					'post_content' => '<p>Rich *text*</p>',
+				)
+			)
+		);
+
+		remove_filter( 'wp_insert_post_data', $edit, $priority );
+
+		$raw = $this->get_raw_post( $post_id );
+		$this->assertSame( '<p>Rich *text*</p> [edited]', $raw->post_content );
+		$this->assertSame( '', $raw->post_content_filtered );
+	}
+
+	/**
+	 * Fenced content is still stored as sent, not escaped, and a filter
+	 * after the plugin's keeps its edit.
+	 */
+	public function test_fenced_content_is_stored_as_sent() {
+		$post_id = self::factory()->post->create( array( 'post_type' => 'githuber_note' ) );
+		$content = "Intro\n\n```\n<b>x</b> & y\n```";
+
+		$edit = function ( $data ) {
+			$data['post_content'] .= ' [edited]';
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $edit, 11 );
+
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post_id,
+					'post_content' => $content,
+				)
+			)
+		);
+
+		remove_filter( 'wp_insert_post_data', $edit, 11 );
+
+		$this->assertSame( $content . ' [edited]', $this->get_raw_post( $post_id )->post_content );
+	}
+}

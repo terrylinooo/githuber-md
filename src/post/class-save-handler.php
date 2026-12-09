@@ -157,17 +157,25 @@ final class Save_Handler {
 	 * `content_save_pre` once more, as it arrived and without this plugin's
 	 * step, which is exactly what core does without the plugin.
 	 *
+	 * Only when preserve_code_blocks() changed it: content without fenced
+	 * code already is what core stores, and is handed back as it is, with
+	 * any change an earlier `wp_insert_post_data` or
+	 * `wp_insert_attachment_data` filter made (issue #422). Fenced content
+	 * edited by such a filter before this one runs loses that edit: it is
+	 * rebuilt from what `content_save_pre` received.
+	 *
 	 * @param string $content Slashed content as filtered so far.
 	 * @return string Slashed content as core alone would have filtered it.
 	 */
 	private function content_as_core_filters_it( $content ) {
 		$original = $this->content_before_preserve;
+		$escaped  = $this->content_escaped;
 
 		$this->content_before_preserve = null;
 		$this->code_blocks_preserved   = false;
 		$this->content_escaped         = false;
 
-		if ( null === $original ) {
+		if ( null === $original || ! $escaped ) {
 			return $content;
 		}
 
@@ -334,13 +342,6 @@ final class Save_Handler {
 	 * @return array
 	 */
 	public function filter_attachment_data( $data ) {
-		if ( ! $this->content_escaped ) {
-			$this->code_blocks_preserved   = false;
-			$this->content_before_preserve = null;
-
-			return $data;
-		}
-
 		$data['post_content'] = $this->content_as_core_filters_it( $data['post_content'] );
 
 		return $data;
