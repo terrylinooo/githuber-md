@@ -106,4 +106,65 @@ class Test_Unconverted_Content extends Githuber_Test_Case {
 
 		$this->assertSame( $content . ' [edited]', $this->get_raw_post( $post_id )->post_content );
 	}
+
+	/**
+	 * A post that is not converted, saved while a Markdown post is being
+	 * saved, from a `wp_insert_post_data` filter that runs before the
+	 * plugin's. Each save restores or converts its own content: the note is
+	 * stored as sent, and the Markdown post's code is escaped once.
+	 */
+	public function test_post_saved_during_a_markdown_save() {
+		$note_id = self::factory()->post->create( array( 'post_type' => 'githuber_note' ) );
+		$content = "Intro\n\n```\n<i>y</i>\n```";
+
+		$nested = function ( $data ) use ( $note_id, $content ) {
+			if ( 'publish' === $data['post_status'] && 'post' === $data['post_type'] ) {
+				wp_update_post(
+					wp_slash(
+						array(
+							'ID'           => $note_id,
+							'post_content' => $content,
+						)
+					)
+				);
+			}
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $nested, 5 );
+
+		$post_id = $this->save_markdown_post( "```\n<b>x</b>\n```" );
+
+		remove_filter( 'wp_insert_post_data', $nested, 5 );
+
+		$this->assertSame( '<pre><code>&lt;b&gt;x&lt;/b&gt;</code></pre>', $this->get_raw_post( $post_id )->post_content );
+		$this->assertSame( $content, $this->get_raw_post( $note_id )->post_content );
+	}
+
+	/**
+	 * Fenced content that is not converted is rebuilt from what the plugin's
+	 * `content_save_pre` step received. A callback that ran before the step
+	 * is not run a second time.
+	 */
+	public function test_earlier_content_save_pre_callback_runs_once() {
+		$post_id = self::factory()->post->create( array( 'post_type' => 'githuber_note' ) );
+		$content = "Intro\n\n```\n<b>x</b>\n```";
+
+		$before = function ( $text ) {
+			return $text . ' [before]';
+		};
+		add_filter( 'content_save_pre', $before, 0 );
+
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post_id,
+					'post_content' => $content,
+				)
+			)
+		);
+
+		remove_filter( 'content_save_pre', $before, 0 );
+
+		$this->assertSame( $content . ' [before]', $this->get_raw_post( $post_id )->post_content );
+	}
 }

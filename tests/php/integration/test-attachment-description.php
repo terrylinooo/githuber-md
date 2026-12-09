@@ -179,4 +179,59 @@ class Test_Attachment_Description extends Githuber_Test_Case {
 
 		$this->assertSame( '<pre><code>&lt;b&gt;x&lt;/b&gt;</code></pre>', $this->get_raw_post( $post_id )->post_content );
 	}
+
+	/**
+	 * An attachment saved while a Markdown post is being saved, from a
+	 * `wp_insert_post_data` filter that runs before the plugin's: the
+	 * description is stored as sent, and the post's code is escaped once.
+	 * The nested save used to clear what the post's own save recorded, and
+	 * the post's code came out as `&amp;lt;b&amp;gt;`.
+	 */
+	public function test_attachment_saved_during_a_markdown_save() {
+		$attachment_id = $this->attachment();
+		$this->boot_media_modal_request( $attachment_id );
+
+		$nested = function ( $data ) use ( $attachment_id ) {
+			if ( 'publish' === $data['post_status'] && 'post' === $data['post_type'] ) {
+				$this->save_description( $attachment_id, self::DESCRIPTION );
+			}
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $nested, 5 );
+
+		$post_id = $this->save_markdown_post( "```\n<b>x</b>\n```" );
+
+		remove_filter( 'wp_insert_post_data', $nested, 5 );
+
+		$this->assertSame( '<pre><code>&lt;b&gt;x&lt;/b&gt;</code></pre>', $this->get_raw_post( $post_id )->post_content );
+		$this->assertSame( self::DESCRIPTION, get_post_field( 'post_content', $attachment_id, 'raw' ) );
+	}
+
+	/**
+	 * A `content_save_pre` callback that runs before the plugin's step
+	 * changes a fenced description once. The description is rebuilt from
+	 * what that step received, which already holds the callback's output:
+	 * only the callbacks after the step run again. A later callback also
+	 * changes it once.
+	 */
+	public function test_content_save_pre_callbacks_run_once() {
+		$attachment_id = $this->attachment();
+		$this->boot_media_modal_request( $attachment_id );
+
+		$before = function ( $content ) {
+			return $content . ' [before]';
+		};
+		$after  = function ( $content ) {
+			return $content . ' [after]';
+		};
+		add_filter( 'content_save_pre', $before, 0 );
+		add_filter( 'content_save_pre', $after, 20 );
+
+		$this->save_description( $attachment_id, self::DESCRIPTION );
+
+		remove_filter( 'content_save_pre', $before, 0 );
+		remove_filter( 'content_save_pre', $after, 20 );
+
+		$this->assertSame( self::DESCRIPTION . ' [before] [after]', get_post_field( 'post_content', $attachment_id, 'raw' ) );
+	}
 }

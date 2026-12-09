@@ -88,27 +88,22 @@ final class Save_Handler {
 	private $stale = array();
 
 	/**
-	 * Whether preserve_code_blocks() escaped the content now being saved.
+	 * What preserve_code_blocks() did, one entry per save it ran for, the
+	 * latest last. A save takes its own entry (take_preserved()) where it is
+	 * converted or stored: a save nested in another, such as an attachment
+	 * a `wp_insert_post_data` filter saves, runs between the outer save's
+	 * `content_save_pre` and its conversion, and takes the entry on top,
+	 * which is its own. The outer save's entry is still there for it. A
+	 * save that fails after `content_save_pre` leaves its entry behind;
+	 * every save adds its own above it, so it is not read.
 	 *
-	 * @var bool
-	 */
-	private $code_blocks_preserved = false;
-
-	/**
-	 * The slashed content preserve_code_blocks() last received, before it
-	 * escaped anything; null once a save has used it.
+	 * Each entry: `preserved`, whether the step ran; `escaped`, whether it
+	 * changed the content; `original`, the slashed content it received, or
+	 * null when it did not run.
 	 *
-	 * @var string|null
+	 * @var array<int, array{preserved: bool, escaped: bool, original: string|null}>
 	 */
-	private $content_before_preserve;
-
-	/**
-	 * Whether preserve_code_blocks() changed the content it last received,
-	 * that is, escaped fenced code in it.
-	 *
-	 * @var bool
-	 */
-	private $content_escaped = false;
+	private $preserved_saves = array();
 
 	/**
 	 * Set up the collaborators.
@@ -135,16 +130,46 @@ final class Save_Handler {
 		// with no mark waiting this save is not it: its content (a media
 		// description, the stored HTML of a trashed post) is left alone.
 		if ( $this->marked_only && ! $this->marked ) {
+			// Still an entry: the save takes one either way.
+			$this->preserved_saves[] = self::not_preserved();
 			return $text;
 		}
 
 		$preserved = $this->converter->preserve_code_blocks( $text );
 
-		$this->code_blocks_preserved   = true;
-		$this->content_before_preserve = $text;
-		$this->content_escaped         = $preserved !== $text;
+		$this->preserved_saves[] = array(
+			'preserved' => true,
+			'escaped'   => $preserved !== $text,
+			'original'  => $text,
+		);
 
 		return $preserved;
+	}
+
+	/**
+	 * The entry of the save being converted or stored: the latest one (see
+	 * $preserved_saves). A save that did not go through
+	 * `content_save_pre` gets one that says nothing was preserved.
+	 *
+	 * @return array{preserved: bool, escaped: bool, original: string|null}
+	 */
+	private function take_preserved() {
+		$save = array_pop( $this->preserved_saves );
+
+		return null === $save ? self::not_preserved() : $save;
+	}
+
+	/**
+	 * An entry for content preserve_code_blocks() left alone.
+	 *
+	 * @return array{preserved: bool, escaped: bool, original: string|null}
+	 */
+	private static function not_preserved() {
+		return array(
+			'preserved' => false,
+			'escaped'   => false,
+			'original'  => null,
+		);
 	}
 
 	/**
@@ -154,8 +179,10 @@ final class Save_Handler {
 	 * preserve_code_blocks() has already escaped the fenced code of this
 	 * content, and KSES never saw what was inside. Decoding it again would
 	 * hand back text KSES did not filter. Instead the content goes through
-	 * `content_save_pre` once more, as it arrived and without this plugin's
-	 * step, which is exactly what core does without the plugin.
+	 * the rest of `content_save_pre` once more, as this plugin's step
+	 * received it and without that step, which is exactly what core does
+	 * without the plugin. The callbacks before the step are not run again:
+	 * their output is already in what it received.
 	 *
 	 * Only when preserve_code_blocks() changed it: content without fenced
 	 * code already is what core stores, and is handed back as it is, with
@@ -168,18 +195,53 @@ final class Save_Handler {
 	 * @return string Slashed content as core alone would have filtered it.
 	 */
 	private function content_as_core_filters_it( $content ) {
-		$original = $this->content_before_preserve;
-		$escaped  = $this->content_escaped;
+		$save = $this->take_preserved();
 
-		$this->content_before_preserve = null;
-		$this->code_blocks_preserved   = false;
-		$this->content_escaped         = false;
-
-		if ( null === $original || ! $escaped ) {
+		if ( ! $save['escaped'] ) {
 			return $content;
 		}
 
-		return $this->core_content_save_pre( $original );
+		return $this->content_save_pre_after_preserve( $save['original'] );
+	}
+
+	/**
+	 * The `content_save_pre` callbacks that run after preserve_code_blocks(),
+	 * applied to what that step received: the hook as core runs it, without
+	 * the step and without running the callbacks before it twice.
+	 *
+	 * @param string $content Slashed content, as preserve_code_blocks() received it.
+	 * @return string Slashed content as core alone filters it.
+	 */
+	private function content_save_pre_after_preserve( $content ) {
+		global $wp_filter, $wp_current_filter;
+
+		$preserve = array( $this, 'preserve_code_blocks' );
+
+		if ( ! isset( $wp_filter['content_save_pre'] ) || false === has_filter( 'content_save_pre', $preserve ) ) {
+			return $this->core_content_save_pre( $content );
+		}
+
+		$later = new \WP_Hook();
+		$found = false;
+
+		foreach ( $wp_filter['content_save_pre']->callbacks as $priority => $callbacks ) {
+			foreach ( $callbacks as $callback ) {
+				if ( $found ) {
+					$later->add_filter( 'content_save_pre', $callback['function'], $priority, $callback['accepted_args'] );
+				} elseif ( $preserve === $callback['function'] ) {
+					$found = true;
+				}
+			}
+		}
+
+		// Callbacks that ask current_filter() see the hook they are on.
+		$wp_current_filter[] = 'content_save_pre'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored below.
+
+		try {
+			return $later->apply_filters( $content, array( $content ) );
+		} finally {
+			array_pop( $wp_current_filter );
+		}
 	}
 
 	/**
@@ -396,6 +458,9 @@ final class Save_Handler {
 		} elseif ( $this->is_autosave( $post_data ) ) {
 			// An autosave revision, used for previews.
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
+		} else {
+			// Not converted (a revision, quick edit): its entry is done.
+			$this->take_preserved();
 		}
 
 		// Before anything is recorded: a post that has no ID yet is found
@@ -417,11 +482,6 @@ final class Save_Handler {
 		if ( 'revision' === $postarr['post_type'] && Post_Meta::has_markdown( $postarr['post_parent'] ) ) {
 			$this->monitoring['parent'][ $postarr['post_parent'] ] = true;
 		}
-
-		// Revisions are not converted; do not let their flag leak into the next save.
-		$this->code_blocks_preserved   = false;
-		$this->content_before_preserve = null;
-		$this->content_escaped         = false;
 
 		return $post_data;
 	}
@@ -484,8 +544,8 @@ final class Save_Handler {
 	 * post_content. Shared by a normal save, an autosave revision and the
 	 * preview (Preview_Renderer), so the preview cannot drift from the save.
 	 *
-	 * Reads and clears the flag set by preserve_code_blocks() on this same
-	 * instance.
+	 * Takes the entry preserve_code_blocks() made on this same instance for
+	 * the content (take_preserved()).
 	 *
 	 * The HTML is filtered for the weaker of two users: the one who saves
 	 * (core's KSES on `content_save_pre`) and the post's author
@@ -498,7 +558,7 @@ final class Save_Handler {
 	 * @return array
 	 */
 	public function convert( array $post_data, bool $fetch_remote_images, int $post_id = 0 ): array {
-		$args = $this->args_for_save( $fetch_remote_images );
+		$args = $this->args_for_save( $fetch_remote_images, $this->take_preserved()['preserved'] );
 
 		$args['post_id'] = $post_id;
 
@@ -520,11 +580,6 @@ final class Save_Handler {
 		if ( false === has_filter( 'content_save_pre', 'wp_filter_post_kses' ) && $this->author_needs_kses( $post_id ) ) {
 			$post_data['post_content'] = wp_filter_post_kses( $post_data['post_content'] );
 		}
-
-		// This save is done with the flags; they say nothing about the next one.
-		$this->code_blocks_preserved   = false;
-		$this->content_before_preserve = null;
-		$this->content_escaped         = false;
 
 		return $post_data;
 	}
@@ -611,17 +666,16 @@ final class Save_Handler {
 	 * `&amp;lt;`). Decode only when that escaping really happened.
 	 *
 	 * @param bool $fetch_remote_images Whether to download remote images.
+	 * @param bool $preserved           Whether preserve_code_blocks() ran on the content.
 	 * @return array
 	 */
-	private function args_for_save( $fetch_remote_images ) {
+	private function args_for_save( $fetch_remote_images, $preserved ) {
 		$args = array( 'fetch_remote_images' => $fetch_remote_images );
 
-		if ( $this->code_blocks_preserved ) {
+		if ( $preserved ) {
 			$args['decode_code_blocks'] = true;
 		}
 
-		// The flag is cleared by convert() once content_save_pre has run on
-		// the HTML; nothing reads it before that.
 		return $args;
 	}
 
