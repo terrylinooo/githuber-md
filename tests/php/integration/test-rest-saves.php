@@ -553,6 +553,37 @@ class Test_Rest_Saves extends Githuber_Test_Case {
 	}
 
 	/**
+	 * A REST update sent as a form with an `_inline_edit` field is still a
+	 * REST write: its Markdown is converted. Only wp-admin's Quick Edit,
+	 * which sends the HTML, skips the conversion.
+	 */
+	public function test_inline_edit_field_does_not_skip_a_rest_write() {
+		$this->use_option( 'yes' );
+		$this->register_rest_saves();
+
+		$post_id = $this->rest_create( 'First *one*.' );
+
+		// A form-encoded request fills $_POST, as rest_do_request() does not.
+		$_POST['_inline_edit'] = 'x'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Test request.
+		try {
+			$this->rest(
+				'POST',
+				"/posts/{$post_id}",
+				array(
+					'content'      => 'Second *two*.',
+					'_inline_edit' => 'x',
+				)
+			);
+		} finally {
+			unset( $_POST['_inline_edit'] );
+		}
+
+		$raw = $this->get_raw_post( $post_id );
+		$this->assertSame( '<p>Second <em>two</em>.</p>', $raw->post_content );
+		$this->assertSame( 'Second *two*.', $raw->post_content_filtered );
+	}
+
+	/**
 	 * A REST request a plugin dispatches while the outer write is under way
 	 * forgets only its own marks when it ends: the outer post is converted.
 	 */

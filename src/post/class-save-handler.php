@@ -341,14 +341,20 @@ final class Save_Handler {
 
 		// Revisions are already in the right place, except when restoring
 		// (see Revisions). Quick edit sends the HTML; it must not replace the
-		// Markdown (https://github.com/Automattic/jetpack/issues/636).
+		// Markdown (https://github.com/Automattic/jetpack/issues/636). Quick
+		// edit is a wp-admin request: on the REST path (convert_marked_only())
+		// a marked save carries Markdown, whatever the request's fields.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verified the quick edit nonce.
-		if ( 'revision' !== $post_data['post_type'] && ! isset( $_POST['_inline_edit'] ) ) {
+		if ( 'revision' !== $post_data['post_type'] && ( $this->marked_only || ! isset( $_POST['_inline_edit'] ) ) ) {
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
 		} elseif ( $this->is_autosave( $post_data ) ) {
 			// An autosave revision, used for previews.
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
 		}
+
+		// Before anything is recorded: a post that has no ID yet is found
+		// again on wp_insert_post by the content stored.
+		$post_data['post_content'] = Converter::fix_issue_209( $post_data['post_content'] );
 
 		$features = $this->detector->detect( wp_unslash( $post_data['post_content'] ) );
 
@@ -365,8 +371,6 @@ final class Save_Handler {
 		if ( 'revision' === $postarr['post_type'] && Post_Meta::has_markdown( $postarr['post_parent'] ) ) {
 			$this->monitoring['parent'][ $postarr['post_parent'] ] = true;
 		}
-
-		$post_data['post_content'] = Converter::fix_issue_209( $post_data['post_content'] );
 
 		// Revisions are not converted; do not let their flag leak into the next save.
 		$this->code_blocks_preserved   = false;
