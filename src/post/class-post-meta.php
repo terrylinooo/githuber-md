@@ -144,6 +144,46 @@ final class Post_Meta {
 	}
 
 	/**
+	 * Post types edited in Markdown: the enabled list (empty means post and
+	 * page) through the two filters, plus revisions.
+	 *
+	 * @param Settings $settings Plugin settings.
+	 * @return string[]
+	 */
+	public static function supported_post_types( Settings $settings ) {
+		$post_types = $settings->get( 'enable_markdown_for_post_types', 'githuber_markdown' );
+
+		if ( empty( $post_types ) ) {
+			$post_types = array( 'post', 'page' );
+		}
+
+		$post_types = array_values( (array) $post_types );
+
+		/**
+		 * Filters the post types edited in Markdown.
+		 *
+		 * @since 2.0.0
+		 *
+		 * @param string[] $post_types Post type names.
+		 */
+		$post_types = apply_filters( 'githuber_md_supported_post_types', $post_types );
+
+		/**
+		 * Filters the post types edited in Markdown. The misspelt name is
+		 * kept for existing code; githuber_md_supported_post_types runs first.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @param string[] $post_types Post type names.
+		 */
+		$post_types = apply_filters( 'githuber_md_suppot_post_types', $post_types );
+
+		$post_types[] = 'revision';
+
+		return $post_types;
+	}
+
+	/**
 	 * Per-post switch value of a post.
 	 *
 	 * @param int $post_id Post ID.

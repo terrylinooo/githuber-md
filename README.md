@@ -111,6 +111,8 @@ The full list of changes is in the [changelog](https://wordpress.org/plugins/wp-
 
 **I switched a post to the rich editor. What happens to its Markdown?** When you save the post from the rich editor, its HTML replaces the Markdown source. The revisions saved before still hold the Markdown and can be restored.
 
+**Are posts saved through the REST API converted?** Only with "Convert REST API Saves" turned on (General tab). Then a post sent to `wp/v2` with Markdown content is stored as if saved from the editor, an update that sends no `content` (only the title or status, for example) leaves the post as it is, and reading a post with `context=edit` returns its Markdown in `content.raw`. It is off by default: anything that sends HTML to the REST API would have it read as Markdown. Posts saved through XML-RPC, WP-CLI or `wp_insert_post()` in code are stored as sent.
+
 ## Author
 
 [Terry L.](https://terryl.in) · [Blog](https://terryl.in/en/blog)

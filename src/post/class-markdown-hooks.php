@@ -63,6 +63,15 @@ final class Markdown_Hooks {
 	}
 
 	/**
+	 * The edit handler, for code that hands out the Markdown of a post.
+	 *
+	 * @return Edit_Handler
+	 */
+	public function edit_handler() {
+		return $this->edit_handler;
+	}
+
+	/**
 	 * Add the hooks.
 	 */
 	public function register() {
@@ -71,6 +80,22 @@ final class Markdown_Hooks {
 		add_filter( 'edit_post_content', array( $this->edit_handler, 'edit_post_content' ), 10, 2 );
 		add_filter( 'edit_post_content_filtered', array( $this->edit_handler, 'edit_post_content_filtered' ), 10, 2 );
 		add_action( 'wp_restore_post_revision', array( $this->revisions, 'restore' ), 10, 2 );
+		add_filter( '_wp_post_revision_fields', array( $this->revisions, 'revision_fields' ) );
+		add_filter( 'content_save_pre', array( $this->save_handler, 'preserve_code_blocks' ), 1 );
+	}
+
+	/**
+	 * The save hooks without the edit ones, for a path that hands out the
+	 * Markdown itself (Rest_Saves). Code outside that path that reads a post
+	 * for editing gets the stored content, and saving it back is not
+	 * converted. Restoring a revision is left to core, which copies both
+	 * fields back (revision_fields()): Revisions::restore() saves the
+	 * Markdown for the save path to convert, and on this path that save is
+	 * not converted. unregister() removes these too.
+	 */
+	public function register_save_path() {
+		add_action( 'wp_insert_post', array( $this->save_handler, 'mark_saved_post' ) );
+		add_filter( 'wp_insert_post_data', array( $this->save_handler, 'filter_post_data' ), 10, 3 );
 		add_filter( '_wp_post_revision_fields', array( $this->revisions, 'revision_fields' ) );
 		add_filter( 'content_save_pre', array( $this->save_handler, 'preserve_code_blocks' ), 1 );
 	}

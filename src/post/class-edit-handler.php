@@ -43,7 +43,8 @@ final class Edit_Handler {
 	public function edit_post_content( $content, $id ) {
 		if ( Post_Meta::has_markdown( $id ) && Post_Meta::is_markdown_active( (int) $id, (string) get_post_type( $id ) ) ) {
 			$post = get_post( $id );
-			if ( $post && ! empty( $post->post_content_filtered ) ) {
+			// '0' is Markdown too.
+			if ( $post && '' !== (string) $post->post_content_filtered ) {
 				return $this->markdown_for_editing( $post->post_content_filtered );
 			}
 		}

@@ -24,6 +24,14 @@ defined( 'ABSPATH' ) || exit;
 final class Save_Handler {
 
 	/**
+	 * The key of a marked write (mark_for_conversion()) in the data it
+	 * hands wp_insert_post().
+	 *
+	 * @var string
+	 */
+	const WRITE_KEY = 'githuber_md_write';
+
+	/**
 	 * Plugin settings.
 	 *
 	 * @var Settings
@@ -54,6 +62,23 @@ final class Save_Handler {
 		'post'   => array(),
 		'parent' => array(),
 	);
+
+	/**
+	 * Whether only the saves marked with mark_for_conversion() are
+	 * converted (convert_marked_only()).
+	 *
+	 * @var bool
+	 */
+	private $marked_only = false;
+
+	/**
+	 * Writes to convert, by the key mark_for_conversion() gave them: the
+	 * post (0 for one that has no ID yet), the content written, and who
+	 * made the mark (clear_marks()).
+	 *
+	 * @var array<string, array{post: int, content: string, owner: string}>
+	 */
+	private $marked = array();
 
 	/**
 	 * Posts whose stale Markdown flag goes on wp_insert_post (decision A1).
@@ -98,6 +123,13 @@ final class Save_Handler {
 	 * @return string Post content with code blocks escaped.
 	 */
 	public function preserve_code_blocks( $text ) {
+		// With convert_marked_only(), only a marked save is converted, and
+		// with no mark waiting this save is not it: its content (a media
+		// description, the stored HTML of a trashed post) is left alone.
+		if ( $this->marked_only && ! $this->marked ) {
+			return $text;
+		}
+
 		$this->code_blocks_preserved   = true;
 		$this->content_before_preserve = $text;
 
@@ -159,18 +191,139 @@ final class Save_Handler {
 	}
 
 	/**
+	 * From now on, convert only the saves marked with mark_for_conversion();
+	 * every other save of a post stores it as it is.
+	 *
+	 * In wp-admin every save of the request is the editor's. In a REST
+	 * request most are not: trashing a post, a title-only update, or another
+	 * plugin's wp_update_post(). They hand wp_insert_post() the stored HTML,
+	 * and converting that as Markdown replaces the Markdown source.
+	 * Revisions are not restricted: they are not converted, except
+	 * autosaves, which carry content.
+	 */
+	public function convert_marked_only() {
+		$this->marked_only = true;
+	}
+
+	/**
+	 * A write to convert. Returns its key, which the write carries to
+	 * wp_insert_post_data under WRITE_KEY: only the save with that key is
+	 * converted. A post another plugin saves meanwhile does not carry it,
+	 * even with the same ID (all new posts have 0) and the same content.
+	 *
+	 * Core drops the key on one path: an autosave stored as a revision
+	 * keeps only the revision fields. That save matches its parent and its
+	 * content instead (take_mark()).
+	 *
+	 * @param int    $post_id Post ID, 0 for a post that has no ID yet.
+	 * @param string $content Unslashed content the save writes.
+	 * @param string $owner   Who made the mark, for clear_marks().
+	 * @return string The write's key.
+	 */
+	public function mark_for_conversion( int $post_id, string $content, string $owner ): string {
+		$key = wp_generate_uuid4();
+
+		$this->marked[ $key ] = array(
+			'post'    => $post_id,
+			'content' => $content,
+			'owner'   => $owner,
+		);
+
+		return $key;
+	}
+
+	/**
+	 * Forget the marks one owner made that no save used (a write that
+	 * failed), so they cannot reach a later save. Marks of other owners,
+	 * such as the request a nested one runs in, stay.
+	 *
+	 * @param string $owner Who made the marks.
+	 */
+	public function clear_marks( string $owner ) {
+		foreach ( $this->marked as $key => $mark ) {
+			if ( $owner === $mark['owner'] ) {
+				unset( $this->marked[ $key ] );
+			}
+		}
+	}
+
+	/**
+	 * With convert_marked_only(): whether this save is a marked write, and
+	 * if so use up its mark. Its post type must be edited as Markdown, and
+	 * it must carry the write's key; an autosave revision, which loses the
+	 * key, must be of the marked post and write the marked content. Other
+	 * revisions are not converted and are not restricted.
+	 *
+	 * @param array $post_data Slashed post data about to be stored.
+	 * @param array $postarr   Slashed data passed to wp_insert_post(), not
+	 *                         yet sanitized.
+	 * @param bool  $supported Whether the post type is edited as Markdown.
+	 * @return bool
+	 */
+	private function take_mark( $post_data, $postarr, $supported ) {
+		if ( ! $supported ) {
+			return false;
+		}
+
+		$key = null;
+
+		if ( 'revision' !== $post_data['post_type'] ) {
+			$key = isset( $postarr[ self::WRITE_KEY ] ) ? (string) $postarr[ self::WRITE_KEY ] : null;
+		} elseif ( ! $this->is_autosave( $post_data ) ) {
+			return true;
+		} else {
+			$content = isset( $postarr['post_content'] ) ? wp_unslash( (string) $postarr['post_content'] ) : null;
+
+			foreach ( $this->marked as $candidate => $mark ) {
+				if ( (int) $post_data['post_parent'] === $mark['post'] && $content === $mark['content'] ) {
+					$key = $candidate;
+					break;
+				}
+			}
+		}
+
+		if ( null === $key || ! isset( $this->marked[ $key ] ) ) {
+			return false;
+		}
+
+		unset( $this->marked[ $key ] );
+
+		return true;
+	}
+
+	/**
+	 * Whether post data is an autosave revision, by its name.
+	 *
+	 * @param array $post_data Post data.
+	 * @return bool
+	 */
+	private function is_autosave( $post_data ) {
+		return 0 === strpos( $post_data['post_name'], $post_data['post_parent'] . '-autosave' );
+	}
+
+	/**
 	 * `wp_insert_post_data`: convert the Markdown and store both versions.
 	 *
 	 * A post that is not edited as Markdown (Post_Meta::is_markdown_active(),
 	 * decision A2) is stored as sent.
 	 *
-	 * @param array $post_data Slashed post data about to be stored.
-	 * @param array $postarr   Slashed data passed to wp_insert_post().
+	 * @param array      $post_data           Slashed post data about to be stored.
+	 * @param array      $postarr             Slashed data passed to wp_insert_post(), sanitized.
+	 * @param array|null $unsanitized_postarr The same before sanitize_post(); compared with
+	 *                                        a REST mark (registered with three arguments
+	 *                                        by Markdown_Hooks::register_save_path() only).
 	 * @return array
 	 */
-	public function filter_post_data( $post_data, $postarr ) {
+	public function filter_post_data( $post_data, $postarr, $unsanitized_postarr = null ) {
 		$post_id   = isset( $postarr['ID'] ) ? $postarr['ID'] : false;
 		$supported = post_type_supports( $post_data['post_type'], Post_Meta::POST_TYPE_SUPPORT );
+
+		// No new content: the post is stored as it is, Markdown source and
+		// flag included.
+		if ( $this->marked_only && ! $this->take_mark( $post_data, null === $unsanitized_postarr ? $postarr : $unsanitized_postarr, $supported ) ) {
+			$post_data['post_content'] = $this->content_as_core_filters_it( $post_data['post_content'] );
+			return $post_data;
+		}
 
 		if ( ! $supported || ! $this->is_markdown_active( $post_data, $postarr ) ) {
 			// It may have been a Markdown post before.
@@ -188,29 +341,36 @@ final class Save_Handler {
 
 		// Revisions are already in the right place, except when restoring
 		// (see Revisions). Quick edit sends the HTML; it must not replace the
-		// Markdown (https://github.com/Automattic/jetpack/issues/636).
+		// Markdown (https://github.com/Automattic/jetpack/issues/636). Quick
+		// edit is a wp-admin request: on the REST path (convert_marked_only())
+		// a marked save carries Markdown, whatever the request's fields.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core verified the quick edit nonce.
-		if ( 'revision' !== $post_data['post_type'] && ! isset( $_POST['_inline_edit'] ) ) {
+		if ( 'revision' !== $post_data['post_type'] && ( $this->marked_only || ! isset( $_POST['_inline_edit'] ) ) ) {
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
-		} elseif ( 0 === strpos( $post_data['post_name'], $post_data['post_parent'] . '-autosave' ) ) {
+		} elseif ( $this->is_autosave( $post_data ) ) {
 			// An autosave revision, used for previews.
 			$post_data = $this->convert( $post_data, $this->fetch_remote_images(), $this->image_owner( $postarr ) );
 		}
 
-		// Flag the post on wp_insert_post.
+		// Before anything is recorded: a post that has no ID yet is found
+		// again on wp_insert_post by the content stored.
+		$post_data['post_content'] = Converter::fix_issue_209( $post_data['post_content'] );
+
+		$features = $this->detector->detect( wp_unslash( $post_data['post_content'] ) );
+
+		// Flag the post on wp_insert_post. A post that has no ID yet gets
+		// its feature meta there too.
 		if ( $post_id ) {
 			$this->monitoring['post'][ $post_id ] = true;
+			Post_Meta::store_features( $post_id, $features );
 		} else {
-			$this->monitoring['content'] = wp_unslash( $post_data['post_content'] );
+			$this->monitoring['content']  = wp_unslash( $post_data['post_content'] );
+			$this->monitoring['features'] = $features;
 		}
 
 		if ( 'revision' === $postarr['post_type'] && Post_Meta::has_markdown( $postarr['post_parent'] ) ) {
 			$this->monitoring['parent'][ $postarr['post_parent'] ] = true;
 		}
-
-		Post_Meta::store_features( $post_id, $this->detector->detect( wp_unslash( $post_data['post_content'] ) ) );
-
-		$post_data['post_content'] = Converter::fix_issue_209( $post_data['post_content'] );
 
 		// Revisions are not converted; do not let their flag leak into the next save.
 		$this->code_blocks_preserved   = false;
@@ -258,8 +418,9 @@ final class Save_Handler {
 
 		// A post that had no ID yet: compare the content that was just saved.
 		if ( isset( $this->monitoring['content'] ) && get_post_field( 'post_content', $post_id ) === $this->monitoring['content'] ) {
-			unset( $this->monitoring['content'] );
 			Post_Meta::mark_as_markdown( $post_id );
+			Post_Meta::store_features( $post_id, $this->monitoring['features'] );
+			unset( $this->monitoring['content'], $this->monitoring['features'] );
 		}
 
 		if ( isset( $this->monitoring['post'][ $post_id ] ) ) {
