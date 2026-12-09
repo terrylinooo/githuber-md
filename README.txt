@@ -3,7 +3,7 @@ Contributors: terrylin
 Tags: markdown, markdown editor, katex, mermaid, syntax highlighting
 Requires at least: 6.7
 Tested up to: 7.1
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl.html
@@ -99,6 +99,15 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
 == Changelog ==
+
+= 2.0.2 =
+
+* New: "Convert REST API Saves" (General → Writing, off by default). With it on, Markdown sent through the REST API, for example by an app or a script, is converted as it is in the editor. Only writes that send content are converted: trashing a post or updating only its title keeps the Markdown as it is.
+* Fix: A post with a bare HTML block caused a PHP 8 TypeError on save (issue #413).
+* Fix: A raw HTML block no longer raises the `mb_convert_encoding()` HTML-ENTITIES deprecation on PHP 8.2 and later.
+* Fix: Attachment descriptions saved from the media modal are stored as sent. Fenced text in them was escaped, one level deeper on each save (issue #420).
+* Fix: For a post that is not edited as Markdown, changes other plugins make to its content while it is saved are kept (issue #422).
+* Parsedown 1.8.0 and ParsedownExtra 0.9.0. A longer code fence that shows a shorter one is now parsed correctly, and PHP 8.4 no longer reports deprecations when they load.
 
 = 2.0.1 =
 
@@ -364,6 +373,10 @@ A rewrite of the whole plugin. What a 1.x user will notice:
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+
+Fixes a PHP 8 error with bare HTML blocks and escaped attachment descriptions, and adds an option to convert Markdown sent through the REST API.
 
 = 2.0.1 =
 
