@@ -36,8 +36,9 @@ function fileFor( language ) {
 
 /**
  * Highlight code blocks. Every block's `pre` gets the class `hljs`; a block
- * whose language highlight.js does not know is not highlighted and not
- * auto-detected.
+ * without a language or whose language highlight.js does not know is not
+ * tokenized or auto-detected, and its `code` also gets `hljs` so theme box
+ * styles (`pre code.hljs`) apply consistently.
  *
  * @param {HTMLElement[]}   codes   Code elements.
  * @param {{theme: string}} options highlight.js options.
@@ -74,6 +75,8 @@ export async function render( codes, options ) {
 
 		if ( file ) {
 			hljs.highlightElement( code );
+		} else {
+			code.classList.add( 'hljs' );
 		}
 	}
 }

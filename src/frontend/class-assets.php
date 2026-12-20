@@ -102,8 +102,11 @@ final class Assets {
 			'features'        => $this->features(),
 			'contentSelector' => is_string( $selector ) ? $selector : '',
 			'text'            => array(
-				'copy'   => __( 'Copy', 'wp-githuber-md' ),
-				'copied' => __( 'Copied', 'wp-githuber-md' ),
+				'copy'           => __( 'Copy', 'wp-githuber-md' ),
+				'copied'         => __( 'Copied', 'wp-githuber-md' ),
+				'copyError'      => __( 'Error', 'wp-githuber-md' ),
+				'copyLabel'      => __( 'Copy code', 'wp-githuber-md' ),
+				'copyErrorLabel' => __( 'Copy error', 'wp-githuber-md' ),
 			),
 		);
 	}

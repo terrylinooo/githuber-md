@@ -72,6 +72,24 @@ describe( 'prism', () => {
 		expect( code.parentElement.className ).toBe( '' );
 	} );
 
+	it( 'styles an unlabeled code block as plain text without tokenizing', async () => {
+		document.body.innerHTML = '<pre><code>x &lt; y</code></pre>';
+		const code = document.querySelector( 'code' );
+
+		await render( [ code ], { theme: 'default', lineNumbers: true } );
+
+		expect( code.textContent ).toBe( 'x < y' );
+		expect( code.querySelectorAll( '.token' ) ).toHaveLength( 0 );
+		expect( code.classList.contains( 'language-none' ) ).toBe( true );
+		expect( code.parentElement.classList.contains( 'language-none' ) ).toBe(
+			true
+		);
+		expect( code.parentElement.classList.contains( 'line-numbers' ) ).toBe(
+			true
+		);
+		expect( code.querySelector( '.line-numbers-rows' ) ).not.toBeNull();
+	} );
+
 	it( 'adds line numbers when asked', async () => {
 		document.body.innerHTML =
 			'<pre><code class="language-js">a\nb</code></pre>';

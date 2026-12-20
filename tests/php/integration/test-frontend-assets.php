@@ -78,8 +78,11 @@ class Test_Frontend_Assets extends Githuber_Test_Case {
 				'features'        => array( 'clipboard' => true ),
 				'contentSelector' => '',
 				'text'            => array(
-					'copy'   => 'Copy',
-					'copied' => 'Copied',
+					'copy'           => 'Copy',
+					'copied'         => 'Copied',
+					'copyError'      => 'Error',
+					'copyLabel'      => 'Copy code',
+					'copyErrorLabel' => 'Copy error',
 				),
 			),
 			apply_filters( 'script_module_data_' . Githuber\Frontend\Assets::MODULE_ID, array() )

@@ -234,8 +234,11 @@ class Test_Editor_Screen extends Githuber_Test_Case {
 				'hasMarkdown'    => false,
 				'features'       => array( 'mermaid' => true ),
 				'text'           => array(
-					'copy'   => 'Copy',
-					'copied' => 'Copied',
+					'copy'           => 'Copy',
+					'copied'         => 'Copied',
+					'copyError'      => 'Error',
+					'copyLabel'      => 'Copy code',
+					'copyErrorLabel' => 'Copy error',
 				),
 			),
 			$config

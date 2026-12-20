@@ -30,9 +30,9 @@ describe( 'highlight.js', () => {
 		}
 	} );
 
-	it( 'does not highlight or auto-detect an unknown language', async () => {
+	it( 'does not highlight or auto-detect an unknown language or unlabeled block', async () => {
 		document.body.innerHTML =
-			'<pre><code class="language-nope">let a = 1;</code></pre><pre><code class="language-constructor">x</code></pre>';
+			'<pre><code class="language-nope">let a = 1;</code></pre><pre><code class="language-constructor">x</code></pre><pre><code>plain &lt;code&gt;</code></pre>';
 		const codes = Array.from( document.querySelectorAll( 'code' ) );
 
 		await render( codes, { theme: 'default' } );
@@ -40,10 +40,13 @@ describe( 'highlight.js', () => {
 		expect( codes.map( ( code ) => code.innerHTML ) ).toEqual( [
 			'let a = 1;',
 			'x',
+			'plain &lt;code&gt;',
 		] );
 		expect(
-			codes.every( ( code ) =>
-				code.parentElement.classList.contains( 'hljs' )
+			codes.every(
+				( code ) =>
+					code.parentElement.classList.contains( 'hljs' ) &&
+					code.classList.contains( 'hljs' )
 			)
 		).toBe( true );
 	} );
