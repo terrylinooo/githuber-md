@@ -23,6 +23,9 @@
     "contentSelector": "",
     "text": {
         "copy": "Copy",
-        "copied": "Copied"
+        "copied": "Copied",
+        "copyError": "Error",
+        "copyLabel": "Copy code",
+        "copyErrorLabel": "Copy error"
     }
 }

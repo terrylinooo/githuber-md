@@ -549,7 +549,19 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: src/frontend/class-assets.php:173
+#: src/frontend/class-assets.php:107
+msgid "Error"
+msgstr ""
+
+#: src/frontend/class-assets.php:108
+msgid "Copy code"
+msgstr ""
+
+#: src/frontend/class-assets.php:109
+msgid "Copy error"
+msgstr ""
+
+#: src/frontend/class-assets.php:176
 msgid "WP Githuber MD: the front-end build is missing. Run `make assets` (or `npm run build`) in the plugin folder."
 msgstr ""
 
