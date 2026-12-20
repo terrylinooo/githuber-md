@@ -103,7 +103,9 @@ function loadComponents( prism, ids ) {
  *
  * The theme stylesheet and the grammars load together; elements are
  * highlighted only after the stylesheet, so tokens never show uncoloured
- * first. A language Prism does not know is left as it is, without a request.
+ * first. Unlabeled blocks (no `language-*` class) are styled as plain text
+ * (`language-none`) without loading a grammar; an unknown explicit language
+ * is left as it is, without a request.
  *
  * @param {HTMLElement[]}                         codes   Code elements.
  * @param {{theme: string, lineNumbers: boolean}} options Prism options.
@@ -111,17 +113,21 @@ function loadComponents( prism, ids ) {
 export async function render( codes, options ) {
 	const prism = await loadCore();
 	const blocks = codes
-		.map( ( code ) => ( {
-			code,
-			id: prism.ids.get( languageOf( code ) ),
-		} ) )
-		.filter( ( block ) => block.id );
+		.map( ( code ) => {
+			const language = languageOf( code );
+			return {
+				code,
+				unlabeled: ! language,
+				id: language ? prism.ids.get( language ) : null,
+			};
+		} )
+		.filter( ( block ) => block.id || block.unlabeled );
 
 	const styles = [ loadStyleOrWarn( prismThemeUrl( options.theme ) ) ];
 	const scripts = [
 		loadComponents(
 			prism,
-			blocks.map( ( block ) => block.id )
+			blocks.map( ( block ) => block.id ).filter( Boolean )
 		),
 	];
 

@@ -100,14 +100,21 @@ describe( 'classify', () => {
 		expect( lists.highlight ).toHaveLength( 1 );
 	} );
 
-	it( 'ignores code without a language and inline code', () => {
+	it( 'routes unlabeled code blocks to the highlighter and clipboard, and ignores inline code', () => {
 		const root = dom(
 			'<pre><code>plain</code></pre><p><code class="language-js">x</code></p>'
 		);
 		const lists = classify( root, ALL );
 
-		expect( lists.prism ).toEqual( [] );
-		expect( lists.clipboard ).toEqual( [] );
+		expect( lists.prism ).toEqual( [ root.querySelector( 'pre > code' ) ] );
+		expect( lists.clipboard ).toEqual( [
+			root.querySelector( 'pre > code' ),
+		] );
+
+		const hljsLists = classify( root, { ...ALL, prism: false } );
+		expect( hljsLists.highlight ).toEqual( [
+			root.querySelector( 'pre > code' ),
+		] );
 	} );
 
 	it( 'uses the first language class', () => {

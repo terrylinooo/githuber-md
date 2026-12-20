@@ -2,7 +2,7 @@
  * Decides which element goes to which feature. Pure and synchronous: one
  * pass over the root, no DOM changes.
  */
-import { languageOf, renderedFeatureOf } from './languages.js';
+import { renderedFeatureOf } from './languages.js';
 
 /**
  * Value of `data-githuber-md` on elements a previous run already assigned.
@@ -36,13 +36,13 @@ const SHORTCODE_LIKE = /:[a-z0-9_+-]+:/;
 /**
  * Assign the elements of a root to the enabled features.
  *
- * A code block is `pre > code` with a `language-*` class. A block with any
- * `language-*` class of a language an enabled feature renders belongs to
- * that feature only: it is not highlighted and gets no copy button. Every
- * other code block goes to one highlighter (Prism wins when both are on)
- * and, when enabled, gets a copy button; a `pre` gets one button however
- * many code elements it holds. Inline math (outside `pre`) goes to its
- * renderer and is never highlighted.
+ * A code block is `pre > code`. A block with any `language-*` class of a
+ * language an enabled feature renders belongs to that feature only: it is
+ * not highlighted and gets no copy button. Every other code block —
+ * including unlabeled blocks without a `language-*` class — goes to one
+ * highlighter (Prism wins when both are on) and, when enabled, gets a copy
+ * button; a `pre` gets one button however many code elements it holds.
+ * Inline math (outside `pre`) goes to its renderer and is never highlighted.
  *
  * @param {Document|Element} root           Element or document to look in.
  * @param {Object}           features       Enabled features (the loader configuration).
@@ -77,7 +77,7 @@ export function classify( root, features, linkScope = [], contentRoots = [] ) {
 	const copied = new Set();
 
 	for ( const code of root.querySelectorAll( 'pre > code' ) ) {
-		if ( ! languageOf( code ) || ! fresh( code ) ) {
+		if ( ! fresh( code ) ) {
 			continue;
 		}
 
